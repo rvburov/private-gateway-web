@@ -187,6 +187,25 @@ async def test_file_requires_session_and_returns_registered_bytes(
     assert "no-store" in response.headers["cache-control"]
 
 
+async def test_catalog_range_keeps_session_authorization_and_file_identity(
+    client, clients, db, download_root, macos_catalog
+):
+    _, _, files = macos_catalog
+    asset = files["x64"]
+    url = "/api/downloads/macos/file?architecture=x64"
+    headers = {"Range": "bytes=4-11", "If-Range": f'"{asset["sha256"]}"'}
+    anonymous = await clients(csrf=False)
+    assert (await anonymous.get(url, headers=headers)).status_code == 401
+    response = await client.get(url, headers=headers)
+    assert response.status_code == 206
+    payload = (download_root / f"{asset['sha256']}.bin").read_bytes()
+    assert response.content == payload[4:12]
+    assert response.headers["content-range"] == f"bytes 4-11/{asset['size']}"
+    assert response.headers["content-length"] == "8"
+    assert response.headers["etag"] == f'"{asset["sha256"]}"'
+    assert "no-store" in response.headers["cache-control"]
+
+
 @pytest.mark.parametrize("escape", ["parent", "symlink"])
 async def test_file_path_and_symlink_cannot_escape_release_root(
     client,

@@ -15,7 +15,7 @@ from urllib.parse import quote, urlsplit
 from fastapi import Request
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.responses import StreamingResponse
+from starlette.responses import Response, StreamingResponse
 
 from app.core.config import get_settings
 from app.core.errors import AppError
@@ -122,15 +122,74 @@ def open_stored(path: Path, size: int | None) -> BufferedReader | None:
     return file
 
 
+def _byte_range(value: str, size: int) -> tuple[int, int] | None:
+    """Один диапазон bytes включительно; неизвестный формат игнорируется, вне файла — отказ.
+
+    Несколько диапазонов не поддерживаются: вместо multipart сервер отдает полный файл.
+    Ограничение длины не дает превращать произвольный заголовок в большое целое число.
+    """
+    if len(value) > 256:
+        return None
+    match = re.fullmatch(r"bytes=([0-9]*)-([0-9]*)", value.strip(), re.IGNORECASE)
+    if match is None or not any(match.groups()):
+        return None
+    first, last = match.groups()
+    if not first:
+        suffix = int(last)
+        if suffix == 0 or size == 0:
+            raise ValueError("unsatisfiable range")
+        return max(0, size - suffix), size - 1
+    start = int(first)
+    end = int(last) if last else size - 1
+    if last and end < start:
+        return None
+    if start >= size:
+        raise ValueError("unsatisfiable range")
+    return start, min(end, size - 1)
+
+
 def file_response(
-    file: BufferedReader, filename: str, size: int, sha256: str | None
-) -> StreamingResponse:
-    """Ответ с файлом: тип по расширению, имя, точный размер и SHA-256 в заголовках."""
+    file: BufferedReader,
+    filename: str,
+    size: int,
+    sha256: str | None,
+    request: Request,
+) -> Response:
+    """Файл или один диапазон: доступ уже проверен, SHA-256 относится ко всему файлу."""
+    headers = {
+        "Content-Disposition": content_disposition(filename),
+        "X-Checksum-SHA256": sha256 or "",
+        "Accept-Ranges": "bytes",
+    }
+    etag = f'"{sha256}"' if sha256 else None
+    if etag:
+        headers["ETag"] = etag
+    requested = request.headers.get("range")
+    validator = request.headers.get("if-range")
+    selected = None
+    # If-Range принимает только сильный ETag этого файла. Слабый ETag, дата или другое
+    # значение не подтверждают совпадение: полный ответ 200 безопасно заменяет старую часть.
+    if requested and (validator is None or (etag and validator.strip() == etag)):
+        try:
+            selected = _byte_range(requested, size)
+        except ValueError:
+            file.close()
+            headers["Content-Range"] = f"bytes */{size}"
+            return Response(status_code=416, headers=headers)
+
+    start, end = selected if selected is not None else (0, size - 1)
+    length = max(0, end - start + 1)
+    headers["Content-Length"] = str(length)
+    if selected is not None:
+        headers["Content-Range"] = f"bytes {start}-{end}/{size}"
 
     # Файлы выпуска в контейнере монтируются read-only; дескриптор защищает от подмены symlink.
     def chunks():
         try:
-            while block := file.read(1024 * 1024):
+            file.seek(start)
+            remaining = length
+            while remaining and (block := file.read(min(1024 * 1024, remaining))):
+                remaining -= len(block)
                 yield block
         finally:
             file.close()
@@ -139,12 +198,9 @@ def file_response(
     # Content-Length — точный размер: телефон показывает ход загрузки и проверяет конец файла
     return StreamingResponse(
         chunks(),
+        status_code=206 if selected is not None else 200,
         media_type=media_type(filename),
-        headers={
-            "Content-Disposition": content_disposition(filename),
-            "Content-Length": str(size),
-            "X-Checksum-SHA256": sha256 or "",
-        },
+        headers=headers,
     )
 
 
@@ -216,7 +272,7 @@ async def macos_intel_asset(db: AsyncSession, release: Release | None) -> dict |
 
 async def download(
     db: AsyncSession, request: Request, platform: str, architecture: str | None = None
-) -> StreamingResponse:
+) -> Response:
     user = await current_user(db, request)
     if platform not in PLATFORMS or platform == "ios":
         raise AppError(404, "not_found")
@@ -254,7 +310,7 @@ async def download(
     except Exception:
         file.close()
         raise
-    return file_response(file, filename, size, sha256)
+    return file_response(file, filename, size, sha256, request)
 
 
 async def history(db: AsyncSession, user_id: int | None, limit: int, offset: int) -> dict:

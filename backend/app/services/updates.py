@@ -25,7 +25,7 @@ from fastapi import Request
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.responses import StreamingResponse
+from starlette.responses import Response
 
 from app.core.config import get_settings
 from app.core.errors import AppError
@@ -222,7 +222,7 @@ async def feed(db: AsyncSession, request: Request, platform: str, channel: str) 
     return {"releases": releases}
 
 
-async def download(db: AsyncSession, request: Request, ticket: str) -> StreamingResponse:
+async def download(db: AsyncSession, request: Request, ticket: str) -> Response:
     payload = tokens.unsign(TICKET_PURPOSE, ticket)
     match = TICKET_FIELDS.fullmatch(payload) if payload else None
     if not match:
@@ -262,4 +262,4 @@ async def download(db: AsyncSession, request: Request, ticket: str) -> Streaming
     except Exception:
         file.close()
         raise
-    return file_response(file, asset["file"], asset["size"], sha256)
+    return file_response(file, asset["file"], asset["size"], sha256, request)

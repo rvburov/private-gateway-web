@@ -415,6 +415,79 @@ async def test_store_file_swapped_for_a_link_is_neither_listed_nor_served(
     assert await db.scalar(select(func.count()).select_from(DownloadEvent)) == 0
 
 
+async def test_ticket_ranges_resume_every_installer_with_the_same_file_validator(
+    clients, db, store, tmp_path
+):
+    _, _, app, (token,) = await member_device(clients, db)
+    files = assets(store, "1.2.3")
+    await publish(tmp_path, "1.2.3", manifest("1.2.3", files))
+    service = await clients(csrf=False)
+    service.headers.pop("Origin")
+    forged = await service.get(FILES_URL + "garbage", headers={"Range": "bytes=32-"})
+    assert forged.status_code == 403 and forged.json() == {"error": {"code": "invalid_ticket"}}
+    for platform, kinds in FEED.items():
+        (release,) = await feed(app, token, platform)
+        for kind in kinds:
+            asset = files[kind]
+            url = release["files"][kind]["url"]
+            beginning = await service.get(url, headers={"Range": "bytes=0-31"})
+            assert beginning.status_code == 206
+            assert beginning.headers["content-range"] == f"bytes 0-31/{asset['size']}"
+            assert beginning.headers["etag"] == f'"{asset["sha256"]}"'
+            rest = await service.get(
+                url,
+                headers={"Range": "bytes=32-", "If-Range": beginning.headers["etag"]},
+            )
+            assert rest.status_code == 206
+            assert rest.headers["content-range"] == (
+                f"bytes 32-{asset['size'] - 1}/{asset['size']}"
+            )
+            assert hashlib.sha256(beginning.content + rest.content).hexdigest() == asset["sha256"]
+            assert rest.headers["x-checksum-sha256"] == asset["sha256"]
+            assert rest.headers.get_list("cache-control") == ["no-store"]
+            assert "content-encoding" not in rest.headers
+    assert await db.scalar(select(func.count()).select_from(DownloadEvent)) == 12
+
+
+@pytest.mark.parametrize("guard", ["expired", "logout", "stopped", "missing", "size", "symlink"])
+async def test_ranges_do_not_bypass_ticket_or_store_guards(
+    clients, db, store, tmp_path, monkeypatch, guard
+):
+    _, _, app, (token,) = await member_device(clients, db)
+    files = assets(store, "1.2.3")
+    await publish(tmp_path, "1.2.3", manifest("1.2.3", files))
+    (release,) = await feed(app, token)
+    asset = files["win-x64-msi"]
+    url = release["files"]["win-x64-msi"]["url"]
+    path = store / f"{asset['sha256']}.bin"
+    service = await clients(csrf=False)
+    headers = {"Range": "bytes=16-", "If-Range": f'"{asset["sha256"]}"'}
+    assert (await service.get(url, headers=headers)).status_code == 206
+    expected = 403
+    if guard == "expired":
+        later = utcnow() + timedelta(minutes=31)
+        monkeypatch.setattr(updates, "utcnow", lambda: later)
+    elif guard == "logout":
+        assert (await app.post("/api/app/logout", headers=bearer(token))).status_code == 204
+    elif guard == "stopped":
+        await publish(tmp_path, "1.2.3", manifest("1.2.3", files, rollout=0))
+    else:
+        expected = 404
+        if guard == "missing":
+            path.unlink()
+        elif guard == "size":
+            path.write_bytes(b"short")
+        else:
+            outside = store.parent / "outside.bin"
+            outside.write_bytes(path.read_bytes())
+            path.unlink()
+            path.symlink_to(outside)
+    refused = await service.get(url, headers=headers)
+    assert refused.status_code == expected
+    assert "content-range" not in refused.headers
+    assert await db.scalar(select(func.count()).select_from(DownloadEvent)) == 1
+
+
 # --- Прием выпуска: cli publish-update и store-file ---
 
 
