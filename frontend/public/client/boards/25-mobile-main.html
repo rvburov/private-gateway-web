@@ -6,10 +6,8 @@
 <title>25 · Мобильные: главный экран — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Подписи рядов и карточки пояснений вне рамок — только var(--pg-…) */
   .mm-row-title { display: flex; align-items: baseline; gap: 12px; margin: 28px 0 14px; font-weight: 400; }
@@ -28,7 +26,7 @@
 </head>
 <body>
 <p class="pg-board-note">Главный экран на телефоне — тот же экран программы, что на компьютере (доска 1): те же карточки, плитки проверок,
-  тексты, цвета состояний и островок со щитом. Ряды — три состояния, в ряду — окно Windows, Android и iOS рядом. Отличаются только
+  тексты, цвета состояний и островок со щитом. Ряды — три состояния выбранной мобильной ОС. Для сравнения с десктопом служит доска 20. Отличаются
   шрифт ОС (Roboto на Android, SF Pro на iOS — если их нет на этом компьютере, браузер покажет Inter), поля 16 вместо 20
   (space.windowSideMobile) и островок над полоской жестов — 14 от краев вместо 12. Нажимается все, как на доске 1: щит включает и
   выключает защиту (Выключено → Подключение → Защищено), «Сменить» открывает быструю смену, стрелка слева обновляет серверы — крутится
@@ -42,7 +40,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -156,7 +154,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -235,7 +233,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -349,7 +347,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -428,7 +426,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -542,7 +540,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -624,7 +622,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -738,7 +736,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -817,7 +815,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -931,7 +929,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -1010,7 +1008,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -1124,7 +1122,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -1206,7 +1204,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -1320,7 +1318,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -1399,7 +1397,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -1513,7 +1511,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -1592,7 +1590,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -1706,7 +1704,7 @@
           <div class="pg-row">
             <div class="pg-grow pg-row" data-show-state="off"><span class="t-mono-large" data-masked="***.**.***.*" data-plain="198.51.100.7">198.51.100.7</span></div>
             <div class="pg-grow pg-row" data-show-state="connecting"><span class="t-mono-large">—</span></div>
-            <div class="pg-grow pg-row" data-show-state="connected"><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
+            <div class="pg-grow pg-row" data-show-state="connected"><span class="country-glyph" data-ip-country="NL"><img src="../assets/countries/NL.png" alt=""></span><span class="t-mono-large" data-masked="***.*.***.**" data-plain="203.0.113.24">203.0.113.24</span></div>
             <div class="pg-row" data-show-state="off connected"><button class="btn-icon" data-toast="IP скопирован" aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <div class="pg-row" data-show-state="connecting"><button class="btn-icon" disabled aria-label="Копировать IP"><i data-icon="Copy" data-stroke="2" data-size="18"></i></button></div>
             <button class="btn-icon" data-reveal data-revealed="1" aria-label="Скрыть IP"><i data-icon="Eye" data-stroke="2" data-size="18"></i></button>
@@ -1789,6 +1787,7 @@
       <li>Шрифт системный: Roboto и Roboto Mono на Android, SF Pro и SF Mono на iOS; размеры и начертания — как у Inter и JetBrains Mono на компьютере</li>
       <li>«Назад» — та же кнопка в шапке; на Android работает и системный жест «Назад»</li>
       <li>Включить и выключить без приложения: плитка в шторке Android; разрешение на VPN и настройки VPN — системные окна (доска 26)</li>
+      <li data-os="android">После обновления подписки страны серверов уточняются даже при прежнем ID и том же флаге из названия. Новых подписей в списке нет, пинги обновляются только вручную.</li>
     </ul>
   </section>
   <section class="mm-card">

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2 · Серверы — Private Gateway</title>
+<!-- Десктоп 2026-11-29: число после прогрева соединения, как на главной; очередь по освобождению места, четыре прежних обозначения. -->
+<!-- Десктоп: ручной замер идет через каждый профиль независимо от текущего VPN; переключение отменяет серию без ошибки окна. Вид и четыре обозначения списка сохранены. -->
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Страница как в программе: шапка, поиск и вкладки стоят, прокручивается только список (ServersPage, Grid «Auto,Auto,*») */
   .sv-page { display: flex; flex-direction: column; overflow: hidden; counter-reset: sv-off; }
@@ -111,7 +111,10 @@
   сервера. Кнопка фильтра в поле поиска открывает протоколы и сортировку: снятый флажок прячет серверы протокола (число в
   заголовке группы — сколько строк видно), «По названию» меняет порядок, число на кнопке — сколько настроек отличается от обычных. «Обновить серверы» — крутится только стрелка. Звезды
   избранного в строке нет, как в программе: она в карточке сервера. На телефоне Hysteria2 и TUIC не подключаются (второго ядра нет):
-  их строки приглушены и не выбираются, «⋯» открывает карточку, в быстрой смене на главной их нет.</p>
+  их строки приглушены и не выбираются, «⋯» открывает карточку, в быстрой смене на главной их нет.
+  На десктопе возвращены прежние квадратные флаги 28×28 с тонкой рамкой; неизвестная страна обозначена Землей.
+  Эмодзи в названии отделены от соседнего слова и другого эмодзи пробелом; ZWJ и флаг не разделяются. В редакторе остается исходное имя.
+  При отказе в доступе к хранилищу карточки остаются на месте; после разрешения операцию можно повторить. На десктопе список показывает только число задержки, «Нет связи», «Выбран» и «Активен»; до первого замера поле пустое. Проверка запускается только кнопкой: смена VPN не начинает новую серию. Новый выбор отменяет текущую серию и сохраняет готовые результаты; поздние ответы прежней серии не заменяют их. Пинг списка на всех ОС — второй запрос после установки соединения; прогрев в число не входит. На десктопе профиль проверяется независимо от выбранного VPN; подробности и этапы отказа остаются в отчете. Мобильное ядро проверяет до пяти профилей, настольная очередь — до восьми. Независимый настольный мост телефонам не приписывается. Отказ одной пробы не доказывает постоянную недоступность сервера; время группы относится к обновлению списка серверов.</p>
 
 <div class="pg-screens">
   <!-- 1. Список, защита включена -->
@@ -195,7 +198,7 @@
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере США 01"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
                 <div class="sv-row" data-proto="vless" style="--by-name: 5">
-                  <button class="segment"><span class="country-glyph"><img src="../assets/countries/TR.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Турция 01</span><span class="sv-addr pg-ellipsis">192.0.2.150 · VLESS · gRPC</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency bad sv-ping" title="Сервер не ответил на проверку">нет</span></button>
+                  <button class="segment"><span class="country-glyph"><img src="../assets/countries/TR.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Турция 01</span><span class="sv-addr pg-ellipsis">192.0.2.150 · VLESS · gRPC</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency bad sv-ping" title="Сервер не ответил на проверку"></span></button>
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере Турция 01"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
               </div>
@@ -318,11 +321,11 @@
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере Финляндия 01"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
                 <div class="sv-row" data-proto="vless" style="--by-name: 2">
-                  <button class="segment on"><span class="country-glyph"><img src="../assets/countries/NL.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Нидерланды 01</span><span class="sv-addr pg-ellipsis">203.0.113.24 · VLESS · REALITY</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency good sv-ping">42 мс</span></button>
+                  <button class="segment on"><span class="country-glyph"><img src="../assets/countries/NL.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Нидерланды 01</span><span class="sv-addr pg-ellipsis">203.0.113.24 · VLESS · REALITY</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency sv-ping" title="Не проверен"></span></button>
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере Нидерланды 01"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
                 <div class="sv-row" data-proto="vless" style="--by-name: 1">
-                  <button class="segment"><span class="country-glyph"><img src="../assets/countries/DE.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Германия 02</span><span class="sv-addr pg-ellipsis">198.51.100.140 · VLESS · XHTTP</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency good sv-ping">51 мс</span></button>
+                  <button class="segment"><span class="country-glyph"><img src="../assets/countries/DE.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Германия 02</span><span class="sv-addr pg-ellipsis">198.51.100.140 · VLESS · XHTTP</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency sv-ping" title="Проверяем">…</span></button>
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере Германия 02"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
                 <div class="sv-row" data-proto="wg" style="--by-name: 7">
@@ -338,7 +341,7 @@
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере США 01"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
                 <div class="sv-row" data-proto="vless" style="--by-name: 5">
-                  <button class="segment"><span class="country-glyph"><img src="../assets/countries/TR.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Турция 01</span><span class="sv-addr pg-ellipsis">192.0.2.150 · VLESS · gRPC</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency bad sv-ping" title="Сервер не ответил на проверку">нет</span></button>
+                  <button class="segment"><span class="country-glyph"><img src="../assets/countries/TR.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Турция 01</span><span class="sv-addr pg-ellipsis">192.0.2.150 · VLESS · gRPC</span></span><span class="sv-tag" data-show-state="connected proxy">активен</span><span class="sv-tag" data-show-state="off connecting reconnecting blocked strict error paused">выбран</span><span class="latency bad sv-ping" title="Сервер не ответил на проверку"></span></button>
                   <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере Турция 01"><i data-icon="More" data-stroke="3" data-size="18"></i></button>
                 </div>
               </div>
@@ -396,6 +399,67 @@
         </div>
         <div class="pg-page-end"></div>
       </div>
+    </div>
+    <div class="pg-island" data-active="servers"></div>
+  </section>
+  <section class="pg-screen" data-state="connected" data-caption="Хранилище: отказ и повтор · флаги и эмодзи">
+    <div class="toast is-open">Нет доступа к защищенному хранилищу. Разрешите доступ и повторите действие.</div>
+    <div class="pg-page sv-page">
+      <div class="pg-header">
+        <span class="t-h1 pg-grow">Серверы</span>
+        <button class="btn-icon steady" data-spin data-toast="Нет доступа к защищенному хранилищу. Разрешите доступ и повторите действие." aria-label="Обновить серверы"><i data-icon="Refresh" data-size="20"></i></button>
+        <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить сервер"><i data-icon="Plus" data-size="22"></i></button>
+      </div>
+      <div class="pg-stack pg-gap-12">
+        <div class="sv-group">
+          <div class="sv-group-head"><span class="t-overline pg-grow">Основной список · 2</span><span class="t-caption">обновлено 07:23</span></div>
+          <div class="sv-items">
+            <div class="sv-row" data-proto="vless">
+              <button class="segment on"><span class="country-glyph"><img src="../assets/countries/US.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">🇺🇸 USA · DIRECT</span><span class="sv-addr pg-ellipsis">198.51.100.201 · VLESS · REALITY</span></span><span class="sv-tag">активен</span><span class="latency good sv-ping">42 мс</span></button>
+              <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере США"><i data-icon="More" data-size="18"></i></button>
+            </div>
+            <div class="sv-row" data-proto="vless">
+              <button class="segment"><span class="country-glyph"><img src="../assets/countries/DE.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">⚡ 🇩🇪 Germany-1 DIRECT (TCP)</span><span class="sv-addr pg-ellipsis">198.51.100.140 · VLESS · REALITY</span></span><span class="latency sv-ping"></span></button>
+              <button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере Германия"><i data-icon="More" data-size="18"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pg-page-end"></div>
+    </div>
+    <div class="pg-island" data-active="servers"></div>
+  </section>
+  <section class="pg-screen" data-os="desktop" data-state="connected" data-caption="Замеры: компактный список">
+    <div class="pg-page sv-page">
+      <div class="pg-header"><span class="t-h1 pg-grow">Серверы</span><button class="btn-icon steady" data-spin data-toast="Замер недоступен — проверьте службу" aria-label="Обновить серверы"><i data-icon="Refresh" data-size="20"></i></button><button class="btn-icon" data-nav="03-import.html" aria-label="Добавить сервер"><i data-icon="Plus" data-size="22"></i></button></div>
+      <div class="pg-stack pg-gap-12">
+        <div class="sv-group">
+          <div class="sv-group-head"><span class="t-overline pg-grow">Основной список · 3</span><span class="t-caption">обновлено 07:23</span></div>
+          <div class="sv-list segments">
+            <div class="sv-row"><button class="segment on"><span class="country-glyph"><img src="../assets/countries/NL.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Нидерланды 01</span><span class="sv-addr pg-ellipsis">203.0.113.24 · VLESS · REALITY</span></span><span class="sv-tag">активен</span><span class="latency good sv-ping">42 мс</span></button><button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере"><i data-icon="More" data-size="18"></i></button></div>
+            <div class="sv-row"><button class="segment"><span class="country-glyph"><img src="../assets/countries/DE.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Германия 01</span><span class="sv-addr pg-ellipsis">198.51.100.140 · VLESS · REALITY</span></span><span class="latency bad sv-ping">Нет связи</span></button><button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере"><i data-icon="More" data-size="18"></i></button></div>
+            <div class="sv-row"><button class="segment"><span class="country-glyph"><img src="../assets/countries/FI.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Финляндия 01</span><span class="sv-addr pg-ellipsis">192.0.2.150 · VLESS · REALITY</span></span><span class="latency bad sv-ping" title="Подробности проверки — в карточке сервера"></span></button><button class="btn-icon sv-more" data-nav="11-server-card.html" aria-label="Подробнее о сервере"><i data-icon="More" data-size="18"></i></button></div>
+          </div>
+        </div>
+      </div>
+      <div class="pg-page-end"></div>
+    </div>
+    <div class="pg-island" data-active="servers"></div>
+  </section>
+  <section class="pg-screen" data-state="connected" data-caption="Проверка по мере готовности: путь и актуальность">
+    <div class="pg-page sv-page">
+      <div class="pg-header"><span class="t-h1 pg-grow">Серверы</span><button class="btn-icon steady" data-spin aria-label="Обновить серверы"><i data-icon="Refresh" data-size="20"></i></button></div>
+      <div class="pg-stack pg-gap-12">
+        <span class="t-caption t-wrap">Проверено серверов: 1 из 3</span>
+        <span class="t-caption t-wrap">Проверено через текущий VPN; прямой путь может отличаться.</span>
+        <div class="sv-list segments">
+          <div class="sv-row"><button class="segment on"><span class="country-glyph"><img src="../assets/countries/NL.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Нидерланды 01</span><span class="sv-addr pg-ellipsis">203.0.113.24 · VLESS · REALITY</span></span><span class="sv-tag">активен</span><span class="latency good sv-ping">42 мс</span></button></div>
+          <div class="sv-row"><button class="segment"><span class="country-glyph"><img src="../assets/countries/DE.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Германия 01</span><span class="sv-addr pg-ellipsis">198.51.100.140 · VLESS · XHTTP</span></span><span class="latency sv-ping" title="Проверяем">…</span></button></div>
+          <div class="sv-row"><button class="segment"><span class="country-glyph"><img src="../assets/countries/FI.png" alt="" /></span><span class="sv-text"><span class="t-strong pg-ellipsis">Финляндия 01</span><span class="sv-addr pg-ellipsis">192.0.2.150 · VLESS · REALITY</span></span><span class="latency sv-ping" title="Предыдущий замер: сеть или подключение изменились. Обновите проверку."></span></button></div>
+        </div>
+        <span class="t-caption t-wrap">В списке результат последней ручной проверки: пинг или «Нет связи», а также «выбран» и «активен». До проверки поле пустое. Проверка списка запускается только кнопкой. Подробности — в отчете.</span>
+      </div>
+      <div class="pg-page-end"></div>
     </div>
     <div class="pg-island" data-active="servers"></div>
   </section>

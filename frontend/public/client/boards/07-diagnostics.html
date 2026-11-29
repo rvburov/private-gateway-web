@@ -1,3 +1,5 @@
+<!-- Десктоп 2026-11-29: аварийный выход ядра обрабатывается вне замка Process; статус, переподключение и остановка службы продолжают отвечать. -->
+<!-- Десктоп 2026-11-29: «Через сервер» сопоставим с главной и ручным списком; новое соединение отдельно. В экспорте текущие предупреждения отделены от истории. -->
 <!doctype html>
 <html lang="ru">
 <head>
@@ -6,10 +8,8 @@
 <title>7 · Проверка и логи — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Шапка «Проверка» стоит, прокручивается только содержимое (Grid RowDefinitions="Auto,*" программы) */
   .check-header { height: 60px; display: flex; align-items: center; padding: 0 var(--side); }
@@ -74,10 +74,14 @@
 </head>
 <body>
 <p class="pg-board-note">Проверка и логи (CheckPage программы). Шапка стоит, содержимое прокручивается под островком. «Проверить» —
-  стрелка крутится, «Экспорт отчета» сохраняет обезличенный отчет. Ниже — «Задержка» (сюда ведет плитка «Пинг» главного экрана),
+  стрелка крутится, «Экспорт отчета» сохраняет обезличенный отчет. На macOS отчет также содержит только количества
+  зашифрованных записей и отложенной очистки, состояние общего ключа; его экспорт не читает секреты и не запрашивает пароль.
+  В отчете всех платформ — раздел DNS (выбор, вид своего адреса без него самого, FakeDNS, локальная сеть) и «Ошибки и
+  предупреждения» журнала одной строкой с числом повторов (на телефонах — с решения 750).
+  На десктопе «Через сервер» сопоставим с главной и ручным списком; время нового соединения показано отдельно. На iOS главная обновляет такой же вид HTTP-замера примерно раз в 15 секунд. На Android главная использует последний ручной прогретый замер профиля из списка, а «Через сервер» — отдельную HTTP-проверку. Точное равенство чисел разных моментов не обещается. Текущие предупреждения и прежняя история разделяются в отчете. Ниже — «Задержка» (сюда ведет плитка «Пинг» главного экрана),
   «Что на этом компьютере может мешать» («Исправить» убирает переменную пользователя), сетевой инспектор, «Лаборатория» и журнал
   службы: новые записи сверху, адреса и секреты — звездочками. Экраны: результаты проверок, идет проверка, блокировка, защита выключена
-  и найдено, что мешает. На десктопе строка DNS отдельно показывает прямой ответ, отсутствие ответа, недоступную пробу и тайм-аут.</p>
+  и найдено, что мешает. На десктопе строка DNS отдельно показывает прямой ответ, отсутствие ответа, недоступную пробу и тайм-аут. Ошибка отдельной пробы не скрывает известные состояния службы, ядра и блока; только неудачная строка остается без результата. Смена подключения делает прежнее измерение неактуальным. В «До и после VPN» неизмеренный IPv6 также не означает, что он закрыт.</p>
 
 <div class="pg-screens">
   <!-- ===================== Защищено ===================== -->
@@ -95,28 +99,28 @@
         <div class="card check-card" aria-label="Результаты проверки">
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Служба</span><span class="t-caption t-wrap">Работает, канал связи с интерфейсом защищен</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Служба</span><span class="t-caption t-wrap">Работает, канал защищен</span></span>
               <span class="check-chip">OK</span>
             </div>
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Сетевое ядро</span><span class="t-caption t-wrap">Xray-core запущен, конфигурация применена</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Сетевое ядро</span><span class="t-caption t-wrap">Xray-core работает</span></span>
               <span class="check-chip">OK</span>
             </div>
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Весь трафик</span><span class="t-caption t-wrap">TUN-адаптер активен, маршрут по умолчанию → туннель</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Весь трафик</span><span class="t-caption t-wrap">Идет через туннель</span></span>
               <span class="check-chip">OK</span>
             </div>
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Блок при обрыве</span><span class="t-caption t-wrap">Правила брандмауэра активны: <span data-os-word="engine">Windows Filtering Platform</span></span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Блок при обрыве</span><span class="t-caption t-wrap">Включен</span></span>
               <span class="check-chip">OK</span>
             </div>
-            <div class="check-row tone-accent top" data-os="desktop">
+            <div class="check-row tone-accent" data-os="desktop">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Прямой ответ DNS по IPv4 UDP/53 не получен. Это не доказывает отсутствие обхода: DoH/DoT браузера и список внешних DNS-узлов не проверялись.</span></span>
-              <span class="check-chip">Не подтверждено</span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Утечка не найдена, браузер не проверен</span></span>
+              <span class="check-chip">Частично</span>
             </div>
             <div data-os="phone" class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
@@ -140,7 +144,7 @@
             </div>
             <div class="check-row tone-caution" data-os="windows">
               <span class="check-dot"><i data-icon="Chip.Warn" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Защита WSL2 и Hyper-V</span><span class="t-caption t-wrap">Туннель поднят. Путь трафика виртуальных машин и блокировка при обрыве отдельно не проверены. Наличие правил не подтверждает путь трафика всех ВМ. Внешние коммутаторы Hyper-V, Windows Sandbox и контейнеры WinNAT отдельно не проверены.</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Защита WSL2 и Hyper-V</span><span class="t-caption t-wrap">Трафик ВМ не проверен</span></span>
               <span class="check-chip">Не проверено</span>
             </div>
         </div>
@@ -149,7 +153,7 @@
         <div class="sec-head"><span class="t-overline pg-grow">Задержка</span><button class="btn-link" data-toast="Меряем до сервера, через сервер и новое соединение — по три раза…">Обновить</button></div>
         <div class="card check-card" aria-label="Задержка">
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">До сервера</span><span class="t-caption t-wrap">прямое соединение с сервером — один круг по сети</span></span><span class="t-title delay-value">38 мс</span></div>
-            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap">запрос по открытому соединению — это «Пинг» на главной</span></span><span class="t-title delay-value">42 мс</span></div>
+            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap" data-os="desktop">запрос по открытому соединению — это «Пинг» на главной</span><span class="t-caption t-wrap" data-os="phone" data-ui-text="diag.delay.through.mobile.text">запрос по открытому соединению</span></span><span class="t-title delay-value">42 мс</span></div>
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Новое соединение</span><span class="t-caption t-wrap">так открывается каждый новый сайт</span></span><span class="t-title delay-value">160 мс</span></div>
             <span class="t-caption delay-updated">Обновлено 15:42:12</span>
         </div>
@@ -298,7 +302,7 @@
         <div class="sec-head"><span class="t-overline pg-grow">Задержка</span><button class="btn-link" data-toast="Меряем до сервера, через сервер и новое соединение — по три раза…">Обновить</button></div>
         <div class="card check-card" aria-label="Задержка">
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">До сервера</span><span class="t-caption t-wrap">прямое соединение с сервером — один круг по сети</span></span><span class="t-title delay-value">—</span></div>
-            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap">запрос по открытому соединению — это «Пинг» на главной</span></span><span class="t-title delay-value">—</span></div>
+            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap" data-os="desktop">запрос по открытому соединению — это «Пинг» на главной</span><span class="t-caption t-wrap" data-os="phone" data-ui-text="diag.delay.through.mobile.text">запрос по открытому соединению</span></span><span class="t-title delay-value">—</span></div>
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Новое соединение</span><span class="t-caption t-wrap">так открывается каждый новый сайт</span></span><span class="t-title delay-value">—</span></div>
             <span class="t-caption t-wrap delay-note">Меряем до сервера, через сервер и новое соединение — по три раза…</span>
             <span class="t-caption delay-updated"></span>
@@ -398,7 +402,7 @@
         <div class="card check-card" aria-label="Результаты проверки">
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Служба</span><span class="t-caption t-wrap">Работает, канал связи с интерфейсом защищен</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Служба</span><span class="t-caption t-wrap">Работает, канал защищен</span></span>
               <span class="check-chip">OK</span>
             </div>
             <div class="check-row tone-warning">
@@ -408,17 +412,17 @@
             </div>
             <div class="check-row tone-warning">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Весь трафик</span><span class="t-caption t-wrap">Остановлен блоком при обрыве — утечки нет</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Весь трафик</span><span class="t-caption t-wrap">Остановлен блоком, утечки нет</span></span>
               <span class="check-chip">Стоп</span>
             </div>
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Блок при обрыве</span><span class="t-caption t-wrap">Правила брандмауэра активны: <span data-os-word="engine">Windows Filtering Platform</span></span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Блок при обрыве</span><span class="t-caption t-wrap">Включен</span></span>
               <span class="check-chip">OK</span>
             </div>
-            <div class="check-row tone-accent top" data-os="desktop">
+            <div class="check-row tone-accent" data-os="desktop">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Служба передала состояние DNS-политики без уточнения сетевой пробы. Это не подтверждение проверки всех DNS-путей браузера.</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Защита DNS включена, браузер не проверен</span></span>
               <span class="check-chip">Снимок службы</span>
             </div>
             <div data-os="phone" class="check-row tone-success">
@@ -433,7 +437,7 @@
             </div>
             <div class="check-row tone-warning">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">IP для сайтов</span><span class="t-caption t-wrap">Трафик остановлен: сайты не видят ни один ваш IP</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">IP для сайтов</span><span class="t-caption t-wrap">Трафик остановлен, IP не виден</span></span>
               <span class="check-chip">Скрыт</span>
             </div>
             <div class="check-row tone-success">
@@ -443,7 +447,7 @@
             </div>
             <div class="check-row tone-caution" data-os="windows">
               <span class="check-dot"><i data-icon="Chip.Warn" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Защита WSL2 и Hyper-V</span><span class="t-caption t-wrap">Оба правила Hyper-V включены и блокируют входящие и исходящие соединения. Проверка трафика ВМ не выполнена. Наличие правил не подтверждает путь трафика всех ВМ. Внешние коммутаторы Hyper-V, Windows Sandbox и контейнеры WinNAT отдельно не проверены.</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Защита WSL2 и Hyper-V</span><span class="t-caption t-wrap">Правила Hyper-V включены</span></span>
               <span class="check-chip">Не проверено</span>
             </div>
         </div>
@@ -452,7 +456,7 @@
         <div class="sec-head"><span class="t-overline pg-grow">Задержка</span><button class="btn-link" data-toast="Меряем до сервера, через сервер и новое соединение — по три раза…">Обновить</button></div>
         <div class="card check-card" aria-label="Задержка">
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">До сервера</span><span class="t-caption t-wrap">прямое соединение с сервером — один круг по сети</span></span><span class="t-title delay-value">—</span></div>
-            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap">запрос по открытому соединению — это «Пинг» на главной</span></span><span class="t-title delay-value">—</span></div>
+            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap" data-os="desktop">запрос по открытому соединению — это «Пинг» на главной</span><span class="t-caption t-wrap" data-os="phone" data-ui-text="diag.delay.through.mobile.text">запрос по открытому соединению</span></span><span class="t-title delay-value">—</span></div>
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Новое соединение</span><span class="t-caption t-wrap">так открывается каждый новый сайт</span></span><span class="t-title delay-value">—</span></div>
             <span class="t-caption t-wrap delay-note">Подключитесь — задержка меряется через сервер</span>
             <span class="t-caption delay-updated"></span>
@@ -553,7 +557,7 @@
         <div class="card check-card" aria-label="Результаты проверки">
             <div class="check-row tone-success">
               <span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Служба</span><span class="t-caption t-wrap">Работает, канал связи с интерфейсом защищен</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Служба</span><span class="t-caption t-wrap">Работает, канал защищен</span></span>
               <span class="check-chip">OK</span>
             </div>
             <div class="check-row tone-danger">
@@ -568,12 +572,12 @@
             </div>
             <div class="check-row tone-danger">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Блок при обрыве</span><span class="t-caption t-wrap">Выключен в настройках или защита выключена</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Блок при обрыве</span><span class="t-caption t-wrap">Выключен</span></span>
               <span class="check-chip">Выкл.</span>
             </div>
-            <div class="check-row tone-danger top" data-os="desktop">
+            <div class="check-row tone-danger" data-os="desktop">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">DNS-защита не применена. Какой резолвер использует браузер, эта проверка не определяет.</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Защита DNS не применена</span></span>
               <span class="check-chip">Не применена</span>
             </div>
             <div data-os="phone" class="check-row tone-danger">
@@ -598,7 +602,7 @@
             </div>
             <div class="check-row tone-danger" data-os="windows">
               <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-              <span class="check-text"><span class="t-strong pg-ellipsis">Защита WSL2 и Hyper-V</span><span class="t-caption t-wrap">Блокировка виртуальных машин выключена. Наличие правил не подтверждает путь трафика всех ВМ. Внешние коммутаторы Hyper-V, Windows Sandbox и контейнеры WinNAT отдельно не проверены.</span></span>
+              <span class="check-text"><span class="t-strong pg-ellipsis">Защита WSL2 и Hyper-V</span><span class="t-caption t-wrap">Блокировка ВМ выключена</span></span>
               <span class="check-chip">Выключено</span>
             </div>
         </div>
@@ -607,7 +611,7 @@
         <div class="sec-head"><span class="t-overline pg-grow">Задержка</span><button class="btn-link" data-toast="Меряем до сервера, через сервер и новое соединение — по три раза…">Обновить</button></div>
         <div class="card check-card" aria-label="Задержка">
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">До сервера</span><span class="t-caption t-wrap">прямое соединение с сервером — один круг по сети</span></span><span class="t-title delay-value">—</span></div>
-            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap">запрос по открытому соединению — это «Пинг» на главной</span></span><span class="t-title delay-value">—</span></div>
+            <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Через сервер</span><span class="t-caption t-wrap" data-os="desktop">запрос по открытому соединению — это «Пинг» на главной</span><span class="t-caption t-wrap" data-os="phone" data-ui-text="diag.delay.through.mobile.text">запрос по открытому соединению</span></span><span class="t-title delay-value">—</span></div>
             <div class="delay-row"><span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">Новое соединение</span><span class="t-caption t-wrap">так открывается каждый новый сайт</span></span><span class="t-title delay-value">—</span></div>
             <span class="t-caption t-wrap delay-note">Подключитесь — задержка меряется через сервер</span>
             <span class="t-caption delay-updated"></span>
@@ -726,7 +730,7 @@
         <div class="card check-card" aria-label="Результат проверки DNS">
           <div class="check-row tone-warning top">
             <span class="check-dot"><i data-icon="Chip.Warn" data-stroke="3.2"></i></span>
-            <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Получен прямой ответ DNS через внешний интерфейс в обход туннеля: IPv4 UDP/53. Проверка выявила открытый контрольный путь; DoH/DoT браузера и список внешних DNS-узлов не проверялись.</span></span>
+            <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Запрос DNS прошел мимо туннеля</span></span>
             <span class="check-chip">Прямой ответ</span>
           </div>
         </div>
@@ -747,7 +751,7 @@
         <div class="card check-card" aria-label="Результат проверки DNS">
           <div class="check-row tone-accent top">
             <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-            <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Прямая проба DNS по IPv4 UDP/53 недоступна или не выполнялась. Вывод об отсутствии обхода не сделан; DoH/DoT браузера не проверялись.</span></span>
+            <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Проверка DNS не выполнялась</span></span>
             <span class="check-chip">Не измерено</span>
           </div>
         </div>
@@ -768,13 +772,61 @@
         <div class="card check-card" aria-label="Результат проверки DNS">
           <div class="check-row tone-accent top">
             <span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span>
-            <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Проверка DNS не завершилась вовремя. Это неизвестный результат, а не подтверждение отсутствия обхода. DoH/DoT браузера этой пробой не измеряются.</span></span>
+            <span class="check-text"><span class="t-strong pg-ellipsis">DNS</span><span class="t-caption t-wrap">Проверка DNS не успела</span></span>
             <span class="check-chip">Нет результата</span>
           </div>
         </div>
       </div>
       <div class="pg-page-end"></div>
     </div>
+    <div class="pg-island" data-active="check"></div>
+  </section>
+  <!-- Завершенная проверка без ответа не оставляет вечные индикаторы ожидания. Статус VPN приходит отдельно.
+       Отсутствующая служба дает этот результат и при ожидании Windows pipe, и при отказе Unix-сокета. -->
+  <section class="pg-screen" data-os="desktop" data-state="connected" data-caption="Проверка завершена: нет результата службы">
+    <div class="check-header"><span class="t-h1">Проверка</span></div>
+    <div class="pg-page"><div class="check-body">
+      <div class="check-actions"><button class="btn-primary" data-spin aria-label="Проверить"><i data-icon="Refresh" data-stroke="2.2" data-size="18"></i><span>Проверить</span></button><button class="btn-secondary">Экспорт отчета</button></div>
+      <p class="t-caption t-wrap">Статус VPN получен отдельно. Эта проверка не подтвердила состояние защиты.</p>
+      <div class="card check-card">
+        <div class="check-row tone-accent top"><span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">Служба</span><span class="t-caption t-wrap">Служба не ответила — повторите</span></span><span class="check-chip">Нет результата</span></div>
+        <div class="check-row tone-accent top"><span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">Сетевое ядро</span><span class="t-caption t-wrap">Нет результата — повторите</span></span><span class="check-chip">Нет результата</span></div>
+        <div class="check-row tone-accent top"><span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">DNS</span><span class="t-caption t-wrap">Нет результата — повторите</span></span><span class="check-chip">Нет результата</span></div>
+      </div>
+      <p class="t-caption t-wrap">Если служба не поддерживает запрос: «Установленная служба не поддерживает эту проверку. Обновите службу вместе с приложением.»</p>
+    </div><div class="pg-page-end"></div></div>
+    <div class="pg-island" data-active="check"></div>
+  </section>
+  <section class="pg-screen" data-os="desktop" data-state="connected" data-caption="Частичный результат: одна проба не выполнена">
+    <div class="check-header"><span class="t-h1">Проверка</span></div>
+    <div class="pg-page"><div class="check-body">
+      <div class="check-actions"><button class="btn-primary" data-spin aria-label="Проверить"><i data-icon="Refresh" data-stroke="2.2" data-size="18"></i><span>Проверить</span></button><button class="btn-secondary">Экспорт отчета</button></div>
+      <span class="t-caption t-wrap check-note">Проверки только читают состояние и ничего не меняют. Отчет обезличен: публичные адреса — метками, без ключей, UUID, ссылок, адресов списков серверов и сайтов и названия вашей сети.</span>
+      <div class="card check-card">
+        <div class="check-row tone-success"><span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">Служба</span><span class="t-caption t-wrap">Работает, канал защищен</span></span><span class="check-chip">OK</span></div>
+        <div class="check-row tone-success"><span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">Сетевое ядро</span><span class="t-caption t-wrap">Xray-core работает</span></span><span class="check-chip">OK</span></div>
+        <div class="check-row tone-success"><span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">Блок при обрыве</span><span class="t-caption t-wrap">Включен</span></span><span class="check-chip">OK</span></div>
+        <div class="check-row tone-accent top"><span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">DNS</span><span class="t-caption t-wrap">Проверка не удалась — повторите</span></span><span class="check-chip">Нет результата</span></div>
+        <div class="check-row tone-success"><span class="check-dot"><i data-icon="Chip.Ok" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">IP для сайтов</span><span class="t-caption t-wrap">203.0.113.24 · Амстердам · дата-центр</span></span><span class="check-chip">Скрыт</span></div>
+      </div>
+      <div class="card check-card" aria-label="Состояние после смены подключения">
+        <div class="check-row tone-accent top"><span class="check-dot"><i data-icon="Chip.Dash" data-stroke="3.2"></i></span><span class="check-text"><span class="t-strong">IPv6</span><span class="t-caption t-wrap">Сеть изменилась — повторите</span></span><span class="check-chip">Нет результата</span></div>
+      </div>
+    </div><div class="pg-page-end"></div></div>
+    <div class="pg-island" data-active="check"></div>
+  </section>
+  <section class="pg-screen" data-state="connected" data-caption="Лаборатория на телефоне: факты и границы проверки">
+    <div class="check-header"><span class="t-h1">Лаборатория</span></div>
+    <div class="pg-page"><div class="check-body">
+      <span class="t-caption t-wrap">Android и iOS: используются сведения этого устройства и результаты явной проверки. Неизмеренные участки сети не показываются как проверенные.</span>
+      <div class="card links-card">
+        <button class="link-row" data-info="Проверка выполняется по вашему нажатию: имя сайта, соединение и защищенный запрос. Ответ TCP еще не доказывает работу сайта."><span class="row-icon"><i data-icon="Lab.Site"></i></span><span class="pg-stack pg-grow"><span class="t-strong">Путь до сайта</span><span class="t-caption t-wrap">DNS, TCP, TLS и запрос: измеренные этапы</span></span><i data-icon="ChevronRight" class="chevron"></i></button>
+        <button class="link-row" data-info="Семь уровней сети — объяснение, а не автоматический сертификат исправности. Отдельно показываются факты о текущем подключении."><span class="row-icon"><i data-icon="Lab.Layers"></i></span><span class="pg-stack pg-grow"><span class="t-strong">Как устроена сеть</span><span class="t-caption t-wrap">Уровни и протоколы на данных телефона</span></span><i data-icon="ChevronRight" class="chevron"></i></button>
+        <button class="link-row" data-info="Только локальные события состояния туннеля. Адреса и секреты маскируются."><span class="row-icon"><i data-icon="Clock"></i></span><span class="pg-stack pg-grow"><span class="t-strong">События сети</span><span class="t-caption t-wrap">Смена сети, подключение и ошибки</span></span><i data-icon="ChevronRight" class="chevron"></i></button>
+        <button class="link-row" data-info="Вывод относится к последней проверке. Тайм-аут не устанавливает, где именно потерян запрос."><span class="row-icon"><i data-icon="Search"></i></span><span class="pg-stack pg-grow"><span class="t-strong">Почему сайт не открывается</span><span class="t-caption t-wrap">Последний результат по этапам</span></span><i data-icon="ChevronRight" class="chevron"></i></button>
+        <button class="link-row" data-info="Сравниваются только сохраненные измеренные состояния. Адрес роутера и путь провайдера не выдумываются."><span class="row-icon"><i data-icon="Adv.Routing"></i></span><span class="pg-stack pg-grow"><span class="t-strong">Как меняется путь при VPN</span><span class="t-caption t-wrap">Известные состояния до и после подключения</span></span><i data-icon="ChevronRight" class="chevron"></i></button>
+      </div>
+    </div><div class="pg-page-end"></div></div>
     <div class="pg-island" data-active="check"></div>
   </section>
 </div>

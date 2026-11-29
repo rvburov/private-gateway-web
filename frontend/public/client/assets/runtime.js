@@ -92,13 +92,18 @@
     notify();
   }
   function captureView() {
-    var visible = Array.from(app.querySelectorAll("[data-page]")).find(function (item) { return !item.hidden; });
+    var visible = Array.from(app.querySelectorAll("[data-page]")).find(function (item) {
+      return !item.hidden && !item.parentElement.closest("[hidden]");
+    });
     var tab = app.querySelector(".tab.on[data-panel]");
     return { page: visible && visible.dataset.page, tab: tab && tab.dataset.panel };
   }
   function restoreView(view) {
     if (!view) { return; }
-    if (view.page && app.querySelector('[data-page="' + CSS.escape(view.page) + '"]')) {
+    var page = view.page && app.querySelector('[data-page="' + CSS.escape(view.page) + '"]');
+    // Android и десктоп имеют разные шаги обновления. Страница скрытой
+    // платформы не должна спрятать начальный шаг выбранной ОС.
+    if (page && !page.parentElement.closest("[hidden]")) {
       app.querySelectorAll("[data-page]").forEach(function (item) { item.hidden = item.dataset.page !== view.page; });
     }
     if (view.tab) {

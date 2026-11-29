@@ -149,6 +149,16 @@ Playwright. `PGWEB_BROWSER_URL` меняет адрес стенда; снимк
 
 ## Автономный макет
 
+Рабочая демонстрация клиента находится в `frontend/public/client/`: `runtime.html` используется
+постоянным iframe лендинга, а `index.html` открывает общий каталог макета с разделами дизайна,
+десктопа, Android и iOS. Авторитетный источник — `docs/design/html` проекта клиента, точный
+коммит и SHA-256 исходников записаны в `frontend/public/client/source.json`.
+
+Синхронизация выполняется `scripts/sync-client-mockup.py --client <папка-клиента> --source-commit <полный-SHA>`.
+Контроллер сохраняет точки подключения iframe; runtime/embed адаптеры и демонстрационные переводы
+не заменяются исходной логикой клиента. `--prepare` предназначен только для локальной сверки
+незавершенной работы: такой экспорт не публикуется, пока источник не закреплен коммитом.
+
 История согласования: [docs/REFERENCE-REVIEW.md](docs/REFERENCE-REVIEW.md) и
 [docs/MOCKUP-VALIDATION.md](docs/MOCKUP-VALIDATION.md). Экспорт без сервера:
 

@@ -6,10 +6,8 @@
 <title>24 · Дизайн-система: компоненты — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Доска дизайн-системы — без рамки устройства. Каждый образец лежит на «сцене» (.pg-app): там работают переключатели,
      меню, диалоги, листы и подсказки app.js. Цвета, шрифты, скругления и тени — только var(--pg-…) */
@@ -115,6 +113,11 @@
   наведение и прочие состояния подписаны над столбцами и нарисованы принудительно, а живой образец рядом реагирует на мышь. Все
   нажимается: переключатели, флажки, сегменты (переход на «Только прокси» — через диалог), выпадающий список, плитки проверок с
   пояснением, вкладки, лист, диалоги, меню, подсказка, щит островка и выбор состояния. Не экран программы, поэтому без рамки устройства.</p>
+
+<p class="pg-board-note" data-os="phone">Android и iOS используют общие блоки меток версии, состояния сервера и итога проверки,
+  полос предупреждения и плиток действий. Android также использует общие кнопки-значки и маленькие кнопки вместо копий внутри
+  экранов. У маленькой кнопки видимая высота 36, область касания — не меньше 44; при обновлении подпись остается, стрелка вращается,
+  повторное действие недоступно. У плитки выбранное состояние и недоступность доступны чтению с экрана.</p>
 
 <div class="ds">
   <div class="ds-head">
@@ -254,6 +257,7 @@
         <li>Фокус с клавиатуры — рамка focus.ring 2 px с отступом 2</li>
         <li>Выключено: кнопки-надписи и строки — серый текст без фона, прозрачность 0,6 (решение 530); основная и второстепенная — 0,45</li>
         <li>Кнопка-значок 44 × 44 — зона нажатия layout.touchTarget</li>
+        <li data-os="phone">Маленькая кнопка: видимая высота 36, область касания 44; занятое действие не принимает повтор, подпись сохраняется</li>
       </ul>
     </section>
 
@@ -479,7 +483,7 @@
       <div class="pg-app ds-stage pg-stack pg-gap-10">
         <span class="ds-key" style="text-align: left">.badge</span>
         <div class="pg-row" style="gap: 6px; flex-wrap: wrap">
-          <span class="badge accent">Демо</span><span class="badge caution">демо</span><span class="badge success">Нет утечек</span>
+          <span class="badge accent">0.1.2</span><span class="badge caution">демо</span><span class="badge success">Нет утечек</span>
           <span class="badge warning">Стоп</span><span class="badge danger">Напрямую</span><span class="badge muted">Нет ответа</span>
           <span class="country-glyph"><img src="../assets/countries/NL.png" alt="" /></span><span class="country-glyph"><img src="../assets/countries/FI.png" alt="" /></span>
         </div>

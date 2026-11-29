@@ -1,3 +1,4 @@
+<!-- macOS 2026-11-29: после смены экрана принудительный кадр Metal согласует поверхность с текущим backing; логические размеры и токены не меняются. -->
 <!doctype html>
 <html lang="ru">
 <head>
@@ -6,10 +7,8 @@
 <title>20 · Окно на Windows, macOS, Linux — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Окно не меняет размер (CanResize="False"): у Windows кнопка «Развернуть» есть, но серая и не нажимается (стиль окна без
      WS_MAXIMIZEBOX при WS_MINIMIZEBOX), у macOS серая зеленая кнопка. Рамку рисует app.js — здесь только эти две кнопки. */
@@ -32,6 +31,11 @@
   <b>Linux</b>: рамку рисует оболочка — в GNOME название по центру и круглая кнопка «Закрыть» справа, в KDE — своя; значок в панели
   (AppIndicator / StatusNotifierItem). Нажимается все, как на доске 1: щит, «Сменить», стрелка обновления, глаз, плитки.</p>
 
+<p class="pg-board-note">Размер 440 × 760 задан в логических единицах. При переносе между мониторами, отключении внешнего экрана
+  и возвращении на Retina масштаб обновляется без перезапуска: текст, карточки, нижнее меню и область нажатия остаются согласованы.
+  Открытый выпадающий список при смене экрана закрывается. Пересчет масштаба не отключает VPN и не запускает новое подключение.
+  Проверка: <a href="../../../testing/display-scaling.md">сценарии смены экранов</a>.</p>
+
 <div class="pg-screens">
   <!-- ===================== Windows 10 / 11 ===================== -->
   <section class="pg-screen" data-device="windows" data-state="connected" data-caption="Windows 10 / 11">
@@ -40,7 +44,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -165,7 +169,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -290,7 +294,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>

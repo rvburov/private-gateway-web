@@ -14,7 +14,7 @@
     { file: "07-diagnostics.html", n: 7, title: "Проверка и логи", group: "Основные экраны" },
     { file: "08-tray.html", n: 8, title: "Меню в трее + подменю", group: "Основные экраны" },
     { file: "09-states.html", n: 9, title: "Состояния главного экрана", group: "Основные экраны" },
-    { file: "10-onboarding.html", n: 10, title: "Первый запуск", group: "Дополнительные экраны и сценарии" },
+    { file: "10-onboarding.html", n: 10, title: "Вход и первый запуск", group: "Дополнительные экраны и сценарии" },
     { file: "11-server-card.html", n: 11, title: "Карточка сервера", group: "Дополнительные экраны и сценарии" },
     { file: "12-subscriptions.html", n: 12, title: "Профили и списки серверов", group: "Дополнительные экраны и сценарии" },
     { file: "13-routing.html", n: 13, title: "Маршрутизация", group: "Дополнительные экраны и сценарии" },
@@ -24,17 +24,23 @@
     { file: "17-main-variants.html", n: 17, title: "Главная: прокси и вход в Wi-Fi", group: "Дополнительные экраны и сценарии" },
     { file: "18-dialogs.html", n: 18, title: "Диалоги подтверждения", group: "Дополнительные экраны и сценарии" },
     { file: "19-notifications.html", n: 19, title: "Уведомления: какие бывают", group: "Дополнительные экраны и сценарии" },
-    { file: "20-platforms.html", n: 20, title: "Окно на Windows, macOS, Linux", group: "Три ОС: Windows · macOS · Linux" },
-    { file: "21-platform-specifics.html", n: 21, title: "Трей, строка меню и установка службы по ОС", group: "Три ОС: Windows · macOS · Linux" },
-    { file: "22-notify-os.html", n: 22, title: "Уведомления на Windows, macOS, Linux", group: "Три ОС: Windows · macOS · Linux" },
+    { file: "20-platforms.html", n: 20, title: "Окно на Windows, macOS, Linux", group: "Особенности ОС" },
+    { file: "21-platform-specifics.html", n: 21, title: "Трей, строка меню и установка службы по ОС", group: "Особенности ОС" },
+    { file: "22-notify-os.html", n: 22, title: "Уведомления на Windows, macOS, Linux", group: "Особенности ОС" },
     { file: "23-ds-foundations.html", n: 23, title: "Дизайн-система: основы", group: "Дизайн-система" },
     { file: "24-ds-components.html", n: 24, title: "Дизайн-система: компоненты", group: "Дизайн-система" },
-    { file: "25-mobile-main.html", n: 25, title: "Мобильные: главный экран", group: "Мобильные: Android и iOS" },
-    { file: "26-mobile-system.html", n: 26, title: "Android и iOS: системные окна и технологии", group: "Мобильные: Android и iOS" },
+    { file: "25-mobile-main.html", n: 25, title: "Мобильные: главный экран", group: "Мобильные состояния и система" },
+    { file: "26-mobile-system.html", n: 26, title: "Android и iOS: системные окна и технологии", group: "Мобильные состояния и система" },
   ];
   var DEVICES = [
     { id: "windows", title: "Windows" }, { id: "macos", title: "macOS" }, { id: "linux", title: "Linux" },
     { id: "android", title: "Android" }, { id: "ios", title: "iOS" },
+  ];
+  var SECTIONS = [
+    { id: "design-system", title: "Дизайн-система", heading: "Дизайн-система Private Gateway", description: "Общие цвета, шрифты, размеры, значки, карточки, элементы управления и состояния для всех платформ." },
+    { id: "desktop", title: "Десктоп", heading: "Десктоп", description: "Общие экраны Windows, macOS и Linux. Переключатель ОС меняет рамку и платформенные особенности; отдельные доски показывают их рядом." },
+    { id: "android", title: "Android", heading: "Android", description: "Экраны приложения Android, мобильные состояния, системные разрешения и уведомления. Общие правила оформления — в дизайн-системе." },
+    { id: "ios", title: "iOS", heading: "iOS", description: "Экраны приложения iOS, мобильные состояния, системные разрешения и уведомления. Общие правила оформления — в дизайн-системе." },
   ];
   // Экраны островка: «Главная», «Серверы», «Проверка», «Настройки» (IslandNav программы)
   var NAV = [
@@ -54,6 +60,7 @@
     error: { label: "Ошибка", mark: "Mark.Alert" },
     off: { label: "Выключено", mark: "Mark.Off" },
     proxy: { label: "Прокси", mark: "Mark.Alert" },
+    filter: { label: "Фильтр сайтов", mark: "Mark.Alert" },
     paused: { label: "Пауза", mark: "Mark.Alert" },
     leak: { label: "Утечка IP", mark: "Mark.Alert" },
   };
@@ -108,7 +115,11 @@
     dnsBlock: "Запросы мимо туннеля отбрасываются, и LLMNR, NetBIOS: устройства сети — по адресу или .local.",
     dnsFake: "Быстрее, но может ломать некоторые программы.",
   };
+  // Имя устройства в карточке «Аккаунт» (доски 4, 18): десктоп — имя компьютера (Environment.MachineName),
+  // Android — Build.MANUFACTURER + " " + Build.MODEL; на iOS входа пока нет (mobile-parity.md).
+  var DEVICE_NAME = { windows: "DESKTOP-7K2Q4MA", macos: "MacBook-Air", linux: "work-laptop", android: "Google Pixel 8", ios: "iPhone · iOS 17.5" };
   Object.keys(OS).forEach(function (id) {
+    OS[id].device = DEVICE_NAME[id];
     Object.assign(OS[id], OS_GROUPS.desktop.indexOf(id) >= 0 ? DNS_DESKTOP : DNS_PHONE);
     // Заголовок сбоя: на телефоне службы нет — «Ошибка защиты» (DECISIONS.md, п. 21.5).
     OS[id].errorTitle = OS_GROUPS.desktop.indexOf(id) >= 0 ? "Ошибка службы" : "Ошибка защиты";
@@ -120,6 +131,10 @@
 
   var params = new URLSearchParams(location.search);
   var device = DEVICES.some(function (d) { return d.id === params.get("device"); }) ? params.get("device") : "windows";
+  var board = BOARDS.filter(function (b) { return location.pathname.endsWith("/" + b.file); })[0];
+  var section = SECTIONS.some(function (s) { return s.id === params.get("section"); }) ? params.get("section") : deviceSection(device);
+  section = boardSection(board, section);
+  device = sectionDevice(section, device);
   var thumb = params.get("thumb") === "1";
   var SVGNS = "http://www.w3.org/2000/svg";
 
@@ -150,8 +165,69 @@
     });
   }
 
+  function deviceSection(dev) {
+    return dev === "android" || dev === "ios" ? dev : "desktop";
+  }
+
+  function boardSection(target, preferred) {
+    if (!target) { return preferred; }
+    if (target.n === 23 || target.n === 24) { return "design-system"; }
+    if (target.n === 8 || target.n >= 20 && target.n <= 22) { return "desktop"; }
+    if (target.n >= 25 && preferred !== "android" && preferred !== "ios") { return "android"; }
+    return preferred === "design-system" ? "desktop" : preferred;
+  }
+
+  function sectionDevice(id, dev) {
+    if (id === "android" || id === "ios") { return id; }
+    return id === "design-system" || dev === "android" || dev === "ios" ? "windows" : dev;
+  }
+
+  function sectionBoards(id) {
+    return BOARDS.filter(function (b) {
+      if (id === "design-system") { return b.n === 23 || b.n === 24; }
+      if (id === "desktop") { return b.n <= 22; }
+      return (b.n <= 19 && b.n !== 8) || b.n >= 25;
+    });
+  }
+
   function withDevice(file, dev) {
-    return file + "?device=" + (dev || device) + (params.get("embed") === "1" ? "&thumb=1&embed=1" : "");
+    var target = BOARDS.filter(function (b) { return file.endsWith(b.file); })[0];
+    var targetSection = boardSection(target, dev ? deviceSection(dev) : section);
+    return file + "?section=" + targetSection + "&device=" + sectionDevice(targetSection, dev || device) + (params.get("embed") === "1" ? "&thumb=1&embed=1" : "");
+  }
+
+  function appendSections(bar, prefix) {
+    var links = document.createElement("div");
+    links.className = "pg-section-tabs";
+    links.setAttribute("role", "group");
+    links.setAttribute("aria-label", "Разделы макета");
+    SECTIONS.forEach(function (s) {
+      var a = document.createElement("a");
+      a.href = prefix + "index.html?section=" + s.id + "&device=" + sectionDevice(s.id, device);
+      a.textContent = s.title;
+      if (s.id === section) { a.setAttribute("aria-current", "page"); }
+      links.appendChild(a);
+    });
+    bar.appendChild(links);
+  }
+
+  function appendDesktopPicker(host, file) {
+    if (section !== "desktop") { return; }
+    var label = document.createElement("label");
+    label.className = "pg-device-picker";
+    label.textContent = "Операционная система";
+    var select = document.createElement("select");
+    select.className = "btn-select";
+    DEVICES.slice(0, 3).forEach(function (d) {
+      var option = document.createElement("option");
+      option.value = d.id;
+      option.textContent = d.title;
+      option.selected = d.id === device;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", function () { location.href = withDevice(file, select.value); });
+    label.appendChild(select);
+    host.appendChild(label);
   }
 
   // Форма островка — как IslandGeometry.Path программы: выступ под щит по центру
@@ -220,6 +296,14 @@
     root.querySelectorAll("[data-state-mark]").forEach(function (holder) {
       holder.innerHTML = "";
       holder.appendChild(icon("Shield", info.mark, "1.9"));
+    });
+    root.querySelectorAll("[data-web-ip]").forEach(function (ip) {
+      var measured = ["connected", "proxy", "filter", "off", "paused"].indexOf(state) >= 0;
+      var scope = ip.closest("[data-reveal-scope]");
+      var reveal = scope.querySelector("[data-reveal]");
+      var visible = !reveal || reveal.dataset.revealed === "1";
+      ip.textContent = measured ? (visible ? ip.dataset.plain : ip.dataset.masked) : "—";
+      scope.querySelectorAll("[data-ip-country]").forEach(function (flag) { flag.hidden = !measured || !visible; });
     });
     root.querySelectorAll("[data-show-state]").forEach(function (el) {
       el.hidden = el.dataset.showState.split(/\s+/).indexOf(state) < 0;
@@ -310,6 +394,7 @@
     wrap.appendChild(frame);
     applyOs(app, dev);
     app.querySelectorAll("[data-external-proxy]").forEach(function (form) { updateExternalProxy(form, false); });
+    app.querySelectorAll("[data-login]").forEach(updateLogin);
     app.querySelectorAll(".pg-island").forEach(function (island) { buildIsland(island, dev); });
     applyState(app, screen.dataset.state || "connected");
     updateExternalProxyPower(app);
@@ -334,22 +419,21 @@
     title.className = "pg-toolbar-title";
     title.textContent = board ? board.n + " · " + board.title : document.title;
     bar.appendChild(title);
-    DEVICES.forEach(function (d) {
-      var a = document.createElement("a");
-      a.href = location.pathname.split("/").pop() + "?device=" + d.id;
-      a.textContent = d.title;
-      if (d.id === device) { a.setAttribute("aria-current", "true"); }
-      bar.appendChild(a);
-    });
+    appendSections(bar, "../");
+    var tools = document.createElement("div");
+    tools.className = "pg-board-tools";
+    appendDesktopPicker(tools, board ? board.file : location.pathname.split("/").pop());
     var all = document.createElement("a");
-    all.href = withDevice(board ? "../index.html" : "index.html");
-    all.textContent = "Все экраны";
-    bar.appendChild(all);
+    all.href = withDevice("../index.html");
+    all.textContent = "Все экраны раздела";
+    tools.appendChild(all);
     if (board) {
-      var i = BOARDS.indexOf(board);
-      if (i > 0) { bar.insertAdjacentHTML("beforeend", '<a href="' + withDevice(BOARDS[i - 1].file) + '">‹ ' + BOARDS[i - 1].n + "</a>"); }
-      if (i < BOARDS.length - 1) { bar.insertAdjacentHTML("beforeend", '<a href="' + withDevice(BOARDS[i + 1].file) + '">' + BOARDS[i + 1].n + " ›</a>"); }
+      var boards = sectionBoards(section);
+      var i = boards.indexOf(board);
+      if (i > 0) { tools.insertAdjacentHTML("beforeend", '<a href="' + withDevice(boards[i - 1].file) + '">‹ ' + boards[i - 1].n + "</a>"); }
+      if (i >= 0 && i < boards.length - 1) { tools.insertAdjacentHTML("beforeend", '<a href="' + withDevice(boards[i + 1].file) + '">' + boards[i + 1].n + " ›</a>"); }
     }
+    bar.appendChild(tools);
     return bar;
   }
 
@@ -446,6 +530,15 @@
       label.textContent = missing ? form.dataset.powerLabel : (STATE[app.dataset.state] || STATE.off).label;
       if (missing) { label.dataset.uiText = "externalProxy.power.label"; } else { delete label.dataset.uiText; }
     });
+  }
+
+  // Форма входа (доска 10): «Войти» доступна, когда заполнены почта, пароль и код — 6 цифр (pattern) или резервный
+  // код, как CanSignIn десктопа и LoginUi.ready Android. Введенное остается в полях страницы: макет его не отправляет и не хранит.
+  function updateLogin(form) {
+    var ready = Array.prototype.every.call(form.querySelectorAll("input[data-login-field]"), function (input) {
+      return input.pattern ? new RegExp("^(?:" + input.pattern + ")$").test(input.value) : input.value.trim().length > 0;
+    });
+    form.querySelectorAll("[data-login-submit]").forEach(function (submit) { submit.disabled = !ready; });
   }
 
   function saveExternalProxy(form) {
@@ -628,15 +721,21 @@
       var scope = el.closest("[data-reveal-scope]") || app;
       var shown = el.dataset.revealed === "1";
       el.dataset.revealed = shown ? "0" : "1";
-      scope.querySelectorAll("[data-masked]").forEach(function (m) { m.textContent = shown ? m.dataset.masked : m.dataset.plain; });
-      scope.querySelectorAll("[data-ip-country]").forEach(function (flag) {
-        flag.querySelector("img").src = window.PG.resolveAsset("../assets/countries/" + (shown ? "UNKNOWN" : flag.dataset.ipCountry) + ".png");
+      var measured = ["connecting", "reconnecting", "blocked", "strict", "error"].indexOf(app.dataset.state) < 0;
+      scope.querySelectorAll("[data-masked]").forEach(function (m) {
+        m.textContent = m.hasAttribute("data-web-ip") && !measured ? "—" : shown ? m.dataset.masked : m.dataset.plain;
       });
-      // Значок — состояние, как MaskIcon программы: IP скрыт — глаз зачеркнут
+      scope.querySelectorAll("[data-ip-country]").forEach(function (flag) {
+        flag.hidden = shown || !measured;
+      });
+      // Пароль входа: поле показывает введенное или точки (тип поля), как «глаз» у пароля в программе
+      scope.querySelectorAll("input[data-reveal-input]").forEach(function (input) { input.type = shown ? "password" : "text"; });
+      // Значок — состояние, как MaskIcon программы: IP скрыт — глаз зачеркнут. У пароля — действие (data-icon-hidden/-shown)
       el.innerHTML = "";
-      el.appendChild(icon(shown ? "EyeOff" : "Eye", null, "2"));
-      el.firstChild.style.width = el.firstChild.style.height = "18px";
-      el.setAttribute("aria-label", shown ? "Показать IP" : "Скрыть IP");
+      el.appendChild(icon(shown ? (el.dataset.iconHidden || "EyeOff") : (el.dataset.iconShown || "Eye"), null, "2"));
+      el.firstChild.style.width = el.firstChild.style.height = (el.dataset.revealSize || "18") + "px";
+      if (el.hasAttribute("aria-pressed")) { el.setAttribute("aria-pressed", shown ? "false" : "true"); }
+      else { el.setAttribute("aria-label", shown ? "Показать IP" : "Скрыть IP"); }
     }
     if (el.matches("[data-remove]") && !el.matches("[data-confirm-yes]")) { remove(app, el.dataset.remove); }
     if (el.matches("[data-toast]")) { toast(app, el.dataset.toast); }
@@ -671,9 +770,21 @@
     if (!thumb) { body.insertBefore(buildToolbar(), body.firstChild); }
     else { body.style.padding = "16px"; }
     renderIcons(document);
+    document.querySelectorAll("[data-platform-device]").forEach(function (el) {
+      el.hidden = el.dataset.platformDevice !== device;
+    });
+    if (board && board.n === 26) {
+      var column = device === "ios" ? 3 : 2;
+      document.querySelectorAll(".ms-tech tr").forEach(function (row) {
+        Array.prototype.forEach.call(row.children, function (cell, i) { cell.hidden = i !== 0 && i !== column; });
+      });
+    }
     document.querySelectorAll(".pg-screens").forEach(function (holder) {
       holder.classList.add("pg-frames");
       Array.prototype.slice.call(holder.querySelectorAll(":scope > .pg-screen")).forEach(function (screen) {
+        if (board && board.n >= 25 && screen.dataset.device && screen.dataset.device !== device) {
+          screen.remove(); return;
+        }
         if (screen.dataset.os) {
           var allowed = [];
           screen.dataset.os.split(/\s+/).forEach(function (id) { allowed = allowed.concat(OS_GROUPS[id] || [id]); });
@@ -696,9 +807,15 @@
     document.addEventListener("input", function (e) {
       var form = e.target.closest && e.target.closest("[data-external-proxy]");
       if (form) { updateExternalProxy(form, true); }
+      var login = e.target.closest && e.target.closest("[data-login]");
+      if (login) { updateLogin(login); }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && lastApp) { lastApp._pending = null; closeAll(lastApp); }
+      // Enter в поле формы входа — «Войти», если она доступна
+      var login = e.key === "Enter" && e.target.matches && e.target.matches("input") && e.target.closest("[data-login]");
+      var submit = login && login.querySelector("[data-login-submit]");
+      if (submit && !submit.disabled) { e.preventDefault(); submit.click(); }
     });
   }
 
@@ -708,17 +825,21 @@
     var bar = document.createElement("nav");
     bar.className = "pg-toolbar";
     bar.innerHTML = '<span class="pg-toolbar-title">Private Gateway — макет v1.1 (HTML)</span>';
-    DEVICES.forEach(function (d) {
-      var a = document.createElement("a");
-      a.href = "index.html?device=" + d.id;
-      a.textContent = d.title;
-      if (d.id === device) { a.setAttribute("aria-current", "true"); }
-      bar.appendChild(a);
-    });
+    appendSections(bar, "");
     body.insertBefore(bar, body.firstChild);
     var host = document.querySelector("[data-gallery-host]") || body;
+    var info = SECTIONS.filter(function (s) { return s.id === section; })[0];
+    var heading = document.createElement("h1");
+    heading.className = "pg-gallery-title t-h1";
+    heading.textContent = info.heading;
+    host.appendChild(heading);
+    var description = document.createElement("p");
+    description.className = "pg-board-note";
+    description.textContent = info.description;
+    host.appendChild(description);
+    appendDesktopPicker(host, "index.html");
     var group = null, grid = null;
-    BOARDS.forEach(function (b) {
+    sectionBoards(section).forEach(function (b) {
       if (b.group !== group) {
         group = b.group;
         var h = document.createElement("h2");
@@ -732,8 +853,11 @@
       var a = document.createElement("a");
       a.href = withDevice("boards/" + b.file);
       a.innerHTML = '<div class="pg-thumb"><iframe loading="lazy" tabindex="-1" title=""></iframe></div><span class="t-strong"></span>';
-      a.querySelector("iframe").src = "boards/" + b.file + "?device=" + device + "&thumb=1";
-      a.querySelector("span").textContent = b.n + " · " + b.title;
+      var title = b.n === 25 ? "Главная: мобильные состояния" : b.n === 26 ? "Системные окна и технологии" : b.title;
+      var preview = a.querySelector("iframe");
+      preview.src = withDevice("boards/" + b.file) + "&thumb=1";
+      preview.title = title + " — " + info.title;
+      a.querySelector("span").textContent = b.n + " · " + title;
       grid.appendChild(a);
     });
   }

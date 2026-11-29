@@ -6,10 +6,8 @@
 <title>5 · Защита и утечки — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Подстраница настроек: шапка с «Назад» стоит, прокручивается только список (Grid RowDefinitions="Auto,*" программы) */
   .pg-frame .pg-page-header + .pg-page { top: 60px; }
@@ -52,7 +50,9 @@
 <p class="pg-board-note">Защита и утечки (ProtectionPage программы) — подстраница настроек: «Назад» ведет в «Настройки», островок виден.
   Выключить блок при обрыве — через диалог, включить строгий режим — тоже (без блока при обрыве он недоступен). «Открыть» у входа
   в Wi-Fi спрашивает и ставит паузу на 5 минут. «DNS в туннеле» и «Приоритет адресов» — меню, выбранный пункт синим полужирным, у нижнего края окна меню открывается вверх;
-  «Свой адрес…» открывает лист. Обнаружение устройств доступно только при разрешенной локальной сети.</p>
+  «Свой адрес…» открывает лист. Обнаружение устройств доступно только при разрешенной локальной сети. FakeDNS и «Проверять
+  утечки после подключения» — и на телефонах (решение 749): FakeDNS выключен, проверка включена; выключенная проверка меряет
+  выход только кнопкой «Проверить» на главной.</p>
 
 <div class="pg-screens">
   <section class="pg-screen" data-state="connected">
@@ -70,7 +70,7 @@
             <span class="setting-title">Kill Switch (fail-closed)</span>
             <span class="setting-caption">Обрыв, сбой ядра или службы — весь трафик блокируется <span data-os-word="firewall">брандмауэром Windows</span>. Исключение: только адрес выбранного сервера.</span>
           </div>
-          <button class="switch on" data-ks role="switch" aria-checked="true" aria-label="Kill Switch (fail-closed)" data-confirm-off="dlg-ks"></button>
+          <button class="switch" data-ks role="switch" aria-checked="false" aria-label="Kill Switch (fail-closed)" data-confirm-off="dlg-ks"></button>
         </div>
         <!-- Защита виртуальных машин (Windows): состояние сообщает служба -->
         <div class="pg-stack" data-os="windows" style="gap: 3px; padding: 0 0 12px">
@@ -84,7 +84,7 @@
             <span class="setting-title">Защита при загрузке <span data-os-word="name">Windows</span></span>
             <span class="setting-caption">Блокировка действует до старта службы, без окна утечки.</span>
           </div>
-          <button class="switch on" role="switch" aria-checked="true" aria-label="Защита при загрузке Windows"></button>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Защита при загрузке Windows"></button>
         </div>
         <div class="setting">
           <div class="setting-text">

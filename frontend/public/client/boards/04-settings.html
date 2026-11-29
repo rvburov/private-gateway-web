@@ -6,10 +6,8 @@
 <title>4 · Настройки — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Карточка настроек — Border.card Padding="16,4" программы: строки по 13 сверху и снизу, полосы между строками внутри полей */
   .card > .setting { padding: 13px 0; gap: 16px; }
@@ -64,17 +62,47 @@
 </style>
 </head>
 <body>
+<p class="pg-board-note">План настроек: мастер «Сеть, роутер и провайдер» — доступ к местной панели, DNS, путь до сервера и совместимость домашнего шлюза по модели и прошивке. Это будущая задача, в выпуск 0.3.1 она не входит. <a href="../../../roadmap/router-provider-settings.md">Объем и критерии приемки</a>.</p>
 <p class="pg-board-note">Настройки (SettingsPage программы). «Основные» сохраняются сразу; форма внешнего прокси на десктопе применяет черновик кнопкой «Сохранить прокси». «Только прокси» — только после диалога
   «Перейти в режим прокси?», обратно — «Перейти в режим VPN?». В режиме прокси блок при обрыве недоступен, а щит островка после подтверждения — «Прокси». Выключить блок при обрыве — тоже через
   диалог. Подпись под
   уведомлениями меняется по выбору. Строки «Для опытных» открывают свои экраны: 5, 6, 13, 12, 7, 14, 15. Справа — тот же экран в режиме
   «Только прокси»: отдельная внешняя цель, не выбранный VPN-сервер. Протокол и авторизация меняют поля и пояснения; Кнопка сохранения проверяет только форму, не сетевое подключение. В макете учетные данные остаются в памяти страницы и не отправляются.</p>
+<p class="pg-board-note">Первая карточка — «Аккаунт» (все платформы, решения 627 и 747): имя и почта участника сайта (имени нет — только почта),
+  «Это устройство: …» — имя компьютера или телефона, под которым устройство записано на сайте, и «Выйти». Выход — только после вопроса
+  «Выйти из аккаунта?» (доска 18): защита выключается, устройство удаляется из аккаунта, окно открывает вход с пустыми полями (доска 10).
+  На iOS имя устройства — модель и версия системы («iPhone · iOS 17.5»): имя, которое владелец дал телефону, iOS приложениям не открывает.</p>
 
 <div class="pg-screens">
+  <section class="pg-screen" data-os="desktop" data-state="off" data-caption="После входа · восстановление сети еще не подтверждено">
+    <div class="pg-page">
+      <span class="t-h1">Настройки</span>
+      <div class="card">
+        <p class="t-wrap" data-ui-text="account.network.failed">Не удалось подтвердить отключение защиты. Повторите восстановление сети.</p>
+        <button class="btn-secondary" data-ui-text="account.network.retry">Восстановить сеть</button>
+        <button class="btn-secondary" data-ui-text="account.network.service">Обновить службу</button>
+        <button class="btn-link" data-os="macos" data-ui-text="problem.background.open">Открыть настройки macOS</button>
+      </div>
+      <p class="t-wrap">Вход выполнен, настройки доступны. Подключение VPN разрешается после восстановления сети.</p>
+    </div>
+  </section>
   <!-- ===================== Режим VPN ===================== -->
   <section class="pg-screen" data-state="connected" data-caption="Режим «VPN · вся система»">
     <div class="pg-page">
       <div class="t-h1" style="margin: 18px var(--side) 12px">Настройки</div>
+
+      <!-- Аккаунт сайта — первым (решение 627): без входа программой не пользоваться; на iOS — с решения 747 -->
+      <span class="t-overline" style="display: block; margin: 0 calc(var(--side) + 6px) 8px" data-ui-text="settings.account.title">Аккаунт</span>
+      <div class="card account-card">
+        <div class="setting">
+          <div class="setting-text">
+            <span class="setting-title pg-ellipsis">Анна</span>
+            <span class="setting-caption pg-ellipsis">anna@example.org</span>
+            <span class="setting-caption t-wrap" data-ui-text="settings.account.device">Это устройство: <span data-os-word="device">DESKTOP-7K2Q4MA</span></span>
+          </div>
+          <button class="btn-secondary danger account-signout" data-open="dlg-signout-1" data-ui-text="settings.account.signOut">Выйти</button>
+        </div>
+      </div>
 
       <span class="t-overline" style="display: block; margin: 0 calc(var(--side) + 6px) 8px">Основные</span>
       <div class="card" style="margin: 0 var(--side); padding: 4px 16px">
@@ -131,12 +159,20 @@
           </div>
         </div>
 
-        <div class="setting" data-ks data-os="phone">
+        <!-- Android: блок при обрыве — системный (решение 738): одна строка, что сообщил Android, и лист «Как включить» -->
+        <button class="setting btn-plain" data-os="android" data-open="sheet-ks-android-1" style="width: 100%; text-align: left" aria-label="Блок при обрыве (Kill Switch): как включить">
+          <span class="setting-text">
+            <span class="setting-title">Блок при обрыве (Kill Switch)</span>
+            <span class="setting-caption">Интернет закрыт, пока VPN не подключен</span>
+          </span>
+          <span class="pg-row" style="gap: 4px; flex: none"><span class="t-strong" style="color: var(--pg-color-text-secondary)">выкл</span><i data-icon="ChevronRight" class="chevron"></i></span>
+        </button>
+        <div class="setting" data-ks data-os="ios">
           <div class="setting-text">
             <span class="setting-title" id="ks-title-1"><span data-os="desktop" data-ui-text="desktop.settings.ks.title">Блокировать интернет при обрыве VPN</span><span data-os="phone">Блок при обрыве (Kill Switch)</span></span>
             <span class="setting-caption"><span data-os="desktop" data-ui-text="desktop.settings.ks.text">Если связь с VPN пропадет, интернет остановится до восстановления защиты.</span><span data-os="phone">Нет туннеля — нет интернета. Защита от утечек при обрыве.</span></span>
           </div>
-          <button class="switch on" role="switch" aria-checked="true" aria-labelledby="ks-title-1" data-confirm-off="dlg-ks"></button>
+          <button class="switch" role="switch" aria-checked="false" aria-labelledby="ks-title-1" data-confirm-off="dlg-ks"></button>
         </div>
 
         <div class="setting" data-os="desktop">
@@ -223,11 +259,12 @@
         <button class="link-row" data-nav="15-about.html">
           <span class="row-icon"><i data-icon="Adv.About" data-stroke="1.9"></i></span>
           <span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">О программе</span><span class="t-caption pg-ellipsis">Версии, обновление, лицензии</span></span>
+          <span data-os="android" title="Найдена новая версия: «Скачать и установить» — в «О программе»" style="flex: none; padding: 2px 8px; border-radius: var(--pg-radius-chip); background: var(--pg-color-accent-tint); color: var(--pg-color-accent-text); font-size: var(--pg-type-small-size); font-weight: 600">Новое</span>
           <i data-icon="ChevronRight" class="chevron"></i>
         </button>
       </div>
 
-      <div class="t-caption pg-center" style="margin: 14px var(--side) 0">Private Gateway Client Демо · служба: работает · ядро: Xray-core</div>
+      <div class="t-caption pg-center" style="margin: 14px var(--side) 0">Private Gateway Client 0.1.2 · служба: работает · ядро: Xray-core</div>
       <div class="pg-page-end"></div>
     </div>
 
@@ -253,6 +290,27 @@
     </div>
 
     <!-- Выключить блок при обрыве — только после «Выключить» -->
+    <div class="sheet" id="sheet-ks-android-1" role="dialog" aria-label="Как включить блок при обрыве">
+      <div class="pg-stack" style="height: 100%">
+        <div class="grabber" style="height: 4px; margin-bottom: 0"></div>
+        <div class="pg-row" style="margin-top: 12px">
+          <span class="t-status pg-grow">Как включить блок при обрыве</span>
+          <button class="btn-icon" style="width: 40px; height: 40px; color: var(--pg-color-text-secondary)" data-close aria-label="Закрыть"><i data-icon="Close" data-stroke="2.2" data-size="20"></i></button>
+        </div>
+        <p class="t-small t-wrap" style="margin: 12px 0 16px; color: var(--pg-color-text-secondary)">Его включают в настройках Android: приложение само этого сделать не может.</p>
+        <div class="pg-stack" style="gap: 12px">
+          <div class="pg-row" style="align-items: flex-start; gap: 10px"><span class="badge accent" style="width: 24px; height: 24px; border-radius: 12px; justify-content: center; padding: 0">1</span><span class="t-wrap">Нажмите «Открыть настройки VPN» ниже.</span></div>
+          <div class="pg-row" style="align-items: flex-start; gap: 10px"><span class="badge accent" style="width: 24px; height: 24px; border-radius: 12px; justify-content: center; padding: 0">2</span><span class="t-wrap">Нажмите значок ⚙ рядом с «Private Gateway».</span></div>
+          <div class="pg-row" style="align-items: flex-start; gap: 10px"><span class="badge accent" style="width: 24px; height: 24px; border-radius: 12px; justify-content: center; padding: 0">3</span><span class="t-wrap">Включите «Постоянная VPN» и «Блокировать подключения без VPN».</span></div>
+        </div>
+        <span class="t-caption t-wrap" style="margin-top: 10px">На некоторых телефонах, например Xiaomi, второй переключатель называется «Блокировать соединения без VPN».</span>
+        <span class="t-overline" style="margin-top: 16px">Сейчас в Android</span>
+        <div class="pg-row" style="padding: 6px 0"><span class="t-small pg-grow">Постоянная VPN</span><span class="t-strong t-success">вкл</span></div>
+        <div class="pg-row" style="padding: 6px 0"><span class="t-small pg-grow">Блокировать подключения без VPN</span><span class="t-strong" style="color: var(--pg-color-text-secondary)">выкл</span></div>
+        <span class="t-caption t-wrap">Так сейчас сообщает Android</span>
+        <button class="btn-secondary" style="margin-top: 16px; height: 44px" data-close data-toast="Настройки VPN Android">Открыть настройки VPN</button>
+      </div>
+    </div>
     <div class="dialog" id="dlg-ks" role="dialog" aria-modal="true" aria-label="Выключить блок при обрыве?">
       <div class="dialog-icon warning"><i data-icon="Shield" data-detail="Mark.Alert" data-stroke="1.9" data-size="26"></i></div>
       <div class="t-status t-wrap">Выключить блок при обрыве?</div>
@@ -263,6 +321,17 @@
       </div>
     </div>
 
+
+    <!-- «Выйти» из аккаунта — только после вопроса: безопасный выбор «Остаться» — основная кнопка -->
+    <div class="dialog" id="dlg-signout-1" role="dialog" aria-modal="true" aria-label="Выйти из аккаунта?">
+      <div class="dialog-icon danger"><i data-icon="Warning" data-stroke="1.9" data-size="26"></i></div>
+      <div class="t-status t-wrap" data-ui-text="dialog.signOut.title">Выйти из аккаунта?</div>
+      <p class="t-small t-wrap" style="margin: 12px 0 0; line-height: var(--pg-type-body-line-height)" data-ui-text="dialog.signOut.text">Защита выключится, а это устройство будет удалено из аккаунта. Чтобы снова пользоваться Private Gateway, войдите.</p>
+      <div class="dialog-actions stack">
+        <button class="btn-primary" data-close data-ui-text="dialog.signOut.keep">Остаться</button>
+        <button class="btn-secondary danger" data-nav="10-onboarding.html" data-ui-text="dialog.signOut.confirm">Выйти</button>
+      </div>
+    </div>
 
     <!-- Меню формы внешнего прокси живут в рамке, вне прокручиваемого списка. -->
     <div class="popup menu" id="external-editor-1-protocol" data-os="desktop" data-proxy-form="external-editor-1" data-proxy-field="protocol" role="menu">
@@ -281,6 +350,19 @@
   <section class="pg-screen" data-state="proxy" data-caption="Режим «Только прокси»: блок при обрыве недоступен">
     <div class="pg-page">
       <div class="t-h1" style="margin: 18px var(--side) 12px">Настройки</div>
+
+      <!-- Аккаунт сайта — первым (решение 627): без входа программой не пользоваться; на iOS — с решения 747 -->
+      <span class="t-overline" style="display: block; margin: 0 calc(var(--side) + 6px) 8px" data-ui-text="settings.account.title">Аккаунт</span>
+      <div class="card account-card">
+        <div class="setting">
+          <div class="setting-text">
+            <span class="setting-title pg-ellipsis">Анна</span>
+            <span class="setting-caption pg-ellipsis">anna@example.org</span>
+            <span class="setting-caption t-wrap" data-ui-text="settings.account.device">Это устройство: <span data-os-word="device">DESKTOP-7K2Q4MA</span></span>
+          </div>
+          <button class="btn-secondary danger account-signout" data-open="dlg-signout-2" data-ui-text="settings.account.signOut">Выйти</button>
+        </div>
+      </div>
 
       <span class="t-overline" style="display: block; margin: 0 calc(var(--side) + 6px) 8px">Основные</span>
       <div class="card" style="margin: 0 var(--side); padding: 4px 16px">
@@ -336,12 +418,20 @@
           </div>
         </div>
 
-        <div class="setting" data-ks data-os="phone">
+        <!-- Android: блок при обрыве — системный (решение 738): одна строка, что сообщил Android, и лист «Как включить» -->
+        <button class="setting btn-plain" data-os="android" data-open="sheet-ks-android-2" style="width: 100%; text-align: left" aria-label="Блок при обрыве (Kill Switch): как включить">
+          <span class="setting-text">
+            <span class="setting-title">Блок при обрыве (Kill Switch)</span>
+            <span class="setting-caption">Интернет закрыт, пока VPN не подключен</span>
+          </span>
+          <span class="pg-row" style="gap: 4px; flex: none"><span class="t-strong" style="color: var(--pg-color-text-secondary)">выкл</span><i data-icon="ChevronRight" class="chevron"></i></span>
+        </button>
+        <div class="setting" data-ks data-os="ios">
           <div class="setting-text">
             <span class="setting-title" id="ks-title-2"><span data-os="desktop" data-ui-text="desktop.settings.ks.title">Блокировать интернет при обрыве VPN</span><span data-os="phone">Блок при обрыве (Kill Switch)</span></span>
             <span class="setting-caption"><span data-os="desktop" data-ui-text="desktop.settings.ks.text">Если связь с VPN пропадет, интернет остановится до восстановления защиты.</span><span data-os="phone">Нет туннеля — нет интернета. Защита от утечек при обрыве.</span></span>
           </div>
-          <button class="switch on" role="switch" aria-checked="true" aria-labelledby="ks-title-2" data-confirm-off="dlg-ks-2"></button>
+          <button class="switch" role="switch" aria-checked="false" aria-labelledby="ks-title-2" data-confirm-off="dlg-ks-2"></button>
         </div>
 
         <div class="setting" data-os="desktop">
@@ -426,11 +516,12 @@
         <button class="link-row" data-nav="15-about.html">
           <span class="row-icon"><i data-icon="Adv.About" data-stroke="1.9"></i></span>
           <span class="pg-stack pg-gap-2 pg-grow"><span class="t-strong">О программе</span><span class="t-caption pg-ellipsis">Версии, обновление, лицензии</span></span>
+          <span data-os="android" title="Найдена новая версия: «Скачать и установить» — в «О программе»" style="flex: none; padding: 2px 8px; border-radius: var(--pg-radius-chip); background: var(--pg-color-accent-tint); color: var(--pg-color-accent-text); font-size: var(--pg-type-small-size); font-weight: 600">Новое</span>
           <i data-icon="ChevronRight" class="chevron"></i>
         </button>
       </div>
 
-      <div class="t-caption pg-center" style="margin: 14px var(--side) 0">Private Gateway Client Демо · служба: работает · ядро: Xray-core</div>
+      <div class="t-caption pg-center" style="margin: 14px var(--side) 0">Private Gateway Client 0.1.2 · служба: работает · ядро: Xray-core</div>
       <div class="pg-page-end"></div>
     </div>
 
@@ -454,6 +545,27 @@
       </div>
     </div>
 
+    <div class="sheet" id="sheet-ks-android-2" role="dialog" aria-label="Как включить блок при обрыве">
+      <div class="pg-stack" style="height: 100%">
+        <div class="grabber" style="height: 4px; margin-bottom: 0"></div>
+        <div class="pg-row" style="margin-top: 12px">
+          <span class="t-status pg-grow">Как включить блок при обрыве</span>
+          <button class="btn-icon" style="width: 40px; height: 40px; color: var(--pg-color-text-secondary)" data-close aria-label="Закрыть"><i data-icon="Close" data-stroke="2.2" data-size="20"></i></button>
+        </div>
+        <p class="t-small t-wrap" style="margin: 12px 0 16px; color: var(--pg-color-text-secondary)">Его включают в настройках Android: приложение само этого сделать не может.</p>
+        <div class="pg-stack" style="gap: 12px">
+          <div class="pg-row" style="align-items: flex-start; gap: 10px"><span class="badge accent" style="width: 24px; height: 24px; border-radius: 12px; justify-content: center; padding: 0">1</span><span class="t-wrap">Нажмите «Открыть настройки VPN» ниже.</span></div>
+          <div class="pg-row" style="align-items: flex-start; gap: 10px"><span class="badge accent" style="width: 24px; height: 24px; border-radius: 12px; justify-content: center; padding: 0">2</span><span class="t-wrap">Нажмите значок ⚙ рядом с «Private Gateway».</span></div>
+          <div class="pg-row" style="align-items: flex-start; gap: 10px"><span class="badge accent" style="width: 24px; height: 24px; border-radius: 12px; justify-content: center; padding: 0">3</span><span class="t-wrap">Включите «Постоянная VPN» и «Блокировать подключения без VPN».</span></div>
+        </div>
+        <span class="t-caption t-wrap" style="margin-top: 10px">На некоторых телефонах, например Xiaomi, второй переключатель называется «Блокировать соединения без VPN».</span>
+        <span class="t-overline" style="margin-top: 16px">Сейчас в Android</span>
+        <div class="pg-row" style="padding: 6px 0"><span class="t-small pg-grow">Постоянная VPN</span><span class="t-strong t-success">вкл</span></div>
+        <div class="pg-row" style="padding: 6px 0"><span class="t-small pg-grow">Блокировать подключения без VPN</span><span class="t-strong" style="color: var(--pg-color-text-secondary)">выкл</span></div>
+        <span class="t-caption t-wrap">Так сейчас сообщает Android</span>
+        <button class="btn-secondary" style="margin-top: 16px; height: 44px" data-close data-toast="Настройки VPN Android">Открыть настройки VPN</button>
+      </div>
+    </div>
     <div class="dialog" id="dlg-ks-2" role="dialog" aria-modal="true" aria-label="Выключить блок при обрыве?">
       <div class="dialog-icon warning"><i data-icon="Shield" data-detail="Mark.Alert" data-stroke="1.9" data-size="26"></i></div>
       <div class="t-status t-wrap">Выключить блок при обрыве?</div>
@@ -464,6 +576,17 @@
       </div>
     </div>
 
+
+    <!-- «Выйти» из аккаунта — только после вопроса: безопасный выбор «Остаться» — основная кнопка -->
+    <div class="dialog" id="dlg-signout-2" role="dialog" aria-modal="true" aria-label="Выйти из аккаунта?">
+      <div class="dialog-icon danger"><i data-icon="Warning" data-stroke="1.9" data-size="26"></i></div>
+      <div class="t-status t-wrap" data-ui-text="dialog.signOut.title">Выйти из аккаунта?</div>
+      <p class="t-small t-wrap" style="margin: 12px 0 0; line-height: var(--pg-type-body-line-height)" data-ui-text="dialog.signOut.text">Защита выключится, а это устройство будет удалено из аккаунта. Чтобы снова пользоваться Private Gateway, войдите.</p>
+      <div class="dialog-actions stack">
+        <button class="btn-primary" data-close data-ui-text="dialog.signOut.keep">Остаться</button>
+        <button class="btn-secondary danger" data-nav="10-onboarding.html" data-ui-text="dialog.signOut.confirm">Выйти</button>
+      </div>
+    </div>
 
     <!-- Меню формы внешнего прокси живут в рамке, вне прокручиваемого списка. -->
     <div class="popup menu" id="external-editor-2-protocol" data-os="desktop" data-proxy-form="external-editor-2" data-proxy-field="protocol" role="menu">
@@ -478,5 +601,6 @@
     <div class="pg-island" data-active="settings"></div>
   </section>
 </div>
+<!-- Android: загрузка APK повторяется до трех раз при обрыве; Range или безопасный перезапуск, проверка размера и SHA-256, прогресс каждые 256 КБ. -->
 </body>
 </html>

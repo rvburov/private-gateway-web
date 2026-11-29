@@ -6,10 +6,8 @@
 <title>26 · Android и iOS: системные окна и технологии — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Ряды, подписи под рамками, таблица — только var(--pg-…) */
   .ms-row-title { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font-weight: 400; }
@@ -147,17 +145,17 @@
   на доске они нарисованы нейтрально. Наше — только приложение: под системным запросом тот же главный экран, что на компьютере (доски 1
   и 25). Нажимается: «ОК» и «Разрешить» включают защиту (щит проходит «Подключение» → «Защищено»), «Отмена» — защита не включилась;
   плитки шторки, «Отключить» и «Сменить сервер» в уведомлении; переключатели настроек; «ⓘ» у профиля iOS открывает его настройки.
-  Внизу — таблица технологий трех версий.</p>
+  Показана выбранная мобильная ОС; внизу — ее технологии.</p>
 
-<h2 class="ms-row-title"><span class="t-h1">Android</span><span class="t-small">Kotlin · Jetpack Compose · VpnService · libXray</span></h2>
-<div class="pg-screens">
+<h2 class="ms-row-title" data-platform-device="android"><span class="t-h1">Android</span><span class="t-small">Kotlin · Jetpack Compose · VpnService · libXray</span></h2>
+<div class="pg-screens" data-platform-device="android">
   <section class="pg-screen" data-device="android" data-state="off" data-caption="Разрешение на VPN — один раз">
     <div class="pg-page">
       <!-- Шапка: знак, название, версия, «+» -->
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -361,7 +359,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
       </div>
       <div class="card pg-stack pg-gap-6" style="margin: 0 var(--side); padding: 14px 16px">
         <span class="t-status state-text">IP скрыт</span>
@@ -442,7 +440,7 @@
     </div>
   </section>
 </div>
-<div class="ms-notes">
+<div class="ms-notes" data-platform-device="android">
   <p>Системное окно Android при первом включении (VpnService.prepare) — один раз: без согласия туннель не поднять. «Отмена» — приложение
     пишет «Android не дал разрешения на VPN — защита не включилась». Окно и его тексты рисует Android.</p>
   <p>Пока VPN работает, Android требует постоянное уведомление: «IP скрыт · сервер», шифруется ли трафик, «в сети» с таймером,
@@ -453,15 +451,15 @@
     <button class="btn-link" data-nav="04-settings.html">«Настройках»</button> и показывает, включено ли, в плитке «Блок при обрыве».</p>
 </div>
 
-<h2 class="ms-row-title"><span class="t-h1">iOS</span><span class="t-small">Swift · SwiftUI · Network Extension (Packet Tunnel) · libXray</span></h2>
-<div class="pg-screens">
+<h2 class="ms-row-title" data-platform-device="ios"><span class="t-h1">iOS</span><span class="t-small">Swift · SwiftUI · Network Extension (Packet Tunnel) · libXray</span></h2>
+<div class="pg-screens" data-platform-device="ios">
   <section class="pg-screen" data-device="ios" data-state="off" data-caption="Разрешение на VPN — один раз">
     <div class="pg-page">
       <!-- Шапка: знак, название, версия, «+» -->
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
         <span class="pg-grow"></span>
         <button class="btn-icon" data-nav="03-import.html" aria-label="Добавить профиль"><i data-icon="Plus" data-stroke="2" data-size="22"></i></button>
       </div>
@@ -665,7 +663,7 @@
       <div class="pg-header">
         <i data-icon="Shield" data-detail="Mark.Ok" class="pg-logo"></i>
         <span class="t-brand">Private Gateway</span>
-        <span class="badge accent">Демо</span>
+        <span class="badge accent">0.1.2</span>
       </div>
       <div class="card pg-stack pg-gap-6" style="margin: 0 var(--side); padding: 14px 16px">
         <span class="t-status state-text">IP скрыт</span>
@@ -728,6 +726,14 @@
       <div class="lock-date">воскресенье, 1 ноября</div>
       <div class="lock-time">9:41</div>
       <div class="lock-stack">
+        <!-- «Нет сети» (решение 745): сеть под туннелем пропала — попытки ждут ее, а не тратятся; так же на Android -->
+        <button class="lock-ntf" data-nav="25-mobile-main.html">
+          <span class="lock-app"><i data-icon="Shield" data-detail="Mark.Ok" data-stroke="2.2" data-size="18"></i></span>
+          <span class="pg-stack pg-grow" style="gap: 2px">
+            <span class="pg-row"><span class="lock-title pg-grow">Нет сети</span><span class="lock-when">сейчас</span></span>
+            <span class="lock-text" data-ui-text="notify.offline.waiting.blocked">Сетевого подключения нет. Блок при обрыве удерживает интернет закрытым. После восстановления сети подключение к выбранному серверу продолжится автоматически.</span>
+          </span>
+        </button>
         <button class="lock-ntf" data-nav="25-mobile-main.html">
           <span class="lock-app"><i data-icon="Shield" data-detail="Mark.Ok" data-stroke="2.2" data-size="18"></i></span>
           <span class="pg-stack pg-grow" style="gap: 2px">
@@ -746,7 +752,7 @@
     </div>
   </section>
 </div>
-<div class="ms-notes ios">
+<div class="ms-notes ios" data-platform-device="ios">
   <p>Системный запрос iOS при первом включении — один раз. «Запретить» — защита остается «Выключено», приложение пишет «iOS не дала разрешения на VPN — защита не включилась» (не «Работает другой VPN»), следующее нажатие щита спросит снова. После «Разрешить» iOS спросит код-пароль или Face ID. Профиль появится в «Настройках» → VPN.
     «Разрешить» — подключение.</p>
   <p>Профиль VPN в настройках iOS: статус и «Подключать по требованию» — его включает «Постоянная защита» в приложении. Блок при обрыве
@@ -755,6 +761,10 @@
   <p>Подключение и сбои расширение туннеля показывает уведомлениями iOS. Тексты — те же, что у компьютера:
     <button class="btn-link" data-nav="19-notifications.html">«Уведомления»</button>. Пока расширение переподключается, маршруты
     туннеля остаются — трафик ждет, а не уходит напрямую, поэтому и текст «Интернет заблокирован».</p>
+  <p>Сеть под туннелем пропала (решение 745) — «Нет сети»: на главной заголовок «Нет сети» тоном блокировки и подпись по
+    фазе («Восстановите сетевое подключение…», «…подключение продолжится автоматически», «…повторите подключение вручную»),
+    уведомление — как у компьютера. Попытки переподключения ждут сеть; если сети нет до конца срока «Переподключения» —
+    «Подключение остановлено» (PGC-NET-003). Так же на Android.</p>
 </div>
 
 <section class="ms-tech">

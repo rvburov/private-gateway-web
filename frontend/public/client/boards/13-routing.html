@@ -6,10 +6,8 @@
 <title>13 · Маршрутизация — Private Gateway</title>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/app.css">
-<link rel="stylesheet" href="../assets/embed.css">
 <script src="../assets/icons.js"></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/embed.js" defer></script>
 <style>
   /* Подстраница настроек: шапка с «Назад» стоит, прокручивается только список (Grid RowDefinitions="Auto,*" программы) */
   .pg-frame .pg-page-header + .pg-page { top: 60px; }
@@ -40,18 +38,28 @@
   /* Раздельный режим или «Весь трафик»: предупреждение, программы, подписи (IsSplit программы) */
   .pg-app:has([data-route="split"].on) [data-when="all"],
   .pg-app:not(:has([data-route="split"].on)) [data-when="split"] { display: none; }
-  /* «Напрямую» вне раздельного режима не действует — метка бледнее */
-  .pg-app:not(:has([data-route="split"].on)) .pill[data-direct] { opacity: .55; }
+  /* «Напрямую» вне раздельного режима не действует — метка бледнее; при «Остальные сайты: Блокировать» оно разрешает сайт */
+  .pg-app:not(:has([data-route="split"].on)):not(:has([data-others="block"].on)) .pill[data-direct] { opacity: .55; }
+  .pg-app:has([data-others="block"].on) [data-idle] { display: none; }
   /* В листе правила: «Напрямую» в режиме «Весь трафик» — подпись, что правило пока не действует (IsIdle) */
   [data-when="idle"] { display: none; }
-  .pg-app:not(:has([data-route="split"].on)) .sheet:has([data-action="direct"].on) [data-when="idle"] { display: block; }
+  .pg-app:not(:has([data-route="split"].on)):not(:has([data-others="block"].on)) .sheet:has([data-action="direct"].on) [data-when="idle"] { display: block; }
+  /* «Остальные сайты» (решение 740): при «Блокировать» — предупреждение и «Пропускается всегда» */
+  .pg-app:not(:has([data-others="block"].on)) [data-when="block-others"],
+  .pg-app:has([data-others="block"].on) [data-when="open-others"] { display: none; }
 </style>
 </head>
 <body>
 <p class="pg-board-note">Маршрутизация (RoutingPage программы) — подстраница настроек: «Назад» ведет в «Настройки». «Весь трафик» и
   «Раздельный режим» переключают экран: предупреждение и программы мимо VPN есть только в раздельном режиме, в режиме «Весь трафик»
   правила «Напрямую» бледнее и над списком — подпись, что они не действуют. Правило для сайта открывается листом; «Добавить правило» —
-  тот же лист. «Локальная сеть» ведет в «Защиту и утечки». Справа — тот же экран в режиме «Весь трафик».</p>
+  тот же лист. «Локальная сеть» ведет в «Защиту и утечки». «Остальные сайты: Блокировать» — только после вопроса о последствиях (решение 740):
+  открываются только сайты с правилом «Через VPN» или «Напрямую», ниже — предупреждение и «Пропускается всегда»; обратно на
+  «Открывать» — сразу. У домена из списка сервисов в листе правила — «Все адреса YouTube» (решение 741): правило
+  «geosite:youtube» с подписью в строке. «Блок сайтов → PIN-код» (решение 742): с кодом ослабить блок можно
+  только после него (у ads.example.org «Удалить» показывает «Снять блок с …?»), «Забыли PIN-код?» — сброс входом в аккаунт.
+  Так на всех платформах, на iOS — с решения 748.
+  Справа — тот же экран в режиме «Весь трафик».</p>
 
 <div class="pg-screens">
   <section class="pg-screen" data-state="connected" data-caption="Раздельный режим">
@@ -116,7 +124,21 @@
         <!-- Правила для сайтов -->
         <div class="pg-stack pg-gap-8">
           <span class="t-overline" style="margin: 0 6px">Правила для сайтов</span>
-          <span class="t-caption t-wrap" data-when="all" style="margin: 0 6px">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+          <!-- «Остальные сайты» (решение 740): «Блокировать» — после вопроса о последствиях, обратно — сразу -->
+          <div class="card pg-stack pg-gap-10" style="padding: 14px 16px">
+            <span class="t-strong">Остальные сайты</span>
+            <div class="segments" role="radiogroup" aria-label="Остальные сайты">
+              <button class="segment on" data-others="open" role="radio" aria-checked="true">Открывать</button>
+              <button class="segment" data-others="block" data-confirm="dlg-block-others-split" role="radio" aria-checked="false">Блокировать</button>
+            </div>
+            <span class="t-caption t-wrap" data-when="open-others">Открывается все, кроме сайтов с правилом «Блокировать».</span>
+            <span class="t-caption t-wrap" data-when="block-others">Открываются только сайты с правилом «Через VPN» или «Напрямую».</span>
+          </div>
+          <div class="banner warning" data-when="block-others" style="align-items: flex-start; padding: 12px 14px; border-radius: 16px; font-size: var(--pg-type-small-size)">
+            <i data-icon="Warning" data-stroke="2" data-size="18" style="margin-top: 1px"></i>
+            <span class="t-wrap">Не откроется все, что не разрешено, — и в программах тоже: мессенджеры, почта, игры, облака. Что пропускается всегда — ниже.</span>
+          </div>
+          <span class="t-caption t-wrap" data-when="all" data-idle style="margin: 0 6px">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
           <div class="card" style="padding: 2px 16px">
           <button class="btn-plain" data-row data-open="sheet-rule-0" aria-label="example.com: Напрямую">
             <span class="t-mono pg-grow pg-ellipsis" style="margin-right: 10px">example.com</span>
@@ -127,7 +149,7 @@
             <span class="pill warning" data-direct>Напрямую</span>
           </button>
           <button class="btn-plain" data-row data-open="sheet-rule-2" aria-label="ads.example.org: Блокировать">
-            <span class="t-mono pg-grow pg-ellipsis" style="margin-right: 10px">ads.example.org</span>
+            <span class="pg-stack pg-grow" style="gap: 2px; margin-right: 10px"><span class="t-mono pg-ellipsis">ads.example.org</span><span class="t-caption">только этот адрес</span></span>
             <span class="pill danger">Блокировать</span>
           </button>
           <button class="btn-plain" data-row data-open="sheet-rule-3" aria-label="example.org: Через VPN">
@@ -136,6 +158,18 @@
           </button>
           </div>
           <button class="btn-plain dashed" data-open="sheet-rule-new"><i data-icon="Plus" data-stroke="2.2" data-size="18"></i>Добавить правило</button>
+        </div>
+
+        <!-- Пропускается всегда — только при «Остальные сайты: Блокировать» (решение 740) -->
+        <div class="pg-stack pg-gap-8" data-when="block-others">
+          <span class="t-overline" style="margin: 0 6px">Пропускается всегда</span>
+          <div class="card pg-stack pg-gap-8" style="padding: 12px 16px">
+            <span class="t-small t-wrap">Обновления системы и защиты</span>
+            <span class="t-small t-wrap">Точное время, проверка сети и сертификатов</span>
+            <span class="t-small t-wrap">Уведомления приложений</span>
+            <span class="t-small t-wrap">Сервер VPN и сайт Private Gateway</span>
+            <span class="t-small t-wrap">Локальная сеть — если разрешена</span>
+          </div>
         </div>
 
         <!-- Всегда напрямую -->
@@ -173,6 +207,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -181,6 +217,7 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -203,6 +240,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="example.com">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -211,6 +250,7 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -241,6 +281,7 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -263,6 +304,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="ads.example.org">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check on" role="checkbox" aria-checked="true"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -271,6 +314,7 @@
             <button class="segment on" data-action="block" role="radio" aria-checked="true">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -293,6 +337,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="example.org">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -301,6 +347,7 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -311,6 +358,16 @@
       </div>
     </div>
 
+    <!-- «Остальные сайты: Блокировать» — только после вопроса о последствиях (решение 740); обратно — без вопроса -->
+    <div class="dialog" id="dlg-block-others-split" role="dialog" aria-modal="true" aria-label="Блокировать все, кроме разрешенного?">
+      <div class="dialog-icon warning"><i data-icon="Shield" data-detail="Mark.Alert" data-stroke="1.9" data-size="26"></i></div>
+      <div class="t-status t-wrap" data-ui-text="dialog.blockOthers.title">Блокировать все, кроме разрешенного?</div>
+      <p class="t-small t-wrap" style="margin: 12px 0 0; line-height: var(--pg-type-body-line-height)" data-ui-text="dialog.blockOthers.text">Перестанет работать, пока вы это не разрешите: сайты не из списка (и то, что разрешенные грузят с других адресов), мессенджеры, почта, игры, видеозвонки, облака. Программа сама пропускает обновления системы и защиты, точное время, уведомления и проверку сети.</p>
+      <div class="dialog-actions stack">
+        <button class="btn-primary" data-close data-ui-text="dialog.blockOthers.keep">Отмена</button>
+        <button class="btn-secondary danger" data-confirm-yes data-ui-text="dialog.blockOthers.block">Блокировать остальное</button>
+      </div>
+    </div>
     <div class="pg-island" data-active="settings"></div>
   </section>
 
@@ -376,7 +433,21 @@
         <!-- Правила для сайтов -->
         <div class="pg-stack pg-gap-8">
           <span class="t-overline" style="margin: 0 6px">Правила для сайтов</span>
-          <span class="t-caption t-wrap" data-when="all" style="margin: 0 6px">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+          <!-- «Остальные сайты» (решение 740): «Блокировать» — после вопроса о последствиях, обратно — сразу -->
+          <div class="card pg-stack pg-gap-10" style="padding: 14px 16px">
+            <span class="t-strong">Остальные сайты</span>
+            <div class="segments" role="radiogroup" aria-label="Остальные сайты">
+              <button class="segment on" data-others="open" role="radio" aria-checked="true">Открывать</button>
+              <button class="segment" data-others="block" data-confirm="dlg-block-others" role="radio" aria-checked="false">Блокировать</button>
+            </div>
+            <span class="t-caption t-wrap" data-when="open-others">Открывается все, кроме сайтов с правилом «Блокировать».</span>
+            <span class="t-caption t-wrap" data-when="block-others">Открываются только сайты с правилом «Через VPN» или «Напрямую».</span>
+          </div>
+          <div class="banner warning" data-when="block-others" style="align-items: flex-start; padding: 12px 14px; border-radius: 16px; font-size: var(--pg-type-small-size)">
+            <i data-icon="Warning" data-stroke="2" data-size="18" style="margin-top: 1px"></i>
+            <span class="t-wrap">Не откроется все, что не разрешено, — и в программах тоже: мессенджеры, почта, игры, облака. Что пропускается всегда — ниже.</span>
+          </div>
+          <span class="t-caption t-wrap" data-when="all" data-idle style="margin: 0 6px">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
           <div class="card" style="padding: 2px 16px">
           <button class="btn-plain" data-row data-open="sheet-rule-0-all" aria-label="example.com: Напрямую">
             <span class="t-mono pg-grow pg-ellipsis" style="margin-right: 10px">example.com</span>
@@ -387,15 +458,51 @@
             <span class="pill warning" data-direct>Напрямую</span>
           </button>
           <button class="btn-plain" data-row data-open="sheet-rule-2-all" aria-label="ads.example.org: Блокировать">
-            <span class="t-mono pg-grow pg-ellipsis" style="margin-right: 10px">ads.example.org</span>
+            <span class="pg-stack pg-grow" style="gap: 2px; margin-right: 10px"><span class="t-mono pg-ellipsis">ads.example.org</span><span class="t-caption">только этот адрес</span></span>
             <span class="pill danger">Блокировать</span>
           </button>
           <button class="btn-plain" data-row data-open="sheet-rule-3-all" aria-label="example.org: Через VPN">
             <span class="t-mono pg-grow pg-ellipsis" style="margin-right: 10px">example.org</span>
             <span class="pill success">Через VPN</span>
           </button>
+          <!-- «Все адреса сервиса» (решение 741): правило «geosite:id» сервиса из списка — подпись с названием -->
+          <button class="btn-plain" data-row data-open="sheet-rule-4-all" aria-label="geosite:youtube: Через VPN">
+            <span class="pg-stack pg-grow" style="gap: 2px; margin-right: 10px"><span class="t-mono pg-ellipsis">geosite:youtube</span><span class="t-caption">все адреса YouTube</span></span>
+            <span class="pill success">Через VPN</span>
+          </button>
           </div>
           <button class="btn-plain dashed" data-open="sheet-rule-new-all"><i data-icon="Plus" data-stroke="2.2" data-size="18"></i>Добавить правило</button>
+        </div>
+
+        <!-- Блок сайтов: PIN-код снятия блока (решение 742) -->
+        <div class="pg-stack pg-gap-8">
+          <span class="t-overline" style="margin: 0 6px">Блок сайтов</span>
+          <!-- Решение 755: без удаленного VPN правила работают только при явном запуске локального фильтра -->
+          <span class="t-caption t-wrap" style="margin: 0 6px">Правила действуют при подключенном VPN или явно включенном локальном фильтре</span>
+          <div class="card pg-stack pg-gap-8" style="padding: 12px 16px">
+            <span class="t-strong">Блок сайтов без VPN-сервера</span>
+            <span class="t-caption t-wrap">Правила действуют через локальный адаптер без удаленного сервера. IP остается видимым, интернет идет напрямую. Включается только этой кнопкой; система может показывать значок туннеля.</span>
+            <button class="btn-secondary" data-toast="Локальный фильтр: IP виден, удаленный VPN не подключен">Включить фильтр</button>
+          </div>
+          <div class="card pg-row" style="padding: 12px 16px; gap: 10px">
+            <span class="pg-stack pg-grow" style="gap: 3px">
+              <span class="t-strong">PIN-код</span>
+              <span class="t-caption t-wrap">Не задан: блок снимается без кода</span>
+            </span>
+            <button class="btn-secondary" style="min-height: 40px; padding: 0 16px" data-open="sheet-pin-setup">Задать</button>
+          </div>
+        </div>
+
+        <!-- Пропускается всегда — только при «Остальные сайты: Блокировать» (решение 740) -->
+        <div class="pg-stack pg-gap-8" data-when="block-others">
+          <span class="t-overline" style="margin: 0 6px">Пропускается всегда</span>
+          <div class="card pg-stack pg-gap-8" style="padding: 12px 16px">
+            <span class="t-small t-wrap">Обновления системы и защиты</span>
+            <span class="t-small t-wrap">Точное время, проверка сети и сертификатов</span>
+            <span class="t-small t-wrap">Уведомления приложений</span>
+            <span class="t-small t-wrap">Сервер VPN и сайт Private Gateway</span>
+            <span class="t-small t-wrap">Локальная сеть — если разрешена</span>
+          </div>
         </div>
 
         <!-- Всегда напрямую -->
@@ -430,9 +537,12 @@
         <div class="pg-stack" style="gap: 14px; margin: 16px 0">
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Сайт или адрес</span>
-            <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес">
+            <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="youtube.com">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Все адреса сервиса» (решение 741): домен входит в адреса сервиса из списка; у нового правила отмечено. Пока отмечено,
+               «Только этот адрес» не показывается: правило — «geosite:youtube» для всех адресов сервиса -->
+          <button class="check on" role="checkbox" aria-checked="true"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Все адреса YouTube</span><span class="t-caption">Видео и картинки идут с других адресов — без них сайт не работает</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -441,6 +551,7 @@
             <button class="segment on" data-action="block" role="radio" aria-checked="true">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -463,6 +574,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="example.com">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -471,6 +584,7 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -493,6 +607,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="*.local">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -501,6 +617,7 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -523,6 +640,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="ads.example.org">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -531,11 +650,12 @@
             <button class="segment on" data-action="block" role="radio" aria-checked="true">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
         <div class="pg-row pg-gap-8">
-          <button class="btn-secondary danger pg-grow" style="height: 50px" data-close>Удалить</button>
+          <button class="btn-secondary danger pg-grow" style="height: 50px" data-close data-open="sheet-pin-prompt">Удалить</button>
           <button class="btn-primary pg-grow" style="height: 50px" data-close>Сохранить</button>
         </div>
       </div>
@@ -553,6 +673,8 @@
             <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="example.org">
             <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
           </div>
+          <!-- «Только этот адрес» (решение 739): только у обычного домена -->
+          <button class="check" role="checkbox" aria-checked="false"><span class="check-box"><i data-icon="Chip.Ok" data-stroke="2.6"></i></span><span class="pg-stack" style="gap: 1px"><span class="t-strong">Только этот адрес</span><span class="t-caption">Без поддоменов: остальные адреса сайта — по другим правилам</span></span></button>
           <div class="pg-stack pg-gap-6">
             <span class="t-small" style="font-weight: 600">Что делать</span>
             <div class="segments" role="radiogroup" aria-label="Что делать">
@@ -561,6 +683,39 @@
             <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
             </div>
             <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
+          </div>
+        </div>
+        <div class="pg-grow"></div>
+        <div class="pg-row pg-gap-8">
+          <button class="btn-secondary danger pg-grow" style="height: 50px" data-close>Удалить</button>
+          <button class="btn-primary pg-grow" style="height: 50px" data-close>Сохранить</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet" id="sheet-rule-4-all" role="dialog" aria-label="Правило для сайта">
+      <div class="pg-stack" style="height: 100%">
+        <div class="grabber" style="height: 4px; margin-bottom: 0"></div>
+        <div class="pg-row" style="margin-top: 12px">
+          <span class="t-status pg-grow">Правило для сайта</span>
+          <button class="btn-icon" style="width: 40px; height: 40px; color: var(--pg-color-text-secondary)" data-close aria-label="Закрыть"><i data-icon="Close" data-stroke="2.2" data-size="20"></i></button>
+        </div>
+        <div class="pg-stack" style="gap: 14px; margin: 16px 0">
+          <div class="pg-stack pg-gap-6">
+            <span class="t-small" style="font-weight: 600">Сайт или адрес</span>
+            <input class="input" style="font-family: var(--font-mono)" maxlength="253" placeholder="example.com" aria-label="Сайт или адрес" value="geosite:youtube">
+            <span class="t-caption t-wrap">example.com — сайт и его поддомены, *.local — все имена в зоне, geosite:категория — готовый список, 203.0.113.0/24 — адреса подсети.</span>
+          </div>
+          <!-- «geosite:youtube» — все адреса сервиса: «Только этот адрес» не действует -->
+          <div class="pg-stack pg-gap-6">
+            <span class="t-small" style="font-weight: 600">Что делать</span>
+            <div class="segments" role="radiogroup" aria-label="Что делать">
+            <button class="segment" data-action="direct" role="radio" aria-checked="false">Напрямую</button>
+            <button class="segment on" data-action="proxy" role="radio" aria-checked="true">Через VPN</button>
+            <button class="segment" data-action="block" role="radio" aria-checked="false">Блокировать</button>
+            </div>
+            <span class="t-caption t-wrap" data-when="idle">Прямые исключения для сайтов и программ действуют только в раздельном режиме.</span>
+            <span class="t-caption t-wrap">Если есть правило точнее, сработает оно</span>
           </div>
         </div>
         <div class="pg-grow"></div>
@@ -580,6 +735,105 @@
         <button class="btn-primary" data-close data-ui-text="dialog.splitMode.keep">Оставить весь трафик</button>
         <button class="btn-secondary danger" data-confirm-yes data-ui-text="dialog.splitMode.switch">Перейти</button>
       </div>
+    </div>
+    <!-- PIN-код (решение 742): «Снять блок с …?» — перед тем, что ослабляет блок; здесь — «Удалить» у ads.example.org -->
+    <div class="sheet" id="sheet-pin-prompt" role="dialog" aria-label="Снять блок с ads.example.org?">
+      <div class="pg-stack" style="height: 100%">
+        <div class="grabber" style="height: 4px; margin-bottom: 0"></div>
+        <div class="pg-row" style="margin-top: 12px">
+          <span class="t-status pg-grow">Снять блок с ads.example.org?</span>
+          <button class="btn-icon" style="width: 40px; height: 40px; color: var(--pg-color-text-secondary)" data-close aria-label="Закрыть"><i data-icon="Close" data-stroke="2.2" data-size="20"></i></button>
+        </div>
+        <div class="pg-stack" style="gap: 12px; margin: 16px 0">
+          <span class="t-small t-wrap">Сайт снова начнет открываться. Введите PIN-код.</span>
+          <input class="input" type="password" inputmode="numeric" maxlength="8" style="font-family: var(--font-mono); text-align: center" aria-label="PIN-код">
+          <button class="btn-link" style="align-self: flex-start; min-height: 40px" data-close data-open="sheet-pin-reset">Забыли PIN-код?</button>
+        </div>
+        <div class="pg-grow"></div>
+        <div class="pg-row pg-gap-8">
+          <button class="btn-primary pg-grow" style="height: 50px" data-close>Оставить блок</button>
+          <button class="btn-secondary danger pg-grow" style="height: 50px" data-close>Снять блок</button>
+        </div>
+      </div>
+    </div>
+    <!-- Сброс PIN-кода входом в аккаунт: блоки остаются, код снимается; администратору — еще код 2FA -->
+    <div class="sheet" id="sheet-pin-reset" role="dialog" aria-label="Сбросить PIN-код">
+      <div class="pg-stack" style="height: 100%">
+        <div class="grabber" style="height: 4px; margin-bottom: 0"></div>
+        <div class="pg-row" style="margin-top: 12px">
+          <span class="t-status pg-grow">Сбросить PIN-код</span>
+          <button class="btn-icon" style="width: 40px; height: 40px; color: var(--pg-color-text-secondary)" data-close aria-label="Закрыть"><i data-icon="Close" data-stroke="2.2" data-size="20"></i></button>
+        </div>
+        <div class="pg-stack" style="gap: 12px; margin: 16px 0">
+          <span class="t-small t-wrap">Войдите аккаунтом Private Gateway — тем же, что в программе. Блоки останутся, PIN-код можно будет задать новый.</span>
+          <div class="pg-stack pg-gap-6">
+            <span class="t-small" style="font-weight: 600">Почта</span>
+            <input class="input" type="email" value="anna@example.com" aria-label="Почта">
+          </div>
+          <div class="pg-stack pg-gap-6">
+            <span class="t-small" style="font-weight: 600">Пароль</span>
+            <input class="input" type="password" aria-label="Пароль">
+          </div>
+        </div>
+        <div class="pg-grow"></div>
+        <div class="pg-row pg-gap-8">
+          <button class="btn-secondary pg-grow" style="height: 50px" data-close>Отмена</button>
+          <button class="btn-primary pg-grow" style="height: 50px" data-close data-open="sheet-pin-setup">Войти и сбросить</button>
+        </div>
+      </div>
+    </div>
+    <!-- Задать PIN-код: что он закрывает, 4–8 цифр дважды; у заданного кода — еще «Убрать PIN-код» -->
+    <div class="sheet" id="sheet-pin-setup" role="dialog" aria-label="PIN-код для снятия блока">
+      <div class="pg-stack" style="height: 100%">
+        <div class="grabber" style="height: 4px; margin-bottom: 0"></div>
+        <div class="pg-row" style="margin-top: 12px">
+          <span class="t-status pg-grow">PIN-код для снятия блока</span>
+          <button class="btn-icon" style="width: 40px; height: 40px; color: var(--pg-color-text-secondary)" data-close aria-label="Закрыть"><i data-icon="Close" data-stroke="2.2" data-size="20"></i></button>
+        </div>
+        <div class="pg-stack" style="gap: 12px; margin: 16px 0">
+          <span class="t-small t-wrap">Без него нельзя убрать правило «Блокировать», открыть остальные сайты и разрешить сайт, когда остальные заблокированы. Добавлять сайты в блок можно без кода. Забыли — сброс через вход в аккаунт.</span>
+          <div class="pg-stack pg-gap-6">
+            <span class="t-small" style="font-weight: 600">PIN-код · 4–8 цифр</span>
+            <input class="input" type="password" inputmode="numeric" maxlength="8" style="font-family: var(--font-mono)" aria-label="PIN-код · 4–8 цифр">
+          </div>
+          <div class="pg-stack pg-gap-6">
+            <span class="t-small" style="font-weight: 600">Еще раз</span>
+            <input class="input" type="password" inputmode="numeric" maxlength="8" style="font-family: var(--font-mono)" aria-label="Еще раз">
+          </div>
+        </div>
+        <div class="pg-grow"></div>
+        <div class="pg-row pg-gap-8">
+          <button class="btn-secondary pg-grow" style="height: 50px" data-close>Отмена</button>
+          <button class="btn-primary pg-grow" style="height: 50px" data-close>Задать PIN-код</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- «Остальные сайты: Блокировать» — только после вопроса о последствиях (решение 740); обратно — без вопроса -->
+    <div class="dialog" id="dlg-block-others" role="dialog" aria-modal="true" aria-label="Блокировать все, кроме разрешенного?">
+      <div class="dialog-icon warning"><i data-icon="Shield" data-detail="Mark.Alert" data-stroke="1.9" data-size="26"></i></div>
+      <div class="t-status t-wrap" data-ui-text="dialog.blockOthers.title">Блокировать все, кроме разрешенного?</div>
+      <p class="t-small t-wrap" style="margin: 12px 0 0; line-height: var(--pg-type-body-line-height)" data-ui-text="dialog.blockOthers.text">Перестанет работать, пока вы это не разрешите: сайты не из списка (и то, что разрешенные грузят с других адресов), мессенджеры, почта, игры, видеозвонки, облака. Программа сама пропускает обновления системы и защиты, точное время, уведомления и проверку сети.</p>
+      <div class="dialog-actions stack">
+        <button class="btn-primary" data-close data-ui-text="dialog.blockOthers.keep">Отмена</button>
+        <button class="btn-secondary danger" data-confirm-yes data-ui-text="dialog.blockOthers.block">Блокировать остальное</button>
+      </div>
+    </div>
+    <div class="pg-island" data-active="settings"></div>
+  </section>
+  <section class="pg-screen" data-state="connected" data-caption="Не пустили сегодня: реальные события и PIN">
+    <div class="pg-page">
+      <div class="pg-header"><span class="t-h1 pg-grow">Маршрутизация</span></div>
+      <div class="pg-stack pg-gap-12" style="margin: 0 var(--side)">
+        <span class="t-overline">Не пустили сегодня</span>
+        <span class="t-caption t-wrap">Только наблюдавшиеся блокировки за время работы приложения. Имена сайтов остаются на устройстве и не входят в отчет проверки.</span>
+        <div class="card pg-stack pg-gap-12" style="padding: 12px 16px">
+          <div class="pg-row pg-gap-8"><span class="pg-stack pg-grow"><span class="t-strong">example.org</span><span class="t-caption">3 обращения · последнее 00:40</span></span><button class="btn-secondary" data-toast="Для снятия блока нужен PIN-код">Разрешить</button></div>
+          <div class="pg-row pg-gap-8"><span class="pg-stack pg-grow"><span class="t-mono">198.51.100.17</span><span class="t-caption t-wrap">Имя сайта неизвестно; разрешение по общему IP недоступно</span></span></div>
+        </div>
+        <span class="t-caption t-wrap">Новое разрешающее правило тоже требует PIN, если оно ослабляет действующий блок. Отсутствие событий не доказывает отсутствие блокировок.</span>
+      </div>
+      <div class="pg-page-end"></div>
     </div>
     <div class="pg-island" data-active="settings"></div>
   </section>

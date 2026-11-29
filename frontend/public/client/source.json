@@ -1,0 +1,1505 @@
+{
+  "repository": "rvburov/private-gateway-client",
+  "commit": "71ce870abd522f5cd1c08ebad767e920f18e4315",
+  "prepared": false,
+  "source": "docs/design/html",
+  "files": {
+    "frontend/public/client/assets/app.css": {
+      "source": "docs/design/html/assets/app.css",
+      "source_sha256": "9b433305c84c8dc0d6cb29ad541c7d8f0524addc24c03f57cc7bf05cd6d5bca7",
+      "export_sha256": "9b433305c84c8dc0d6cb29ad541c7d8f0524addc24c03f57cc7bf05cd6d5bca7"
+    },
+    "frontend/public/client/assets/app.js": {
+      "source": "docs/design/html/assets/app.js",
+      "source_sha256": "77bf367950f6e06c9083c42a06da887a758d7046d61857cea73891a00237a4f1",
+      "export_sha256": "808ed9d3ad653bcc247f35c5db14eedfd073907ebab5b0d46e0f538f9a95f117"
+    },
+    "frontend/public/client/assets/countries/AD.png": {
+      "source": "docs/design/html/assets/countries/AD.png",
+      "source_sha256": "fd5fc6ccc6d91946a01676fb930a8fdad39d1ac9baeeb4a53fa159aabba2cd59",
+      "export_sha256": "fd5fc6ccc6d91946a01676fb930a8fdad39d1ac9baeeb4a53fa159aabba2cd59"
+    },
+    "frontend/public/client/assets/countries/AE.png": {
+      "source": "docs/design/html/assets/countries/AE.png",
+      "source_sha256": "2e2f5b91fd54a7afcad7dfd8d98a81e0f2cc7c1a14de0f47d458b558049605fe",
+      "export_sha256": "2e2f5b91fd54a7afcad7dfd8d98a81e0f2cc7c1a14de0f47d458b558049605fe"
+    },
+    "frontend/public/client/assets/countries/AF.png": {
+      "source": "docs/design/html/assets/countries/AF.png",
+      "source_sha256": "76a74ffcb0a27437410a700876df864642e5f3c6c98592c3a6ecda2d79faab74",
+      "export_sha256": "76a74ffcb0a27437410a700876df864642e5f3c6c98592c3a6ecda2d79faab74"
+    },
+    "frontend/public/client/assets/countries/AG.png": {
+      "source": "docs/design/html/assets/countries/AG.png",
+      "source_sha256": "c698d5a09d319b853bdffdd84d5bf4c997563d7249f3d67abfcf2d17f36b34d3",
+      "export_sha256": "c698d5a09d319b853bdffdd84d5bf4c997563d7249f3d67abfcf2d17f36b34d3"
+    },
+    "frontend/public/client/assets/countries/AI.png": {
+      "source": "docs/design/html/assets/countries/AI.png",
+      "source_sha256": "40eec6842934a2fc48d1750fc7cd4ad2c260c44e49edb046821b4b6f7f0bf625",
+      "export_sha256": "40eec6842934a2fc48d1750fc7cd4ad2c260c44e49edb046821b4b6f7f0bf625"
+    },
+    "frontend/public/client/assets/countries/AL.png": {
+      "source": "docs/design/html/assets/countries/AL.png",
+      "source_sha256": "d5276146839088aa511543f8db302d6dc9e7b1d720e641f75d4d138000e47df1",
+      "export_sha256": "d5276146839088aa511543f8db302d6dc9e7b1d720e641f75d4d138000e47df1"
+    },
+    "frontend/public/client/assets/countries/AM.png": {
+      "source": "docs/design/html/assets/countries/AM.png",
+      "source_sha256": "bb6b781537df3097e7c561a5b7e007cde61d5fcd7dd23a57eaf899520ea471c3",
+      "export_sha256": "bb6b781537df3097e7c561a5b7e007cde61d5fcd7dd23a57eaf899520ea471c3"
+    },
+    "frontend/public/client/assets/countries/AO.png": {
+      "source": "docs/design/html/assets/countries/AO.png",
+      "source_sha256": "75f04ec0d8a018e50760ce01911764e91e29b5a72ba575a41cba424b6e498e1d",
+      "export_sha256": "75f04ec0d8a018e50760ce01911764e91e29b5a72ba575a41cba424b6e498e1d"
+    },
+    "frontend/public/client/assets/countries/AQ.png": {
+      "source": "docs/design/html/assets/countries/AQ.png",
+      "source_sha256": "61ba2d551f8e3271c3623b2c72e520413c9db8fd69b0feadd8b8cbd8c7222008",
+      "export_sha256": "61ba2d551f8e3271c3623b2c72e520413c9db8fd69b0feadd8b8cbd8c7222008"
+    },
+    "frontend/public/client/assets/countries/AR.png": {
+      "source": "docs/design/html/assets/countries/AR.png",
+      "source_sha256": "a07683df46156a5e55122bbceb747771f4935fc35a5b00de9051de1ed87ee076",
+      "export_sha256": "a07683df46156a5e55122bbceb747771f4935fc35a5b00de9051de1ed87ee076"
+    },
+    "frontend/public/client/assets/countries/AS.png": {
+      "source": "docs/design/html/assets/countries/AS.png",
+      "source_sha256": "019ccf332d3a0b14e10ef033eb1d4bc6a3b7e1f0cab8e727695e01a4176d5034",
+      "export_sha256": "019ccf332d3a0b14e10ef033eb1d4bc6a3b7e1f0cab8e727695e01a4176d5034"
+    },
+    "frontend/public/client/assets/countries/AT.png": {
+      "source": "docs/design/html/assets/countries/AT.png",
+      "source_sha256": "9dc7412d6886be885fe81443681c30c333f36c637c0ae0b3a6e936f99af8a8d1",
+      "export_sha256": "9dc7412d6886be885fe81443681c30c333f36c637c0ae0b3a6e936f99af8a8d1"
+    },
+    "frontend/public/client/assets/countries/AU.png": {
+      "source": "docs/design/html/assets/countries/AU.png",
+      "source_sha256": "a5fbeef125b220ffc4b924bd0bb76237df359111d151f4b8d84c113853c4e6e0",
+      "export_sha256": "a5fbeef125b220ffc4b924bd0bb76237df359111d151f4b8d84c113853c4e6e0"
+    },
+    "frontend/public/client/assets/countries/AW.png": {
+      "source": "docs/design/html/assets/countries/AW.png",
+      "source_sha256": "d933c3c2fa08eca1f25980df01f47f5afc5377935dc2be532c1a56c245bf8d0e",
+      "export_sha256": "d933c3c2fa08eca1f25980df01f47f5afc5377935dc2be532c1a56c245bf8d0e"
+    },
+    "frontend/public/client/assets/countries/AX.png": {
+      "source": "docs/design/html/assets/countries/AX.png",
+      "source_sha256": "1c8b5d956844075a2304d039c1acf49efa306b3269d719f97de5ca421f6c3ede",
+      "export_sha256": "1c8b5d956844075a2304d039c1acf49efa306b3269d719f97de5ca421f6c3ede"
+    },
+    "frontend/public/client/assets/countries/AZ.png": {
+      "source": "docs/design/html/assets/countries/AZ.png",
+      "source_sha256": "f9bf188ae6179a64081e950429ba337ab4f0a8bc4ec500232a0c8bb0626a044d",
+      "export_sha256": "f9bf188ae6179a64081e950429ba337ab4f0a8bc4ec500232a0c8bb0626a044d"
+    },
+    "frontend/public/client/assets/countries/BA.png": {
+      "source": "docs/design/html/assets/countries/BA.png",
+      "source_sha256": "a7d793d8e48874ca471d04d9845ee4894432a1f14bf786e4acb1c0170cabb1d6",
+      "export_sha256": "a7d793d8e48874ca471d04d9845ee4894432a1f14bf786e4acb1c0170cabb1d6"
+    },
+    "frontend/public/client/assets/countries/BB.png": {
+      "source": "docs/design/html/assets/countries/BB.png",
+      "source_sha256": "9f991802ba739e61a2c75ecbddd798fc7700be40d1001ebc6e9bc026de8c4cd2",
+      "export_sha256": "9f991802ba739e61a2c75ecbddd798fc7700be40d1001ebc6e9bc026de8c4cd2"
+    },
+    "frontend/public/client/assets/countries/BD.png": {
+      "source": "docs/design/html/assets/countries/BD.png",
+      "source_sha256": "3efbdb6a5ac51aa2f9cfe228e411234adc062f9d364194d604da4c00cc96de23",
+      "export_sha256": "3efbdb6a5ac51aa2f9cfe228e411234adc062f9d364194d604da4c00cc96de23"
+    },
+    "frontend/public/client/assets/countries/BE.png": {
+      "source": "docs/design/html/assets/countries/BE.png",
+      "source_sha256": "0d94476d55cd7085f06c4d602ab07d215ea1471304443e76f69ed9d57f78acfb",
+      "export_sha256": "0d94476d55cd7085f06c4d602ab07d215ea1471304443e76f69ed9d57f78acfb"
+    },
+    "frontend/public/client/assets/countries/BF.png": {
+      "source": "docs/design/html/assets/countries/BF.png",
+      "source_sha256": "02c38c476519e530092403311125f254009bce29a3aeddfac9a2406baa9ec241",
+      "export_sha256": "02c38c476519e530092403311125f254009bce29a3aeddfac9a2406baa9ec241"
+    },
+    "frontend/public/client/assets/countries/BG.png": {
+      "source": "docs/design/html/assets/countries/BG.png",
+      "source_sha256": "8b98221dca13aa4ff008daad127ba13ea279c3db198816be71cbb0ae734dd0c8",
+      "export_sha256": "8b98221dca13aa4ff008daad127ba13ea279c3db198816be71cbb0ae734dd0c8"
+    },
+    "frontend/public/client/assets/countries/BH.png": {
+      "source": "docs/design/html/assets/countries/BH.png",
+      "source_sha256": "ab6966d28496d580e04ef02b34fb8751c84ac5cd88680e4c752572874a2f097d",
+      "export_sha256": "ab6966d28496d580e04ef02b34fb8751c84ac5cd88680e4c752572874a2f097d"
+    },
+    "frontend/public/client/assets/countries/BI.png": {
+      "source": "docs/design/html/assets/countries/BI.png",
+      "source_sha256": "33fa8e864ca63f58eb343599799243a88523a8c6c40aeaa7e4f672907da5f08d",
+      "export_sha256": "33fa8e864ca63f58eb343599799243a88523a8c6c40aeaa7e4f672907da5f08d"
+    },
+    "frontend/public/client/assets/countries/BJ.png": {
+      "source": "docs/design/html/assets/countries/BJ.png",
+      "source_sha256": "4d4c060f067d35c1a85f2fdbb12c8e602b8f581b1172e22ee7ed818cad863b60",
+      "export_sha256": "4d4c060f067d35c1a85f2fdbb12c8e602b8f581b1172e22ee7ed818cad863b60"
+    },
+    "frontend/public/client/assets/countries/BL.png": {
+      "source": "docs/design/html/assets/countries/BL.png",
+      "source_sha256": "b1640d53b346f2ccda999b029e08bdba38ea76e23f498b7df13f702d59c102d1",
+      "export_sha256": "b1640d53b346f2ccda999b029e08bdba38ea76e23f498b7df13f702d59c102d1"
+    },
+    "frontend/public/client/assets/countries/BM.png": {
+      "source": "docs/design/html/assets/countries/BM.png",
+      "source_sha256": "47969d375a241493c287fc5385c3a9129a5a38c6f1d0abb59479b4220b75ade9",
+      "export_sha256": "47969d375a241493c287fc5385c3a9129a5a38c6f1d0abb59479b4220b75ade9"
+    },
+    "frontend/public/client/assets/countries/BN.png": {
+      "source": "docs/design/html/assets/countries/BN.png",
+      "source_sha256": "69b8290fb712022c8a285ffb1395496309cb829a299879301bcde56b237dcc77",
+      "export_sha256": "69b8290fb712022c8a285ffb1395496309cb829a299879301bcde56b237dcc77"
+    },
+    "frontend/public/client/assets/countries/BO.png": {
+      "source": "docs/design/html/assets/countries/BO.png",
+      "source_sha256": "efea883c7c7d3205b993ac701a198601c6c66c292579f9b71f6f198b7adbce1f",
+      "export_sha256": "efea883c7c7d3205b993ac701a198601c6c66c292579f9b71f6f198b7adbce1f"
+    },
+    "frontend/public/client/assets/countries/BQ.png": {
+      "source": "docs/design/html/assets/countries/BQ.png",
+      "source_sha256": "b70f44e7f1db6506979ddbcb4f5485052c9ee7d54bec26c0d70e270dc07558bf",
+      "export_sha256": "b70f44e7f1db6506979ddbcb4f5485052c9ee7d54bec26c0d70e270dc07558bf"
+    },
+    "frontend/public/client/assets/countries/BR.png": {
+      "source": "docs/design/html/assets/countries/BR.png",
+      "source_sha256": "a49df71f0b7a419d02e368917092e1d851349bfc6d649fc599cf41ee83f41c89",
+      "export_sha256": "a49df71f0b7a419d02e368917092e1d851349bfc6d649fc599cf41ee83f41c89"
+    },
+    "frontend/public/client/assets/countries/BS.png": {
+      "source": "docs/design/html/assets/countries/BS.png",
+      "source_sha256": "ea77be90098ac893716bbefcbab0a38bd7c29ef259ac6656a9f8cb4d91f477db",
+      "export_sha256": "ea77be90098ac893716bbefcbab0a38bd7c29ef259ac6656a9f8cb4d91f477db"
+    },
+    "frontend/public/client/assets/countries/BT.png": {
+      "source": "docs/design/html/assets/countries/BT.png",
+      "source_sha256": "35ea82a9f5a7f3aded23f69a4868688cb9aa35837b466927bcd313bb7fa2f7b7",
+      "export_sha256": "35ea82a9f5a7f3aded23f69a4868688cb9aa35837b466927bcd313bb7fa2f7b7"
+    },
+    "frontend/public/client/assets/countries/BV.png": {
+      "source": "docs/design/html/assets/countries/BV.png",
+      "source_sha256": "c719203935d0883fbd3d7f5c56e2836e8dc793fe50538127dd5a0dc6b1c9eda7",
+      "export_sha256": "c719203935d0883fbd3d7f5c56e2836e8dc793fe50538127dd5a0dc6b1c9eda7"
+    },
+    "frontend/public/client/assets/countries/BW.png": {
+      "source": "docs/design/html/assets/countries/BW.png",
+      "source_sha256": "384ec5f3849dfe65b593add7e70d10e9e15a09b85dcf65a3c1a715dcd4054542",
+      "export_sha256": "384ec5f3849dfe65b593add7e70d10e9e15a09b85dcf65a3c1a715dcd4054542"
+    },
+    "frontend/public/client/assets/countries/BY.png": {
+      "source": "docs/design/html/assets/countries/BY.png",
+      "source_sha256": "5be63863edcfad0f34f094b208b064fe78a3db0c8595ef5310dc9b9923bac0de",
+      "export_sha256": "5be63863edcfad0f34f094b208b064fe78a3db0c8595ef5310dc9b9923bac0de"
+    },
+    "frontend/public/client/assets/countries/BZ.png": {
+      "source": "docs/design/html/assets/countries/BZ.png",
+      "source_sha256": "8b05972e990b22aac444f3ca81574c3b5d179e2f806cd0347e229c98e2d707dd",
+      "export_sha256": "8b05972e990b22aac444f3ca81574c3b5d179e2f806cd0347e229c98e2d707dd"
+    },
+    "frontend/public/client/assets/countries/CA.png": {
+      "source": "docs/design/html/assets/countries/CA.png",
+      "source_sha256": "0606aa1a6c32f34aaea6670c90f550566a3ce6516c037353bf72acb98a7e1a16",
+      "export_sha256": "0606aa1a6c32f34aaea6670c90f550566a3ce6516c037353bf72acb98a7e1a16"
+    },
+    "frontend/public/client/assets/countries/CC.png": {
+      "source": "docs/design/html/assets/countries/CC.png",
+      "source_sha256": "9560e71759fd0da4e55f65c79137751619b2e0f979e720d1f0bb14793f23201e",
+      "export_sha256": "9560e71759fd0da4e55f65c79137751619b2e0f979e720d1f0bb14793f23201e"
+    },
+    "frontend/public/client/assets/countries/CD.png": {
+      "source": "docs/design/html/assets/countries/CD.png",
+      "source_sha256": "e5e84394d851d279e6ba3bd636dc3c4377f7d60ab0997427b890280a75d7472f",
+      "export_sha256": "e5e84394d851d279e6ba3bd636dc3c4377f7d60ab0997427b890280a75d7472f"
+    },
+    "frontend/public/client/assets/countries/CF.png": {
+      "source": "docs/design/html/assets/countries/CF.png",
+      "source_sha256": "b3d7bead408d118a9813f89abfb0e0f4cbb76eff82d3148007c5dbd0570c62e1",
+      "export_sha256": "b3d7bead408d118a9813f89abfb0e0f4cbb76eff82d3148007c5dbd0570c62e1"
+    },
+    "frontend/public/client/assets/countries/CG.png": {
+      "source": "docs/design/html/assets/countries/CG.png",
+      "source_sha256": "c4d90097943c6e75029c2b7dae82858a6d8d134f1b58416dc03715ab028181da",
+      "export_sha256": "c4d90097943c6e75029c2b7dae82858a6d8d134f1b58416dc03715ab028181da"
+    },
+    "frontend/public/client/assets/countries/CH.png": {
+      "source": "docs/design/html/assets/countries/CH.png",
+      "source_sha256": "2c839e4530f5613e5a0b42d61cc7e527aa3ca64f28074dc7767aa4a422a60510",
+      "export_sha256": "2c839e4530f5613e5a0b42d61cc7e527aa3ca64f28074dc7767aa4a422a60510"
+    },
+    "frontend/public/client/assets/countries/CI.png": {
+      "source": "docs/design/html/assets/countries/CI.png",
+      "source_sha256": "acb68bb32d1e92fa4e116dc6d032a24644a999c109cf66c194e3abc539bba836",
+      "export_sha256": "acb68bb32d1e92fa4e116dc6d032a24644a999c109cf66c194e3abc539bba836"
+    },
+    "frontend/public/client/assets/countries/CK.png": {
+      "source": "docs/design/html/assets/countries/CK.png",
+      "source_sha256": "cfaf266cb8c899c3c073f9c4dd0635a497fc66cbc2205cacd598420f8dfc5463",
+      "export_sha256": "cfaf266cb8c899c3c073f9c4dd0635a497fc66cbc2205cacd598420f8dfc5463"
+    },
+    "frontend/public/client/assets/countries/CL.png": {
+      "source": "docs/design/html/assets/countries/CL.png",
+      "source_sha256": "071486040d43cd4edc705c70fe6a09032d50a75a39c424c4c5f4c3b6fb3446c2",
+      "export_sha256": "071486040d43cd4edc705c70fe6a09032d50a75a39c424c4c5f4c3b6fb3446c2"
+    },
+    "frontend/public/client/assets/countries/CM.png": {
+      "source": "docs/design/html/assets/countries/CM.png",
+      "source_sha256": "6c3d1d7cf17544e0510a9b7e908b82745a9c34aa2f48ee402063db32d53a1635",
+      "export_sha256": "6c3d1d7cf17544e0510a9b7e908b82745a9c34aa2f48ee402063db32d53a1635"
+    },
+    "frontend/public/client/assets/countries/CN.png": {
+      "source": "docs/design/html/assets/countries/CN.png",
+      "source_sha256": "9b313509a394d3144dd20f63c44f3f114959ad4bcc1e56a13318c84f579cff46",
+      "export_sha256": "9b313509a394d3144dd20f63c44f3f114959ad4bcc1e56a13318c84f579cff46"
+    },
+    "frontend/public/client/assets/countries/CO.png": {
+      "source": "docs/design/html/assets/countries/CO.png",
+      "source_sha256": "4bb79c3ebf18626f436576aacb4bf1ae89f9a7c39d9a32df67ebf16fbf40f96e",
+      "export_sha256": "4bb79c3ebf18626f436576aacb4bf1ae89f9a7c39d9a32df67ebf16fbf40f96e"
+    },
+    "frontend/public/client/assets/countries/CP.png": {
+      "source": "docs/design/html/assets/countries/CP.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/CR.png": {
+      "source": "docs/design/html/assets/countries/CR.png",
+      "source_sha256": "33b07904034b89b04d92b335beed741349a62d036b314652753f77eeb6f19e44",
+      "export_sha256": "33b07904034b89b04d92b335beed741349a62d036b314652753f77eeb6f19e44"
+    },
+    "frontend/public/client/assets/countries/CU.png": {
+      "source": "docs/design/html/assets/countries/CU.png",
+      "source_sha256": "a8176c7b6dc208f3b601e52118dcad68022e42b6962fdc7043bcf89274197054",
+      "export_sha256": "a8176c7b6dc208f3b601e52118dcad68022e42b6962fdc7043bcf89274197054"
+    },
+    "frontend/public/client/assets/countries/CV.png": {
+      "source": "docs/design/html/assets/countries/CV.png",
+      "source_sha256": "ce7697b94d7489fa1b8e4bb79cc807a7b5a0ba7fa57ff5220cd5b8d9f3e8b869",
+      "export_sha256": "ce7697b94d7489fa1b8e4bb79cc807a7b5a0ba7fa57ff5220cd5b8d9f3e8b869"
+    },
+    "frontend/public/client/assets/countries/CW.png": {
+      "source": "docs/design/html/assets/countries/CW.png",
+      "source_sha256": "a72fd09b54af19753ce9a1829d4ee785ac5a28aae99df8e21971dc274893d759",
+      "export_sha256": "a72fd09b54af19753ce9a1829d4ee785ac5a28aae99df8e21971dc274893d759"
+    },
+    "frontend/public/client/assets/countries/CX.png": {
+      "source": "docs/design/html/assets/countries/CX.png",
+      "source_sha256": "c6eab700da94a666696b6eef09affab7be8ad8a213a3f327cb3b69c1eb4514e6",
+      "export_sha256": "c6eab700da94a666696b6eef09affab7be8ad8a213a3f327cb3b69c1eb4514e6"
+    },
+    "frontend/public/client/assets/countries/CY.png": {
+      "source": "docs/design/html/assets/countries/CY.png",
+      "source_sha256": "ea6ac72ed56fae38052481851a925227f3db8adb043a18aa86710e78c07f9cee",
+      "export_sha256": "ea6ac72ed56fae38052481851a925227f3db8adb043a18aa86710e78c07f9cee"
+    },
+    "frontend/public/client/assets/countries/CZ.png": {
+      "source": "docs/design/html/assets/countries/CZ.png",
+      "source_sha256": "95794b93f60af74d0c4112fbfce8d1eeb7b9b925931d3d24387ae5e795730e49",
+      "export_sha256": "95794b93f60af74d0c4112fbfce8d1eeb7b9b925931d3d24387ae5e795730e49"
+    },
+    "frontend/public/client/assets/countries/DE.png": {
+      "source": "docs/design/html/assets/countries/DE.png",
+      "source_sha256": "6205684c2a407213a2d588b0958efa2224538b72583b408dbc049c00b90beb43",
+      "export_sha256": "6205684c2a407213a2d588b0958efa2224538b72583b408dbc049c00b90beb43"
+    },
+    "frontend/public/client/assets/countries/DG.png": {
+      "source": "docs/design/html/assets/countries/DG.png",
+      "source_sha256": "20718b1d8dbe9269bc09f853b9a74069a8e411b4dd5a67363a8314a7e268e595",
+      "export_sha256": "20718b1d8dbe9269bc09f853b9a74069a8e411b4dd5a67363a8314a7e268e595"
+    },
+    "frontend/public/client/assets/countries/DJ.png": {
+      "source": "docs/design/html/assets/countries/DJ.png",
+      "source_sha256": "aba76bf2e281f86ead467dd27b7f3e941da65d5c12cbae309e64ef9a02e34005",
+      "export_sha256": "aba76bf2e281f86ead467dd27b7f3e941da65d5c12cbae309e64ef9a02e34005"
+    },
+    "frontend/public/client/assets/countries/DK.png": {
+      "source": "docs/design/html/assets/countries/DK.png",
+      "source_sha256": "814becfb65de028a535a56627241b03913180e5d2a52e7b4562aa203ef7975b8",
+      "export_sha256": "814becfb65de028a535a56627241b03913180e5d2a52e7b4562aa203ef7975b8"
+    },
+    "frontend/public/client/assets/countries/DM.png": {
+      "source": "docs/design/html/assets/countries/DM.png",
+      "source_sha256": "94db9cfa6d61f79038ecacbd8edf3836116ea6f7308e0ccaab388c4788aabb0e",
+      "export_sha256": "94db9cfa6d61f79038ecacbd8edf3836116ea6f7308e0ccaab388c4788aabb0e"
+    },
+    "frontend/public/client/assets/countries/DO.png": {
+      "source": "docs/design/html/assets/countries/DO.png",
+      "source_sha256": "1433c16dbaa0ddb5a506bc34a39c8f80381954b6ea387d419b03c8b3e708de84",
+      "export_sha256": "1433c16dbaa0ddb5a506bc34a39c8f80381954b6ea387d419b03c8b3e708de84"
+    },
+    "frontend/public/client/assets/countries/DZ.png": {
+      "source": "docs/design/html/assets/countries/DZ.png",
+      "source_sha256": "08f5ea662e784ffb259b7cf7bd24b32e84b3029526a3aeb3fabf1a44b1b12843",
+      "export_sha256": "08f5ea662e784ffb259b7cf7bd24b32e84b3029526a3aeb3fabf1a44b1b12843"
+    },
+    "frontend/public/client/assets/countries/EC.png": {
+      "source": "docs/design/html/assets/countries/EC.png",
+      "source_sha256": "ebd6411b9d82afc45b39f15aaefa59182557b0175600ceb94125adc7dea7d6b1",
+      "export_sha256": "ebd6411b9d82afc45b39f15aaefa59182557b0175600ceb94125adc7dea7d6b1"
+    },
+    "frontend/public/client/assets/countries/EE.png": {
+      "source": "docs/design/html/assets/countries/EE.png",
+      "source_sha256": "894247475d7c0cf88d9bcf542aeadfb3c93498a2a5807beca921d7da061c0501",
+      "export_sha256": "894247475d7c0cf88d9bcf542aeadfb3c93498a2a5807beca921d7da061c0501"
+    },
+    "frontend/public/client/assets/countries/EG.png": {
+      "source": "docs/design/html/assets/countries/EG.png",
+      "source_sha256": "4f447d6fe24f366c6e8d369bbaad9790e21a417c7a4cc99a3acca582c93d4dfe",
+      "export_sha256": "4f447d6fe24f366c6e8d369bbaad9790e21a417c7a4cc99a3acca582c93d4dfe"
+    },
+    "frontend/public/client/assets/countries/EH.png": {
+      "source": "docs/design/html/assets/countries/EH.png",
+      "source_sha256": "38ae93a8ebaaab8a363ccbf5364fac9718cbc8bc2cadbd81243b9edc800f5d58",
+      "export_sha256": "38ae93a8ebaaab8a363ccbf5364fac9718cbc8bc2cadbd81243b9edc800f5d58"
+    },
+    "frontend/public/client/assets/countries/ER.png": {
+      "source": "docs/design/html/assets/countries/ER.png",
+      "source_sha256": "389c21d7c885e365f77de3927d21bf5e290e2a7fe7fcc353cd6882acc833010e",
+      "export_sha256": "389c21d7c885e365f77de3927d21bf5e290e2a7fe7fcc353cd6882acc833010e"
+    },
+    "frontend/public/client/assets/countries/ES.png": {
+      "source": "docs/design/html/assets/countries/ES.png",
+      "source_sha256": "54f6097be2687b1a15010009e1b4f172d20b5cc91acdb6f9c34b92a60394791b",
+      "export_sha256": "54f6097be2687b1a15010009e1b4f172d20b5cc91acdb6f9c34b92a60394791b"
+    },
+    "frontend/public/client/assets/countries/ET.png": {
+      "source": "docs/design/html/assets/countries/ET.png",
+      "source_sha256": "27639e5a519a49eca312f8aa1aaa4598a2f83dcc313ec9d26ce77e07a321ee0d",
+      "export_sha256": "27639e5a519a49eca312f8aa1aaa4598a2f83dcc313ec9d26ce77e07a321ee0d"
+    },
+    "frontend/public/client/assets/countries/FI.png": {
+      "source": "docs/design/html/assets/countries/FI.png",
+      "source_sha256": "2a84e569a15def45fc7e322afebf43ca35d5b878c325f0b62e9bb646c293f4da",
+      "export_sha256": "2a84e569a15def45fc7e322afebf43ca35d5b878c325f0b62e9bb646c293f4da"
+    },
+    "frontend/public/client/assets/countries/FJ.png": {
+      "source": "docs/design/html/assets/countries/FJ.png",
+      "source_sha256": "8088bac71ce6b7b72410708f161c90288de37c7d50e6886d902b65da83d2d22b",
+      "export_sha256": "8088bac71ce6b7b72410708f161c90288de37c7d50e6886d902b65da83d2d22b"
+    },
+    "frontend/public/client/assets/countries/FK.png": {
+      "source": "docs/design/html/assets/countries/FK.png",
+      "source_sha256": "7f083147873d69b08948c44b0307a979cf12271a16e2ebf45845e58fe5a5628b",
+      "export_sha256": "7f083147873d69b08948c44b0307a979cf12271a16e2ebf45845e58fe5a5628b"
+    },
+    "frontend/public/client/assets/countries/FM.png": {
+      "source": "docs/design/html/assets/countries/FM.png",
+      "source_sha256": "e347c8acf9e5f28bb5f6748135f36e31985473a0740953375438d7e2ed43e0b5",
+      "export_sha256": "e347c8acf9e5f28bb5f6748135f36e31985473a0740953375438d7e2ed43e0b5"
+    },
+    "frontend/public/client/assets/countries/FO.png": {
+      "source": "docs/design/html/assets/countries/FO.png",
+      "source_sha256": "5be8430c289a11fd4562f25ae8b43d3ea0435fab34c0f69daf666edff0f26bde",
+      "export_sha256": "5be8430c289a11fd4562f25ae8b43d3ea0435fab34c0f69daf666edff0f26bde"
+    },
+    "frontend/public/client/assets/countries/FR.png": {
+      "source": "docs/design/html/assets/countries/FR.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/GA.png": {
+      "source": "docs/design/html/assets/countries/GA.png",
+      "source_sha256": "cdb69900111a3f12fcd92647582c8f72314718430342d5f9494c2d85709fd52c",
+      "export_sha256": "cdb69900111a3f12fcd92647582c8f72314718430342d5f9494c2d85709fd52c"
+    },
+    "frontend/public/client/assets/countries/GB.png": {
+      "source": "docs/design/html/assets/countries/GB.png",
+      "source_sha256": "b5e01177eb68fa6ba7a253f80389f8c85a021291c9f736dbd681e932b98e505f",
+      "export_sha256": "b5e01177eb68fa6ba7a253f80389f8c85a021291c9f736dbd681e932b98e505f"
+    },
+    "frontend/public/client/assets/countries/GD.png": {
+      "source": "docs/design/html/assets/countries/GD.png",
+      "source_sha256": "394d898e81c5747b4b7ac66bb7a367e9ce39eeb5398003a88e483837f7013c8d",
+      "export_sha256": "394d898e81c5747b4b7ac66bb7a367e9ce39eeb5398003a88e483837f7013c8d"
+    },
+    "frontend/public/client/assets/countries/GE.png": {
+      "source": "docs/design/html/assets/countries/GE.png",
+      "source_sha256": "d17bd4f6211eb8d39125a45239dfb3923d919f832d8d2ddb5ef86012ae4d6f76",
+      "export_sha256": "d17bd4f6211eb8d39125a45239dfb3923d919f832d8d2ddb5ef86012ae4d6f76"
+    },
+    "frontend/public/client/assets/countries/GF.png": {
+      "source": "docs/design/html/assets/countries/GF.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/GG.png": {
+      "source": "docs/design/html/assets/countries/GG.png",
+      "source_sha256": "8c0d5d04c100f626e41bf9fc08bd8f493bba68f3e904eab9120c87c7f07079f5",
+      "export_sha256": "8c0d5d04c100f626e41bf9fc08bd8f493bba68f3e904eab9120c87c7f07079f5"
+    },
+    "frontend/public/client/assets/countries/GH.png": {
+      "source": "docs/design/html/assets/countries/GH.png",
+      "source_sha256": "b6425f09af4f2cf98be198d5a8248e944fdbc6be4dcb49118b04173e1a4c24f3",
+      "export_sha256": "b6425f09af4f2cf98be198d5a8248e944fdbc6be4dcb49118b04173e1a4c24f3"
+    },
+    "frontend/public/client/assets/countries/GI.png": {
+      "source": "docs/design/html/assets/countries/GI.png",
+      "source_sha256": "dd055942847a8e84d9f0f8357b596f897c750f43ed6807eae9118bf6c225cfef",
+      "export_sha256": "dd055942847a8e84d9f0f8357b596f897c750f43ed6807eae9118bf6c225cfef"
+    },
+    "frontend/public/client/assets/countries/GL.png": {
+      "source": "docs/design/html/assets/countries/GL.png",
+      "source_sha256": "c62419ef537c9f5dd7bec9f3ea99345a823526802971e4c2eb9f5067114dff4c",
+      "export_sha256": "c62419ef537c9f5dd7bec9f3ea99345a823526802971e4c2eb9f5067114dff4c"
+    },
+    "frontend/public/client/assets/countries/GM.png": {
+      "source": "docs/design/html/assets/countries/GM.png",
+      "source_sha256": "f471d08b2bdd603eb384c86b2100bfc023d462757fc18fd5dc89fb76f9442f59",
+      "export_sha256": "f471d08b2bdd603eb384c86b2100bfc023d462757fc18fd5dc89fb76f9442f59"
+    },
+    "frontend/public/client/assets/countries/GN.png": {
+      "source": "docs/design/html/assets/countries/GN.png",
+      "source_sha256": "bb99afccd23b871a8536649dd001a02f5aaba041c49ae75db803ff120f648b06",
+      "export_sha256": "bb99afccd23b871a8536649dd001a02f5aaba041c49ae75db803ff120f648b06"
+    },
+    "frontend/public/client/assets/countries/GP.png": {
+      "source": "docs/design/html/assets/countries/GP.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/GQ.png": {
+      "source": "docs/design/html/assets/countries/GQ.png",
+      "source_sha256": "6c82f3e1b42d7efa8a45123f4e1dcff03619f4bb6111eb813035639c2a508e2a",
+      "export_sha256": "6c82f3e1b42d7efa8a45123f4e1dcff03619f4bb6111eb813035639c2a508e2a"
+    },
+    "frontend/public/client/assets/countries/GR.png": {
+      "source": "docs/design/html/assets/countries/GR.png",
+      "source_sha256": "5eb70be3054481c4863bf86c2639fb2917de2c6512c5f97eb2959cd0d3c688bf",
+      "export_sha256": "5eb70be3054481c4863bf86c2639fb2917de2c6512c5f97eb2959cd0d3c688bf"
+    },
+    "frontend/public/client/assets/countries/GS.png": {
+      "source": "docs/design/html/assets/countries/GS.png",
+      "source_sha256": "68649e4204167cac44d7807ce30da2222d95217f257e5dc34ba2a690cc3f07e2",
+      "export_sha256": "68649e4204167cac44d7807ce30da2222d95217f257e5dc34ba2a690cc3f07e2"
+    },
+    "frontend/public/client/assets/countries/GT.png": {
+      "source": "docs/design/html/assets/countries/GT.png",
+      "source_sha256": "366354b0eb7287d2f0551be5c0d66ab8ca05faefbbaa20a908f869658c622921",
+      "export_sha256": "366354b0eb7287d2f0551be5c0d66ab8ca05faefbbaa20a908f869658c622921"
+    },
+    "frontend/public/client/assets/countries/GU.png": {
+      "source": "docs/design/html/assets/countries/GU.png",
+      "source_sha256": "7d5034a20656c8f106a82e0e5b273041825929b1f86c71482e88742b03277346",
+      "export_sha256": "7d5034a20656c8f106a82e0e5b273041825929b1f86c71482e88742b03277346"
+    },
+    "frontend/public/client/assets/countries/GW.png": {
+      "source": "docs/design/html/assets/countries/GW.png",
+      "source_sha256": "103f8b9062d55209513ee7baa63898227605af492371670663fbe437052623a6",
+      "export_sha256": "103f8b9062d55209513ee7baa63898227605af492371670663fbe437052623a6"
+    },
+    "frontend/public/client/assets/countries/GY.png": {
+      "source": "docs/design/html/assets/countries/GY.png",
+      "source_sha256": "4954286f7983b65a31203047779071bcb0ea7dd736c6825a76c1f1f949ede57c",
+      "export_sha256": "4954286f7983b65a31203047779071bcb0ea7dd736c6825a76c1f1f949ede57c"
+    },
+    "frontend/public/client/assets/countries/HK.png": {
+      "source": "docs/design/html/assets/countries/HK.png",
+      "source_sha256": "40f41901d6b5ec92731fc5cd74aa195cb05b4aac19f64290ffb0b94e07aef3fc",
+      "export_sha256": "40f41901d6b5ec92731fc5cd74aa195cb05b4aac19f64290ffb0b94e07aef3fc"
+    },
+    "frontend/public/client/assets/countries/HM.png": {
+      "source": "docs/design/html/assets/countries/HM.png",
+      "source_sha256": "a5fbeef125b220ffc4b924bd0bb76237df359111d151f4b8d84c113853c4e6e0",
+      "export_sha256": "a5fbeef125b220ffc4b924bd0bb76237df359111d151f4b8d84c113853c4e6e0"
+    },
+    "frontend/public/client/assets/countries/HN.png": {
+      "source": "docs/design/html/assets/countries/HN.png",
+      "source_sha256": "b25524bb3cbc9f72abde4e566ee69d87fa23472091ef73a80d9bf40d53d404b3",
+      "export_sha256": "b25524bb3cbc9f72abde4e566ee69d87fa23472091ef73a80d9bf40d53d404b3"
+    },
+    "frontend/public/client/assets/countries/HR.png": {
+      "source": "docs/design/html/assets/countries/HR.png",
+      "source_sha256": "a4e106517f79b59427b513d8c58104cb1dbd9074cc8629e120465e510a4b7fd3",
+      "export_sha256": "a4e106517f79b59427b513d8c58104cb1dbd9074cc8629e120465e510a4b7fd3"
+    },
+    "frontend/public/client/assets/countries/HT.png": {
+      "source": "docs/design/html/assets/countries/HT.png",
+      "source_sha256": "417b42e21efee6a59865aceb30089c85c65f65df65371716ceeee6bb1247f492",
+      "export_sha256": "417b42e21efee6a59865aceb30089c85c65f65df65371716ceeee6bb1247f492"
+    },
+    "frontend/public/client/assets/countries/HU.png": {
+      "source": "docs/design/html/assets/countries/HU.png",
+      "source_sha256": "9151742f9708b401488b1bfd2b579f1a6e6536942cd71067840653aa14220139",
+      "export_sha256": "9151742f9708b401488b1bfd2b579f1a6e6536942cd71067840653aa14220139"
+    },
+    "frontend/public/client/assets/countries/IC.png": {
+      "source": "docs/design/html/assets/countries/IC.png",
+      "source_sha256": "4a5ed7b0fef04d9de302b2582cacbe6c2555be30b0b955f68fd526d72dc17a8f",
+      "export_sha256": "4a5ed7b0fef04d9de302b2582cacbe6c2555be30b0b955f68fd526d72dc17a8f"
+    },
+    "frontend/public/client/assets/countries/ID.png": {
+      "source": "docs/design/html/assets/countries/ID.png",
+      "source_sha256": "f0cecd476badd58ca272dad102ccafce7b9640922b0d1e687120bd317bc17963",
+      "export_sha256": "f0cecd476badd58ca272dad102ccafce7b9640922b0d1e687120bd317bc17963"
+    },
+    "frontend/public/client/assets/countries/IE.png": {
+      "source": "docs/design/html/assets/countries/IE.png",
+      "source_sha256": "24e22ce18b23cd7dbd8d3f886a1fb67f6a5eab6fb2f500cbaa81d6642dbf7c3c",
+      "export_sha256": "24e22ce18b23cd7dbd8d3f886a1fb67f6a5eab6fb2f500cbaa81d6642dbf7c3c"
+    },
+    "frontend/public/client/assets/countries/IL.png": {
+      "source": "docs/design/html/assets/countries/IL.png",
+      "source_sha256": "c507494dafb498e56d9d67b123a0675c65b7159a04e8c0f8b6082ec5aa2cebc2",
+      "export_sha256": "c507494dafb498e56d9d67b123a0675c65b7159a04e8c0f8b6082ec5aa2cebc2"
+    },
+    "frontend/public/client/assets/countries/IM.png": {
+      "source": "docs/design/html/assets/countries/IM.png",
+      "source_sha256": "13a33c4c8a262d39f5dcbf188b6a6c36df4c5094a34eea9a0eb1e82b25df65a4",
+      "export_sha256": "13a33c4c8a262d39f5dcbf188b6a6c36df4c5094a34eea9a0eb1e82b25df65a4"
+    },
+    "frontend/public/client/assets/countries/IN.png": {
+      "source": "docs/design/html/assets/countries/IN.png",
+      "source_sha256": "bc83ec60c5b905f5b6809b38ddd89420a5ff721e1f317a8a729fe0ee57f6c837",
+      "export_sha256": "bc83ec60c5b905f5b6809b38ddd89420a5ff721e1f317a8a729fe0ee57f6c837"
+    },
+    "frontend/public/client/assets/countries/IO.png": {
+      "source": "docs/design/html/assets/countries/IO.png",
+      "source_sha256": "20718b1d8dbe9269bc09f853b9a74069a8e411b4dd5a67363a8314a7e268e595",
+      "export_sha256": "20718b1d8dbe9269bc09f853b9a74069a8e411b4dd5a67363a8314a7e268e595"
+    },
+    "frontend/public/client/assets/countries/IQ.png": {
+      "source": "docs/design/html/assets/countries/IQ.png",
+      "source_sha256": "3ecba894bb1d082ebbeea99a21984a85793451f68079b14fb3e063ca7e3d74ec",
+      "export_sha256": "3ecba894bb1d082ebbeea99a21984a85793451f68079b14fb3e063ca7e3d74ec"
+    },
+    "frontend/public/client/assets/countries/IR.png": {
+      "source": "docs/design/html/assets/countries/IR.png",
+      "source_sha256": "ff7956f999f96cc15eefb6ea7f584f5ab9d6156f1b92beba74bd0a0076a84bb5",
+      "export_sha256": "ff7956f999f96cc15eefb6ea7f584f5ab9d6156f1b92beba74bd0a0076a84bb5"
+    },
+    "frontend/public/client/assets/countries/IS.png": {
+      "source": "docs/design/html/assets/countries/IS.png",
+      "source_sha256": "10784eafa0ab4cf8a40a401c0976508d1f48ab9d995efd2e6d5241c6574a8348",
+      "export_sha256": "10784eafa0ab4cf8a40a401c0976508d1f48ab9d995efd2e6d5241c6574a8348"
+    },
+    "frontend/public/client/assets/countries/IT.png": {
+      "source": "docs/design/html/assets/countries/IT.png",
+      "source_sha256": "99806db4099f2048fc30e7db4ff7e9b5006bc4dbf90920c36808b6997551f076",
+      "export_sha256": "99806db4099f2048fc30e7db4ff7e9b5006bc4dbf90920c36808b6997551f076"
+    },
+    "frontend/public/client/assets/countries/JE.png": {
+      "source": "docs/design/html/assets/countries/JE.png",
+      "source_sha256": "874565892a521383b14b35a72557ab183794016f28718393c43be2b3018f6f96",
+      "export_sha256": "874565892a521383b14b35a72557ab183794016f28718393c43be2b3018f6f96"
+    },
+    "frontend/public/client/assets/countries/JM.png": {
+      "source": "docs/design/html/assets/countries/JM.png",
+      "source_sha256": "e90099fb6ce7a3d59bc068748d15e9723d8aff97bfadab1f503e2bcdca3ed03a",
+      "export_sha256": "e90099fb6ce7a3d59bc068748d15e9723d8aff97bfadab1f503e2bcdca3ed03a"
+    },
+    "frontend/public/client/assets/countries/JO.png": {
+      "source": "docs/design/html/assets/countries/JO.png",
+      "source_sha256": "f62ed704829572374aa2da32f93ab358db9eae13d31e3013cc5e5d2d0ff4bb42",
+      "export_sha256": "f62ed704829572374aa2da32f93ab358db9eae13d31e3013cc5e5d2d0ff4bb42"
+    },
+    "frontend/public/client/assets/countries/JP.png": {
+      "source": "docs/design/html/assets/countries/JP.png",
+      "source_sha256": "e0526507d30066b1bd8ce9f6edddbbefe48d137ea2cd4595c728fda47da04d96",
+      "export_sha256": "e0526507d30066b1bd8ce9f6edddbbefe48d137ea2cd4595c728fda47da04d96"
+    },
+    "frontend/public/client/assets/countries/KE.png": {
+      "source": "docs/design/html/assets/countries/KE.png",
+      "source_sha256": "78cc655e79c8588184f6454a378217971b340a45f5df5ff5bf4123e841cddd1c",
+      "export_sha256": "78cc655e79c8588184f6454a378217971b340a45f5df5ff5bf4123e841cddd1c"
+    },
+    "frontend/public/client/assets/countries/KG.png": {
+      "source": "docs/design/html/assets/countries/KG.png",
+      "source_sha256": "974c198fddd2397d9744d2382e2fe496fb7dee5eb6c99a49ebd91a541a3e6674",
+      "export_sha256": "974c198fddd2397d9744d2382e2fe496fb7dee5eb6c99a49ebd91a541a3e6674"
+    },
+    "frontend/public/client/assets/countries/KH.png": {
+      "source": "docs/design/html/assets/countries/KH.png",
+      "source_sha256": "7d35553d0ea76eb95fd1a33fb27f2ac40871550e98336e964f783986f3cf1584",
+      "export_sha256": "7d35553d0ea76eb95fd1a33fb27f2ac40871550e98336e964f783986f3cf1584"
+    },
+    "frontend/public/client/assets/countries/KI.png": {
+      "source": "docs/design/html/assets/countries/KI.png",
+      "source_sha256": "62d7a93e72cc6af05b4eb45459e8fd3a5c6888e70568872aec9d28894258ea26",
+      "export_sha256": "62d7a93e72cc6af05b4eb45459e8fd3a5c6888e70568872aec9d28894258ea26"
+    },
+    "frontend/public/client/assets/countries/KM.png": {
+      "source": "docs/design/html/assets/countries/KM.png",
+      "source_sha256": "8bd88b63a804c68b2c7175c8a855f3fcbc4129e6dd9e7b38ef29a02442985ac5",
+      "export_sha256": "8bd88b63a804c68b2c7175c8a855f3fcbc4129e6dd9e7b38ef29a02442985ac5"
+    },
+    "frontend/public/client/assets/countries/KN.png": {
+      "source": "docs/design/html/assets/countries/KN.png",
+      "source_sha256": "78319dbb0e1955002e466d8eca805161569acf52eeb0b75608ab88d66a853fb6",
+      "export_sha256": "78319dbb0e1955002e466d8eca805161569acf52eeb0b75608ab88d66a853fb6"
+    },
+    "frontend/public/client/assets/countries/KP.png": {
+      "source": "docs/design/html/assets/countries/KP.png",
+      "source_sha256": "f3f0245fde08112f4cc15450f64343b23d61845651f2fb1df2b2087acc4a5531",
+      "export_sha256": "f3f0245fde08112f4cc15450f64343b23d61845651f2fb1df2b2087acc4a5531"
+    },
+    "frontend/public/client/assets/countries/KR.png": {
+      "source": "docs/design/html/assets/countries/KR.png",
+      "source_sha256": "fed2526617d09a78961394fc26aa56af101b23aa62fa2d7eca8b8fad0e517c2b",
+      "export_sha256": "fed2526617d09a78961394fc26aa56af101b23aa62fa2d7eca8b8fad0e517c2b"
+    },
+    "frontend/public/client/assets/countries/KW.png": {
+      "source": "docs/design/html/assets/countries/KW.png",
+      "source_sha256": "f5d7def8478b1a7dd92fb27ebcb5d40604b3507f454844f5f83509acba817d5f",
+      "export_sha256": "f5d7def8478b1a7dd92fb27ebcb5d40604b3507f454844f5f83509acba817d5f"
+    },
+    "frontend/public/client/assets/countries/KY.png": {
+      "source": "docs/design/html/assets/countries/KY.png",
+      "source_sha256": "7b7f39dda332af0078c29b91979cc7975526dc305c712110eeb2773c07cd7428",
+      "export_sha256": "7b7f39dda332af0078c29b91979cc7975526dc305c712110eeb2773c07cd7428"
+    },
+    "frontend/public/client/assets/countries/KZ.png": {
+      "source": "docs/design/html/assets/countries/KZ.png",
+      "source_sha256": "cd5a36d0e54a567a37a2179703f50e6d5b39c47bc02e8b2d01350d7521264004",
+      "export_sha256": "cd5a36d0e54a567a37a2179703f50e6d5b39c47bc02e8b2d01350d7521264004"
+    },
+    "frontend/public/client/assets/countries/LA.png": {
+      "source": "docs/design/html/assets/countries/LA.png",
+      "source_sha256": "957ceee40473acc064e07e0e9de5afdaa2b149fb4898f7bf77da00cef9a5f0c4",
+      "export_sha256": "957ceee40473acc064e07e0e9de5afdaa2b149fb4898f7bf77da00cef9a5f0c4"
+    },
+    "frontend/public/client/assets/countries/LB.png": {
+      "source": "docs/design/html/assets/countries/LB.png",
+      "source_sha256": "f9d04a92628678f87aa5138d0d610ef52896a9eca4b73ffea246eef6f97f174e",
+      "export_sha256": "f9d04a92628678f87aa5138d0d610ef52896a9eca4b73ffea246eef6f97f174e"
+    },
+    "frontend/public/client/assets/countries/LC.png": {
+      "source": "docs/design/html/assets/countries/LC.png",
+      "source_sha256": "2ecae7e8c984fc9c45ef47a5e594d2eeeb6d3507680b0740ca8e0887cc076cbc",
+      "export_sha256": "2ecae7e8c984fc9c45ef47a5e594d2eeeb6d3507680b0740ca8e0887cc076cbc"
+    },
+    "frontend/public/client/assets/countries/LI.png": {
+      "source": "docs/design/html/assets/countries/LI.png",
+      "source_sha256": "f5cd8017663211c40143e09b6cf57290de30fd200ed40f8b814f148ae717b519",
+      "export_sha256": "f5cd8017663211c40143e09b6cf57290de30fd200ed40f8b814f148ae717b519"
+    },
+    "frontend/public/client/assets/countries/LK.png": {
+      "source": "docs/design/html/assets/countries/LK.png",
+      "source_sha256": "66707513d5c91451def8cac7cec6042f3749c329f619c73f57818630925c88ed",
+      "export_sha256": "66707513d5c91451def8cac7cec6042f3749c329f619c73f57818630925c88ed"
+    },
+    "frontend/public/client/assets/countries/LR.png": {
+      "source": "docs/design/html/assets/countries/LR.png",
+      "source_sha256": "ceb192ab1f6e9c5b569870eea80bb0ce2f8827a8ea00aa56bfb5242cf9455a20",
+      "export_sha256": "ceb192ab1f6e9c5b569870eea80bb0ce2f8827a8ea00aa56bfb5242cf9455a20"
+    },
+    "frontend/public/client/assets/countries/LS.png": {
+      "source": "docs/design/html/assets/countries/LS.png",
+      "source_sha256": "c979456cf19496dbf94bf7849de0b591467bfc59caefacbabc03db32198354de",
+      "export_sha256": "c979456cf19496dbf94bf7849de0b591467bfc59caefacbabc03db32198354de"
+    },
+    "frontend/public/client/assets/countries/LT.png": {
+      "source": "docs/design/html/assets/countries/LT.png",
+      "source_sha256": "04d4fa24891b0ddec9dfaf999eb32d65e5ccabfe8e0fb67fe6fe81a09a4d1b44",
+      "export_sha256": "04d4fa24891b0ddec9dfaf999eb32d65e5ccabfe8e0fb67fe6fe81a09a4d1b44"
+    },
+    "frontend/public/client/assets/countries/LU.png": {
+      "source": "docs/design/html/assets/countries/LU.png",
+      "source_sha256": "889505244be60e2ef066623a65556a53d2f1274927fbabb23adcedcd4c959c87",
+      "export_sha256": "889505244be60e2ef066623a65556a53d2f1274927fbabb23adcedcd4c959c87"
+    },
+    "frontend/public/client/assets/countries/LV.png": {
+      "source": "docs/design/html/assets/countries/LV.png",
+      "source_sha256": "f6c8d10eb6f2069d1d9b0221ff0652d84c8e8511809faea4af246473444ef3e9",
+      "export_sha256": "f6c8d10eb6f2069d1d9b0221ff0652d84c8e8511809faea4af246473444ef3e9"
+    },
+    "frontend/public/client/assets/countries/LY.png": {
+      "source": "docs/design/html/assets/countries/LY.png",
+      "source_sha256": "e05ef4ae91247a3ce105340dee66ba41ea4f1413d0c8a56ad9b23c38ee480932",
+      "export_sha256": "e05ef4ae91247a3ce105340dee66ba41ea4f1413d0c8a56ad9b23c38ee480932"
+    },
+    "frontend/public/client/assets/countries/MA.png": {
+      "source": "docs/design/html/assets/countries/MA.png",
+      "source_sha256": "081cf2404d6d5e47ebcf61bfde49c28c5f8d49f5224dbde853854323dd31d318",
+      "export_sha256": "081cf2404d6d5e47ebcf61bfde49c28c5f8d49f5224dbde853854323dd31d318"
+    },
+    "frontend/public/client/assets/countries/MC.png": {
+      "source": "docs/design/html/assets/countries/MC.png",
+      "source_sha256": "b1cfb423f940e266b45eeede0f296e3350c9cd64402a27fd9c753c6431460b18",
+      "export_sha256": "b1cfb423f940e266b45eeede0f296e3350c9cd64402a27fd9c753c6431460b18"
+    },
+    "frontend/public/client/assets/countries/MD.png": {
+      "source": "docs/design/html/assets/countries/MD.png",
+      "source_sha256": "d90ddf941bc57c425084b758559fd6dc58ed98aa04a5e09ffd0785844e17b210",
+      "export_sha256": "d90ddf941bc57c425084b758559fd6dc58ed98aa04a5e09ffd0785844e17b210"
+    },
+    "frontend/public/client/assets/countries/ME.png": {
+      "source": "docs/design/html/assets/countries/ME.png",
+      "source_sha256": "d19b0be387f84b14b3cb419de2d7580cc2c7ab65d8991ad5ab75519e7fd6bcf2",
+      "export_sha256": "d19b0be387f84b14b3cb419de2d7580cc2c7ab65d8991ad5ab75519e7fd6bcf2"
+    },
+    "frontend/public/client/assets/countries/MF.png": {
+      "source": "docs/design/html/assets/countries/MF.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/MG.png": {
+      "source": "docs/design/html/assets/countries/MG.png",
+      "source_sha256": "0f205a3cc8ce5a221e6f9af5f42c629ecf4394bb92ce27d22225f2173948dc6b",
+      "export_sha256": "0f205a3cc8ce5a221e6f9af5f42c629ecf4394bb92ce27d22225f2173948dc6b"
+    },
+    "frontend/public/client/assets/countries/MH.png": {
+      "source": "docs/design/html/assets/countries/MH.png",
+      "source_sha256": "cbd7c35e01dcb7d153fead0a18670aa2726b2ef8411a04596141e338be9c6d20",
+      "export_sha256": "cbd7c35e01dcb7d153fead0a18670aa2726b2ef8411a04596141e338be9c6d20"
+    },
+    "frontend/public/client/assets/countries/MK.png": {
+      "source": "docs/design/html/assets/countries/MK.png",
+      "source_sha256": "5e6880073015b14b9f0a6fe2e5b52c61af03fefcb1797ac37823e35943f43fdd",
+      "export_sha256": "5e6880073015b14b9f0a6fe2e5b52c61af03fefcb1797ac37823e35943f43fdd"
+    },
+    "frontend/public/client/assets/countries/ML.png": {
+      "source": "docs/design/html/assets/countries/ML.png",
+      "source_sha256": "122ffedd7db9045d85ad205d3c026dfb9b41117e59a7fb55f06348a0abc65ff1",
+      "export_sha256": "122ffedd7db9045d85ad205d3c026dfb9b41117e59a7fb55f06348a0abc65ff1"
+    },
+    "frontend/public/client/assets/countries/MM.png": {
+      "source": "docs/design/html/assets/countries/MM.png",
+      "source_sha256": "9579a6060782c6d5ecff371aed8a81e05e18f8d82704ed2562082b3b40e1700e",
+      "export_sha256": "9579a6060782c6d5ecff371aed8a81e05e18f8d82704ed2562082b3b40e1700e"
+    },
+    "frontend/public/client/assets/countries/MN.png": {
+      "source": "docs/design/html/assets/countries/MN.png",
+      "source_sha256": "24884777f5abed5337810e78dc2bcde383719e89d60d4391882ba93799e03797",
+      "export_sha256": "24884777f5abed5337810e78dc2bcde383719e89d60d4391882ba93799e03797"
+    },
+    "frontend/public/client/assets/countries/MO.png": {
+      "source": "docs/design/html/assets/countries/MO.png",
+      "source_sha256": "bbd966b9bc557b4c4c0941c7c3080fca6393862029adf9dc7f348a9fb893fb30",
+      "export_sha256": "bbd966b9bc557b4c4c0941c7c3080fca6393862029adf9dc7f348a9fb893fb30"
+    },
+    "frontend/public/client/assets/countries/MP.png": {
+      "source": "docs/design/html/assets/countries/MP.png",
+      "source_sha256": "26d38316be58dad9912da3a6f71857406d231779281af6c998b66b391d84b1b3",
+      "export_sha256": "26d38316be58dad9912da3a6f71857406d231779281af6c998b66b391d84b1b3"
+    },
+    "frontend/public/client/assets/countries/MQ.png": {
+      "source": "docs/design/html/assets/countries/MQ.png",
+      "source_sha256": "26a8dfcb8757e41833ea3c8debd6e3274c72295f42dc9e900fab4aa9801b11a6",
+      "export_sha256": "26a8dfcb8757e41833ea3c8debd6e3274c72295f42dc9e900fab4aa9801b11a6"
+    },
+    "frontend/public/client/assets/countries/MR.png": {
+      "source": "docs/design/html/assets/countries/MR.png",
+      "source_sha256": "361c9a2721b114011fdc4f5f9dbb21336d5f22bac844fe28ac1adcaa16e6f0eb",
+      "export_sha256": "361c9a2721b114011fdc4f5f9dbb21336d5f22bac844fe28ac1adcaa16e6f0eb"
+    },
+    "frontend/public/client/assets/countries/MS.png": {
+      "source": "docs/design/html/assets/countries/MS.png",
+      "source_sha256": "5cf37fbdc4644ce879270c4321b4a2d6d3fedbe51738a21276e52290ccedc4ac",
+      "export_sha256": "5cf37fbdc4644ce879270c4321b4a2d6d3fedbe51738a21276e52290ccedc4ac"
+    },
+    "frontend/public/client/assets/countries/MT.png": {
+      "source": "docs/design/html/assets/countries/MT.png",
+      "source_sha256": "7f4b7585003cc6e076e9a7b45ce61b2c03deae18f7e0949a5ccb0e61aa213e7f",
+      "export_sha256": "7f4b7585003cc6e076e9a7b45ce61b2c03deae18f7e0949a5ccb0e61aa213e7f"
+    },
+    "frontend/public/client/assets/countries/MU.png": {
+      "source": "docs/design/html/assets/countries/MU.png",
+      "source_sha256": "960da1a412106afe9d89bbb008c104b9e4c35f0132647be290897375d7bc013f",
+      "export_sha256": "960da1a412106afe9d89bbb008c104b9e4c35f0132647be290897375d7bc013f"
+    },
+    "frontend/public/client/assets/countries/MV.png": {
+      "source": "docs/design/html/assets/countries/MV.png",
+      "source_sha256": "3935652eaa1e0488abff7b8198e9ac235b636987226f5166896ef97c409108c6",
+      "export_sha256": "3935652eaa1e0488abff7b8198e9ac235b636987226f5166896ef97c409108c6"
+    },
+    "frontend/public/client/assets/countries/MW.png": {
+      "source": "docs/design/html/assets/countries/MW.png",
+      "source_sha256": "e3f9c14762c7904a8b287298a708366b76d995b812527ea94fb52b49e39ea0cd",
+      "export_sha256": "e3f9c14762c7904a8b287298a708366b76d995b812527ea94fb52b49e39ea0cd"
+    },
+    "frontend/public/client/assets/countries/MX.png": {
+      "source": "docs/design/html/assets/countries/MX.png",
+      "source_sha256": "f30cd8fbe05ba7a8a6e802b8034902d29df74872fd1910b4d5babc004a40d06a",
+      "export_sha256": "f30cd8fbe05ba7a8a6e802b8034902d29df74872fd1910b4d5babc004a40d06a"
+    },
+    "frontend/public/client/assets/countries/MY.png": {
+      "source": "docs/design/html/assets/countries/MY.png",
+      "source_sha256": "7323ef662f4f84ff19986fc8c71ed5a1d5860e41765d5fd3e12f390c4058daf1",
+      "export_sha256": "7323ef662f4f84ff19986fc8c71ed5a1d5860e41765d5fd3e12f390c4058daf1"
+    },
+    "frontend/public/client/assets/countries/MZ.png": {
+      "source": "docs/design/html/assets/countries/MZ.png",
+      "source_sha256": "cc10a436e945f36f0d4895cca42f772d3b4bdb5949c5b49748cac9370c3ebd40",
+      "export_sha256": "cc10a436e945f36f0d4895cca42f772d3b4bdb5949c5b49748cac9370c3ebd40"
+    },
+    "frontend/public/client/assets/countries/NA.png": {
+      "source": "docs/design/html/assets/countries/NA.png",
+      "source_sha256": "bdcc2fb61a07543cae3fd7b256f135807c61d580449aa04a2c04d9ef81274de3",
+      "export_sha256": "bdcc2fb61a07543cae3fd7b256f135807c61d580449aa04a2c04d9ef81274de3"
+    },
+    "frontend/public/client/assets/countries/NC.png": {
+      "source": "docs/design/html/assets/countries/NC.png",
+      "source_sha256": "c9bf41079281ced2a8bd29126fcf3adac985661cc8574c120591901121503da4",
+      "export_sha256": "c9bf41079281ced2a8bd29126fcf3adac985661cc8574c120591901121503da4"
+    },
+    "frontend/public/client/assets/countries/NE.png": {
+      "source": "docs/design/html/assets/countries/NE.png",
+      "source_sha256": "a3857a9dd1ebe1af55e4603c47d510f3d863e31830f9481ca3992edf654203f6",
+      "export_sha256": "a3857a9dd1ebe1af55e4603c47d510f3d863e31830f9481ca3992edf654203f6"
+    },
+    "frontend/public/client/assets/countries/NF.png": {
+      "source": "docs/design/html/assets/countries/NF.png",
+      "source_sha256": "c5f7d12f15a61a57c2177d7aca5c20fa950569f84b52d21483d7a3a61cd83d56",
+      "export_sha256": "c5f7d12f15a61a57c2177d7aca5c20fa950569f84b52d21483d7a3a61cd83d56"
+    },
+    "frontend/public/client/assets/countries/NG.png": {
+      "source": "docs/design/html/assets/countries/NG.png",
+      "source_sha256": "2f6dd5b3efc7f19767932d6a93e6a0bb64eef5c2c73d5c6e955c2fcf08f9bd31",
+      "export_sha256": "2f6dd5b3efc7f19767932d6a93e6a0bb64eef5c2c73d5c6e955c2fcf08f9bd31"
+    },
+    "frontend/public/client/assets/countries/NI.png": {
+      "source": "docs/design/html/assets/countries/NI.png",
+      "source_sha256": "eb2d95afaeae615b711ed41b2581890bba230ff81b8ff8359cda246b340beda6",
+      "export_sha256": "eb2d95afaeae615b711ed41b2581890bba230ff81b8ff8359cda246b340beda6"
+    },
+    "frontend/public/client/assets/countries/NL.png": {
+      "source": "docs/design/html/assets/countries/NL.png",
+      "source_sha256": "65d4075e2db96af767fc92300a6867bbed5aa17e86c475e6d8de17cc5f5e33df",
+      "export_sha256": "65d4075e2db96af767fc92300a6867bbed5aa17e86c475e6d8de17cc5f5e33df"
+    },
+    "frontend/public/client/assets/countries/NO.png": {
+      "source": "docs/design/html/assets/countries/NO.png",
+      "source_sha256": "e98bc7c70501df65074b462bbee399ea0c5f69b3f7b51457cbe435a96cb71c48",
+      "export_sha256": "e98bc7c70501df65074b462bbee399ea0c5f69b3f7b51457cbe435a96cb71c48"
+    },
+    "frontend/public/client/assets/countries/NP.png": {
+      "source": "docs/design/html/assets/countries/NP.png",
+      "source_sha256": "84a3d7ddef5ed2476d3e16d4b3ec3444fddd5849db9ceed6ec47ec5dfbcabe79",
+      "export_sha256": "84a3d7ddef5ed2476d3e16d4b3ec3444fddd5849db9ceed6ec47ec5dfbcabe79"
+    },
+    "frontend/public/client/assets/countries/NR.png": {
+      "source": "docs/design/html/assets/countries/NR.png",
+      "source_sha256": "64ce3662f4f7b7e2c2ef8ccd26d1c5339d0dc9d419195d66c049fbc13dba5de6",
+      "export_sha256": "64ce3662f4f7b7e2c2ef8ccd26d1c5339d0dc9d419195d66c049fbc13dba5de6"
+    },
+    "frontend/public/client/assets/countries/NU.png": {
+      "source": "docs/design/html/assets/countries/NU.png",
+      "source_sha256": "cb09034c4c5a0decd6af7c3e40b8302147b5a54eb0e2645bd4a8e889a088ceb5",
+      "export_sha256": "cb09034c4c5a0decd6af7c3e40b8302147b5a54eb0e2645bd4a8e889a088ceb5"
+    },
+    "frontend/public/client/assets/countries/NZ.png": {
+      "source": "docs/design/html/assets/countries/NZ.png",
+      "source_sha256": "b3b87743d2881a777c3234415a86509521d6264fc53cdab7d1986101550b8892",
+      "export_sha256": "b3b87743d2881a777c3234415a86509521d6264fc53cdab7d1986101550b8892"
+    },
+    "frontend/public/client/assets/countries/OM.png": {
+      "source": "docs/design/html/assets/countries/OM.png",
+      "source_sha256": "33818ff566547f9cf090a25e94067a7032bdcd5be29052e1d3a714f4965b65e3",
+      "export_sha256": "33818ff566547f9cf090a25e94067a7032bdcd5be29052e1d3a714f4965b65e3"
+    },
+    "frontend/public/client/assets/countries/PA.png": {
+      "source": "docs/design/html/assets/countries/PA.png",
+      "source_sha256": "a3fe4a6294f2b8750308997b6d452fc1caae77a8662badb0325713e9480ca8b5",
+      "export_sha256": "a3fe4a6294f2b8750308997b6d452fc1caae77a8662badb0325713e9480ca8b5"
+    },
+    "frontend/public/client/assets/countries/PC.png": {
+      "source": "docs/design/html/assets/countries/PC.png",
+      "source_sha256": "2d53e91a0556fe009c30ec8e6bb912ab9fd48bd94e3c3342f65d2cdc4d50d1eb",
+      "export_sha256": "2d53e91a0556fe009c30ec8e6bb912ab9fd48bd94e3c3342f65d2cdc4d50d1eb"
+    },
+    "frontend/public/client/assets/countries/PE.png": {
+      "source": "docs/design/html/assets/countries/PE.png",
+      "source_sha256": "3e6791d33c3d17d499f622a549b8c9984d967c9cc5a283f2c8e9935353daf112",
+      "export_sha256": "3e6791d33c3d17d499f622a549b8c9984d967c9cc5a283f2c8e9935353daf112"
+    },
+    "frontend/public/client/assets/countries/PF.png": {
+      "source": "docs/design/html/assets/countries/PF.png",
+      "source_sha256": "53ccaf88c717ddc888434786b6437b2403939fa8d0bdfe86ee0d2fce369ad7d5",
+      "export_sha256": "53ccaf88c717ddc888434786b6437b2403939fa8d0bdfe86ee0d2fce369ad7d5"
+    },
+    "frontend/public/client/assets/countries/PG.png": {
+      "source": "docs/design/html/assets/countries/PG.png",
+      "source_sha256": "1bb007c0e767cd94ee45b8c292dcd34806932ed3bbf3bf278028b754ecfdd412",
+      "export_sha256": "1bb007c0e767cd94ee45b8c292dcd34806932ed3bbf3bf278028b754ecfdd412"
+    },
+    "frontend/public/client/assets/countries/PH.png": {
+      "source": "docs/design/html/assets/countries/PH.png",
+      "source_sha256": "b555627b36aee1b788083f342e8c4f1c9a2f0f45b0d1c3b6684b250d0ca59193",
+      "export_sha256": "b555627b36aee1b788083f342e8c4f1c9a2f0f45b0d1c3b6684b250d0ca59193"
+    },
+    "frontend/public/client/assets/countries/PK.png": {
+      "source": "docs/design/html/assets/countries/PK.png",
+      "source_sha256": "2962c88a7d2dd4175b0aa8ada1ce23db17e1ba178d26bc1bb57cb22cc39b43f6",
+      "export_sha256": "2962c88a7d2dd4175b0aa8ada1ce23db17e1ba178d26bc1bb57cb22cc39b43f6"
+    },
+    "frontend/public/client/assets/countries/PL.png": {
+      "source": "docs/design/html/assets/countries/PL.png",
+      "source_sha256": "d13dbdfe9b13d8aa64ce6e97f0446f3275999b78a6ffa4666148f8afec502625",
+      "export_sha256": "d13dbdfe9b13d8aa64ce6e97f0446f3275999b78a6ffa4666148f8afec502625"
+    },
+    "frontend/public/client/assets/countries/PM.png": {
+      "source": "docs/design/html/assets/countries/PM.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/PN.png": {
+      "source": "docs/design/html/assets/countries/PN.png",
+      "source_sha256": "a4580a38e27ef69f3be4e6eba5f71c57c821d763937a12667647b266ef1a53c1",
+      "export_sha256": "a4580a38e27ef69f3be4e6eba5f71c57c821d763937a12667647b266ef1a53c1"
+    },
+    "frontend/public/client/assets/countries/PR.png": {
+      "source": "docs/design/html/assets/countries/PR.png",
+      "source_sha256": "226976bdea7314f92c465e8951c8628e4c4ac208cfeeea4d0c7d4f98d4fe80ab",
+      "export_sha256": "226976bdea7314f92c465e8951c8628e4c4ac208cfeeea4d0c7d4f98d4fe80ab"
+    },
+    "frontend/public/client/assets/countries/PS.png": {
+      "source": "docs/design/html/assets/countries/PS.png",
+      "source_sha256": "06a5c681e0673cf1dffb68281aa8f2fb22aeacb7c0ab1f3c46d431378350454d",
+      "export_sha256": "06a5c681e0673cf1dffb68281aa8f2fb22aeacb7c0ab1f3c46d431378350454d"
+    },
+    "frontend/public/client/assets/countries/PT.png": {
+      "source": "docs/design/html/assets/countries/PT.png",
+      "source_sha256": "dd390c575d1a7c8946309bf657ec23b25c625dc7073814776f043617caf5cbf2",
+      "export_sha256": "dd390c575d1a7c8946309bf657ec23b25c625dc7073814776f043617caf5cbf2"
+    },
+    "frontend/public/client/assets/countries/PW.png": {
+      "source": "docs/design/html/assets/countries/PW.png",
+      "source_sha256": "1d42fc328c71c6d0372ff2f70d21ada8f96379844a6e901d83a1e7377dd6ab67",
+      "export_sha256": "1d42fc328c71c6d0372ff2f70d21ada8f96379844a6e901d83a1e7377dd6ab67"
+    },
+    "frontend/public/client/assets/countries/PY.png": {
+      "source": "docs/design/html/assets/countries/PY.png",
+      "source_sha256": "d49dd05df59c59a2352d976959ca3bae8f4600993d571a8a59e29110a3d86d9f",
+      "export_sha256": "d49dd05df59c59a2352d976959ca3bae8f4600993d571a8a59e29110a3d86d9f"
+    },
+    "frontend/public/client/assets/countries/QA.png": {
+      "source": "docs/design/html/assets/countries/QA.png",
+      "source_sha256": "7e3b56ae7ba5ed7cbb5873ed5af34da7caec1598b6d330f52a763d3634b290eb",
+      "export_sha256": "7e3b56ae7ba5ed7cbb5873ed5af34da7caec1598b6d330f52a763d3634b290eb"
+    },
+    "frontend/public/client/assets/countries/RE.png": {
+      "source": "docs/design/html/assets/countries/RE.png",
+      "source_sha256": "b1640d53b346f2ccda999b029e08bdba38ea76e23f498b7df13f702d59c102d1",
+      "export_sha256": "b1640d53b346f2ccda999b029e08bdba38ea76e23f498b7df13f702d59c102d1"
+    },
+    "frontend/public/client/assets/countries/RO.png": {
+      "source": "docs/design/html/assets/countries/RO.png",
+      "source_sha256": "85a7546d64fc541424ec230ae9f1a9d68a4dcd0e5a65f8bc050f4a66cfdf9e7d",
+      "export_sha256": "85a7546d64fc541424ec230ae9f1a9d68a4dcd0e5a65f8bc050f4a66cfdf9e7d"
+    },
+    "frontend/public/client/assets/countries/RS.png": {
+      "source": "docs/design/html/assets/countries/RS.png",
+      "source_sha256": "a1f06541229a70344fa5f55d72bb4d966ec595d46a5d09de11844abafae753c8",
+      "export_sha256": "a1f06541229a70344fa5f55d72bb4d966ec595d46a5d09de11844abafae753c8"
+    },
+    "frontend/public/client/assets/countries/RU.png": {
+      "source": "docs/design/html/assets/countries/RU.png",
+      "source_sha256": "8a51864c171cd643ee4dc9c5a18c449e74e4b1d7bc0918a72fe91b2fc21122bf",
+      "export_sha256": "8a51864c171cd643ee4dc9c5a18c449e74e4b1d7bc0918a72fe91b2fc21122bf"
+    },
+    "frontend/public/client/assets/countries/RW.png": {
+      "source": "docs/design/html/assets/countries/RW.png",
+      "source_sha256": "7b884a1c236847692506416a582fd3846747b027276c13ef0a43a263a8bf2ddf",
+      "export_sha256": "7b884a1c236847692506416a582fd3846747b027276c13ef0a43a263a8bf2ddf"
+    },
+    "frontend/public/client/assets/countries/SA.png": {
+      "source": "docs/design/html/assets/countries/SA.png",
+      "source_sha256": "d31c6d0a3fcf38f3d2578d0ec04f9ffeee1985259eaada8738eae7c1ab84fe2d",
+      "export_sha256": "d31c6d0a3fcf38f3d2578d0ec04f9ffeee1985259eaada8738eae7c1ab84fe2d"
+    },
+    "frontend/public/client/assets/countries/SB.png": {
+      "source": "docs/design/html/assets/countries/SB.png",
+      "source_sha256": "d008bc1d3ac29d708ea13128d9375da9d7df51f04a76521640ceb8c8618f95f3",
+      "export_sha256": "d008bc1d3ac29d708ea13128d9375da9d7df51f04a76521640ceb8c8618f95f3"
+    },
+    "frontend/public/client/assets/countries/SC.png": {
+      "source": "docs/design/html/assets/countries/SC.png",
+      "source_sha256": "7e4baba1e176d473fce53b7f850f84180a2018a3f6300cd389d9f7a7b30dad7b",
+      "export_sha256": "7e4baba1e176d473fce53b7f850f84180a2018a3f6300cd389d9f7a7b30dad7b"
+    },
+    "frontend/public/client/assets/countries/SD.png": {
+      "source": "docs/design/html/assets/countries/SD.png",
+      "source_sha256": "a5a6323873dea189ce34367edcdbedde4c7dc375f19bf57cf7d7c52ea81dd5c0",
+      "export_sha256": "a5a6323873dea189ce34367edcdbedde4c7dc375f19bf57cf7d7c52ea81dd5c0"
+    },
+    "frontend/public/client/assets/countries/SE.png": {
+      "source": "docs/design/html/assets/countries/SE.png",
+      "source_sha256": "8f8c5cef12eebbbe30d55a50961a62b36852b57dbe074258364a577e6f7b8f39",
+      "export_sha256": "8f8c5cef12eebbbe30d55a50961a62b36852b57dbe074258364a577e6f7b8f39"
+    },
+    "frontend/public/client/assets/countries/SG.png": {
+      "source": "docs/design/html/assets/countries/SG.png",
+      "source_sha256": "8b1c17d273e1521c897437c2cc8f3bc5a104d7ad7cd51503d8530ed681e17940",
+      "export_sha256": "8b1c17d273e1521c897437c2cc8f3bc5a104d7ad7cd51503d8530ed681e17940"
+    },
+    "frontend/public/client/assets/countries/SH.png": {
+      "source": "docs/design/html/assets/countries/SH.png",
+      "source_sha256": "b5e01177eb68fa6ba7a253f80389f8c85a021291c9f736dbd681e932b98e505f",
+      "export_sha256": "b5e01177eb68fa6ba7a253f80389f8c85a021291c9f736dbd681e932b98e505f"
+    },
+    "frontend/public/client/assets/countries/SI.png": {
+      "source": "docs/design/html/assets/countries/SI.png",
+      "source_sha256": "b50281c9a7620c76139d4478dba0020517e0df27d4170a52e14fba4372e973f8",
+      "export_sha256": "b50281c9a7620c76139d4478dba0020517e0df27d4170a52e14fba4372e973f8"
+    },
+    "frontend/public/client/assets/countries/SJ.png": {
+      "source": "docs/design/html/assets/countries/SJ.png",
+      "source_sha256": "f27448c8c253dd745e218e479468963db52824bd14dd5f132e0a9dc8bfe954ee",
+      "export_sha256": "f27448c8c253dd745e218e479468963db52824bd14dd5f132e0a9dc8bfe954ee"
+    },
+    "frontend/public/client/assets/countries/SK.png": {
+      "source": "docs/design/html/assets/countries/SK.png",
+      "source_sha256": "5709ef1caec6585b7e46e5be184fc865f866495f8fa4dbfe1579a7b3b2f0c848",
+      "export_sha256": "5709ef1caec6585b7e46e5be184fc865f866495f8fa4dbfe1579a7b3b2f0c848"
+    },
+    "frontend/public/client/assets/countries/SL.png": {
+      "source": "docs/design/html/assets/countries/SL.png",
+      "source_sha256": "9998dd341625dfe4c30a731998ad14ed395a222024682e14e9eed91e7c49822a",
+      "export_sha256": "9998dd341625dfe4c30a731998ad14ed395a222024682e14e9eed91e7c49822a"
+    },
+    "frontend/public/client/assets/countries/SM.png": {
+      "source": "docs/design/html/assets/countries/SM.png",
+      "source_sha256": "c9cee7e2f957cd43351d9da491e1c15516924e9d6fc070831fa35b2baa84b3d9",
+      "export_sha256": "c9cee7e2f957cd43351d9da491e1c15516924e9d6fc070831fa35b2baa84b3d9"
+    },
+    "frontend/public/client/assets/countries/SN.png": {
+      "source": "docs/design/html/assets/countries/SN.png",
+      "source_sha256": "93390b30951acfa20cca21570921bf1bc247552f0f59ab243f09e69f6810b186",
+      "export_sha256": "93390b30951acfa20cca21570921bf1bc247552f0f59ab243f09e69f6810b186"
+    },
+    "frontend/public/client/assets/countries/SO.png": {
+      "source": "docs/design/html/assets/countries/SO.png",
+      "source_sha256": "5f158de538793e265357d29b31c6a8d043c0b31b4c2f421eae36217e6279893e",
+      "export_sha256": "5f158de538793e265357d29b31c6a8d043c0b31b4c2f421eae36217e6279893e"
+    },
+    "frontend/public/client/assets/countries/SR.png": {
+      "source": "docs/design/html/assets/countries/SR.png",
+      "source_sha256": "1b839aeca29099f167a6060906bbc901e8746015e6cd664f6c3fcc92d3818074",
+      "export_sha256": "1b839aeca29099f167a6060906bbc901e8746015e6cd664f6c3fcc92d3818074"
+    },
+    "frontend/public/client/assets/countries/SS.png": {
+      "source": "docs/design/html/assets/countries/SS.png",
+      "source_sha256": "d26faa87fd4305764ab8645858e2ace6c1091edb85eaab407de3eb61b0be7b32",
+      "export_sha256": "d26faa87fd4305764ab8645858e2ace6c1091edb85eaab407de3eb61b0be7b32"
+    },
+    "frontend/public/client/assets/countries/ST.png": {
+      "source": "docs/design/html/assets/countries/ST.png",
+      "source_sha256": "032ef038dc623d502d025eb229c1daaeb2ede62e2bd65d7df9ad5523f589e6a5",
+      "export_sha256": "032ef038dc623d502d025eb229c1daaeb2ede62e2bd65d7df9ad5523f589e6a5"
+    },
+    "frontend/public/client/assets/countries/SV.png": {
+      "source": "docs/design/html/assets/countries/SV.png",
+      "source_sha256": "27fd46507909a54e5e2fbaa2023672acf6d6792b6ca253396cde2dd143684d73",
+      "export_sha256": "27fd46507909a54e5e2fbaa2023672acf6d6792b6ca253396cde2dd143684d73"
+    },
+    "frontend/public/client/assets/countries/SX.png": {
+      "source": "docs/design/html/assets/countries/SX.png",
+      "source_sha256": "724eb8f642353e5f8dfc6f7b78b803b2ccded5494a32b265568127b6ed9e038d",
+      "export_sha256": "724eb8f642353e5f8dfc6f7b78b803b2ccded5494a32b265568127b6ed9e038d"
+    },
+    "frontend/public/client/assets/countries/SY.png": {
+      "source": "docs/design/html/assets/countries/SY.png",
+      "source_sha256": "3a7c0a63e0f27f8f1caf2ac568db3ff3d05af9cae448598fcac2e69632d310c0",
+      "export_sha256": "3a7c0a63e0f27f8f1caf2ac568db3ff3d05af9cae448598fcac2e69632d310c0"
+    },
+    "frontend/public/client/assets/countries/SZ.png": {
+      "source": "docs/design/html/assets/countries/SZ.png",
+      "source_sha256": "abd610c48ed682cd99355dd71368d0461de3cf94adf13956d94b4e54807bb83d",
+      "export_sha256": "abd610c48ed682cd99355dd71368d0461de3cf94adf13956d94b4e54807bb83d"
+    },
+    "frontend/public/client/assets/countries/TC.png": {
+      "source": "docs/design/html/assets/countries/TC.png",
+      "source_sha256": "117fb78f809d7c4ecd764f1ae6674704a81b11fda3141692afda30310a12ac77",
+      "export_sha256": "117fb78f809d7c4ecd764f1ae6674704a81b11fda3141692afda30310a12ac77"
+    },
+    "frontend/public/client/assets/countries/TD.png": {
+      "source": "docs/design/html/assets/countries/TD.png",
+      "source_sha256": "1b6298f19f71978810100861a6bbb55ef4c29d49fc641604c10f4c73452c692e",
+      "export_sha256": "1b6298f19f71978810100861a6bbb55ef4c29d49fc641604c10f4c73452c692e"
+    },
+    "frontend/public/client/assets/countries/TF.png": {
+      "source": "docs/design/html/assets/countries/TF.png",
+      "source_sha256": "4c3edabd781695920954e8b62bc3d5823b1196eac3e327dfe73d0b13636577a2",
+      "export_sha256": "4c3edabd781695920954e8b62bc3d5823b1196eac3e327dfe73d0b13636577a2"
+    },
+    "frontend/public/client/assets/countries/TG.png": {
+      "source": "docs/design/html/assets/countries/TG.png",
+      "source_sha256": "203b3f9cf4dfa84015e0befa09dca902dd9db3912c73f3e114ac6c68d5a2abbc",
+      "export_sha256": "203b3f9cf4dfa84015e0befa09dca902dd9db3912c73f3e114ac6c68d5a2abbc"
+    },
+    "frontend/public/client/assets/countries/TH.png": {
+      "source": "docs/design/html/assets/countries/TH.png",
+      "source_sha256": "942cbed9e74713daa8cbb64ecf69bf4ecc6048a94eacd640b502f2406596d84e",
+      "export_sha256": "942cbed9e74713daa8cbb64ecf69bf4ecc6048a94eacd640b502f2406596d84e"
+    },
+    "frontend/public/client/assets/countries/TJ.png": {
+      "source": "docs/design/html/assets/countries/TJ.png",
+      "source_sha256": "3897f33a502d52a1e0b6062ab8a805b1878724c4f32af6a861a4a1d157b18415",
+      "export_sha256": "3897f33a502d52a1e0b6062ab8a805b1878724c4f32af6a861a4a1d157b18415"
+    },
+    "frontend/public/client/assets/countries/TK.png": {
+      "source": "docs/design/html/assets/countries/TK.png",
+      "source_sha256": "ccdad41bcbc677f752660887cf73ab51626ceb01b04190c8670ebc89d60f38d4",
+      "export_sha256": "ccdad41bcbc677f752660887cf73ab51626ceb01b04190c8670ebc89d60f38d4"
+    },
+    "frontend/public/client/assets/countries/TL.png": {
+      "source": "docs/design/html/assets/countries/TL.png",
+      "source_sha256": "deca11eac4ee12165de442d097a650685e2d028fe5dd21227ef2457ad695966b",
+      "export_sha256": "deca11eac4ee12165de442d097a650685e2d028fe5dd21227ef2457ad695966b"
+    },
+    "frontend/public/client/assets/countries/TM.png": {
+      "source": "docs/design/html/assets/countries/TM.png",
+      "source_sha256": "0012b2bc778d1d9877a1f3b893670f24c6dda0de794b8b7f71d11ea940f36de2",
+      "export_sha256": "0012b2bc778d1d9877a1f3b893670f24c6dda0de794b8b7f71d11ea940f36de2"
+    },
+    "frontend/public/client/assets/countries/TN.png": {
+      "source": "docs/design/html/assets/countries/TN.png",
+      "source_sha256": "ab9207a8b3369f5e620ba47b1d00f4ee597912619630e93f24e7eb8978bc1f59",
+      "export_sha256": "ab9207a8b3369f5e620ba47b1d00f4ee597912619630e93f24e7eb8978bc1f59"
+    },
+    "frontend/public/client/assets/countries/TO.png": {
+      "source": "docs/design/html/assets/countries/TO.png",
+      "source_sha256": "7475e99b2a90e754df54c00b221b2ab4a9eb8e45db56fdf781f598f3c21cc67e",
+      "export_sha256": "7475e99b2a90e754df54c00b221b2ab4a9eb8e45db56fdf781f598f3c21cc67e"
+    },
+    "frontend/public/client/assets/countries/TR.png": {
+      "source": "docs/design/html/assets/countries/TR.png",
+      "source_sha256": "fd728d07f575700d4c5bf04dd78921b3ebf742f71657ec9903da49e52ed9c647",
+      "export_sha256": "fd728d07f575700d4c5bf04dd78921b3ebf742f71657ec9903da49e52ed9c647"
+    },
+    "frontend/public/client/assets/countries/TT.png": {
+      "source": "docs/design/html/assets/countries/TT.png",
+      "source_sha256": "9d2313c88f51ea41cb2c4a0924d20db62e18cdde9fe32691b2c88ce9afa44239",
+      "export_sha256": "9d2313c88f51ea41cb2c4a0924d20db62e18cdde9fe32691b2c88ce9afa44239"
+    },
+    "frontend/public/client/assets/countries/TV.png": {
+      "source": "docs/design/html/assets/countries/TV.png",
+      "source_sha256": "e5e7cadf78082507476375378b92a24db0615a2d35fb95bdfb8c1484f5884bc9",
+      "export_sha256": "e5e7cadf78082507476375378b92a24db0615a2d35fb95bdfb8c1484f5884bc9"
+    },
+    "frontend/public/client/assets/countries/TW.png": {
+      "source": "docs/design/html/assets/countries/TW.png",
+      "source_sha256": "998d7cee524d1368bd1746b58b2e2b9af45b0ee4c23f94c28dda03e1b1e0fb3f",
+      "export_sha256": "998d7cee524d1368bd1746b58b2e2b9af45b0ee4c23f94c28dda03e1b1e0fb3f"
+    },
+    "frontend/public/client/assets/countries/TZ.png": {
+      "source": "docs/design/html/assets/countries/TZ.png",
+      "source_sha256": "3d0f6486b3c4896a1b587b954c20e341c7446d47e58383b4d3bb807d696c3b77",
+      "export_sha256": "3d0f6486b3c4896a1b587b954c20e341c7446d47e58383b4d3bb807d696c3b77"
+    },
+    "frontend/public/client/assets/countries/UA.png": {
+      "source": "docs/design/html/assets/countries/UA.png",
+      "source_sha256": "b65306b3cf360bf7d7503fab5d6a8e36419b5b1b79b941a1d91e9f42d5108d48",
+      "export_sha256": "b65306b3cf360bf7d7503fab5d6a8e36419b5b1b79b941a1d91e9f42d5108d48"
+    },
+    "frontend/public/client/assets/countries/UG.png": {
+      "source": "docs/design/html/assets/countries/UG.png",
+      "source_sha256": "13ab83fba444b71d775fb526463f50758cac26918da7d5a1c851b2210e22523f",
+      "export_sha256": "13ab83fba444b71d775fb526463f50758cac26918da7d5a1c851b2210e22523f"
+    },
+    "frontend/public/client/assets/countries/UM.png": {
+      "source": "docs/design/html/assets/countries/UM.png",
+      "source_sha256": "79e476ae1666ceebadbcad11e8a5128bdcc89f678e8fd236ef1839a43a2d7498",
+      "export_sha256": "79e476ae1666ceebadbcad11e8a5128bdcc89f678e8fd236ef1839a43a2d7498"
+    },
+    "frontend/public/client/assets/countries/UNKNOWN.png": {
+      "source": "docs/design/html/assets/countries/UNKNOWN.png",
+      "source_sha256": "5fdd06f54a0c41dcbdea095505436ea176fe97f79206afafc1a776b3fa4094a0",
+      "export_sha256": "5fdd06f54a0c41dcbdea095505436ea176fe97f79206afafc1a776b3fa4094a0"
+    },
+    "frontend/public/client/assets/countries/US.png": {
+      "source": "docs/design/html/assets/countries/US.png",
+      "source_sha256": "79e476ae1666ceebadbcad11e8a5128bdcc89f678e8fd236ef1839a43a2d7498",
+      "export_sha256": "79e476ae1666ceebadbcad11e8a5128bdcc89f678e8fd236ef1839a43a2d7498"
+    },
+    "frontend/public/client/assets/countries/UY.png": {
+      "source": "docs/design/html/assets/countries/UY.png",
+      "source_sha256": "427b698ef5f1324f6943e40d7153b9eceae19848a2c98c0d8e1e362c28e5d6aa",
+      "export_sha256": "427b698ef5f1324f6943e40d7153b9eceae19848a2c98c0d8e1e362c28e5d6aa"
+    },
+    "frontend/public/client/assets/countries/UZ.png": {
+      "source": "docs/design/html/assets/countries/UZ.png",
+      "source_sha256": "00f23aff1ee76572d757faf846059b323c2d09caa8cc606f876afe4318d8b16f",
+      "export_sha256": "00f23aff1ee76572d757faf846059b323c2d09caa8cc606f876afe4318d8b16f"
+    },
+    "frontend/public/client/assets/countries/VA.png": {
+      "source": "docs/design/html/assets/countries/VA.png",
+      "source_sha256": "0089eea7eefdfd0e0aa440ba8f7e12b443cc2154cbfac4f410f2d57a857c7f53",
+      "export_sha256": "0089eea7eefdfd0e0aa440ba8f7e12b443cc2154cbfac4f410f2d57a857c7f53"
+    },
+    "frontend/public/client/assets/countries/VC.png": {
+      "source": "docs/design/html/assets/countries/VC.png",
+      "source_sha256": "ca0a4a430898bb15535756951cc4f44c9681fdac202562b529365c3b38af502c",
+      "export_sha256": "ca0a4a430898bb15535756951cc4f44c9681fdac202562b529365c3b38af502c"
+    },
+    "frontend/public/client/assets/countries/VE.png": {
+      "source": "docs/design/html/assets/countries/VE.png",
+      "source_sha256": "eaa109dc4334ce7ee39c03880828e220bfb606050457888810592a64b255e2a8",
+      "export_sha256": "eaa109dc4334ce7ee39c03880828e220bfb606050457888810592a64b255e2a8"
+    },
+    "frontend/public/client/assets/countries/VG.png": {
+      "source": "docs/design/html/assets/countries/VG.png",
+      "source_sha256": "f0427dd4e7c6f7a4640c1f665a245ab4063656eb8b753f1295294b03375c4b9f",
+      "export_sha256": "f0427dd4e7c6f7a4640c1f665a245ab4063656eb8b753f1295294b03375c4b9f"
+    },
+    "frontend/public/client/assets/countries/VI.png": {
+      "source": "docs/design/html/assets/countries/VI.png",
+      "source_sha256": "e5391eb76e224457495fa34bad0ba0b6cf4508e306f232fdc1289d334d3b6319",
+      "export_sha256": "e5391eb76e224457495fa34bad0ba0b6cf4508e306f232fdc1289d334d3b6319"
+    },
+    "frontend/public/client/assets/countries/VN.png": {
+      "source": "docs/design/html/assets/countries/VN.png",
+      "source_sha256": "12ace24f8a3a5d097b9f5b46b7891843d7e5419c4242b8cb84455c62fbce23bd",
+      "export_sha256": "12ace24f8a3a5d097b9f5b46b7891843d7e5419c4242b8cb84455c62fbce23bd"
+    },
+    "frontend/public/client/assets/countries/VU.png": {
+      "source": "docs/design/html/assets/countries/VU.png",
+      "source_sha256": "d6327c16b29219fe33371e893bf9edbbbb1b4689d8c3d71b10e444166ddab6f0",
+      "export_sha256": "d6327c16b29219fe33371e893bf9edbbbb1b4689d8c3d71b10e444166ddab6f0"
+    },
+    "frontend/public/client/assets/countries/WF.png": {
+      "source": "docs/design/html/assets/countries/WF.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/WS.png": {
+      "source": "docs/design/html/assets/countries/WS.png",
+      "source_sha256": "2b7c0ebf32b31a2f5e2332851b22e6dd19bdc81a506452b05f56ff37b329fc93",
+      "export_sha256": "2b7c0ebf32b31a2f5e2332851b22e6dd19bdc81a506452b05f56ff37b329fc93"
+    },
+    "frontend/public/client/assets/countries/XK.png": {
+      "source": "docs/design/html/assets/countries/XK.png",
+      "source_sha256": "b5c45528a587c1da5d2a7bb8b4020e1e0316eb6ca4cede703b76d360ba4d3a0c",
+      "export_sha256": "b5c45528a587c1da5d2a7bb8b4020e1e0316eb6ca4cede703b76d360ba4d3a0c"
+    },
+    "frontend/public/client/assets/countries/YE.png": {
+      "source": "docs/design/html/assets/countries/YE.png",
+      "source_sha256": "13ff8d79753f23a1762b04213a970945aecd9dece09243b05175abcf57028996",
+      "export_sha256": "13ff8d79753f23a1762b04213a970945aecd9dece09243b05175abcf57028996"
+    },
+    "frontend/public/client/assets/countries/YT.png": {
+      "source": "docs/design/html/assets/countries/YT.png",
+      "source_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e",
+      "export_sha256": "edd850eb35d9919aa657f129595952abc4ed0932f9eee53abbe4009863e7328e"
+    },
+    "frontend/public/client/assets/countries/ZA.png": {
+      "source": "docs/design/html/assets/countries/ZA.png",
+      "source_sha256": "30a30060674e579ee4fba72e2dd95eed1359be18280ff1ca5a03d5d4cdb91fab",
+      "export_sha256": "30a30060674e579ee4fba72e2dd95eed1359be18280ff1ca5a03d5d4cdb91fab"
+    },
+    "frontend/public/client/assets/countries/ZM.png": {
+      "source": "docs/design/html/assets/countries/ZM.png",
+      "source_sha256": "e76dc77c2757f722a8d04c8c8c5dc489f9dbaa6e93e1db4607686556b92161e0",
+      "export_sha256": "e76dc77c2757f722a8d04c8c8c5dc489f9dbaa6e93e1db4607686556b92161e0"
+    },
+    "frontend/public/client/assets/countries/ZW.png": {
+      "source": "docs/design/html/assets/countries/ZW.png",
+      "source_sha256": "72976e79ea54f60e3d4f0f0e92152542c269dda8f72a4897ba632398f75592fb",
+      "export_sha256": "72976e79ea54f60e3d4f0f0e92152542c269dda8f72a4897ba632398f75592fb"
+    },
+    "frontend/public/client/assets/fonts/Inter-Bold.ttf": {
+      "source": "docs/design/html/assets/fonts/Inter-Bold.ttf",
+      "source_sha256": "790c108befe859dac2ddbd20af3fbb6917c601b3d544c8a05761519f3b5508fe",
+      "export_sha256": "790c108befe859dac2ddbd20af3fbb6917c601b3d544c8a05761519f3b5508fe"
+    },
+    "frontend/public/client/assets/fonts/Inter-Medium.ttf": {
+      "source": "docs/design/html/assets/fonts/Inter-Medium.ttf",
+      "source_sha256": "10d48331f5b3c7362ca357b00c17ac4863ad35199b13b0eceb0962c8c1ad7dc9",
+      "export_sha256": "10d48331f5b3c7362ca357b00c17ac4863ad35199b13b0eceb0962c8c1ad7dc9"
+    },
+    "frontend/public/client/assets/fonts/Inter-Regular.ttf": {
+      "source": "docs/design/html/assets/fonts/Inter-Regular.ttf",
+      "source_sha256": "41ab0f707a2bfab8133ccdfcdab52282f5f79e5751f43a264805451c7bb95fb8",
+      "export_sha256": "41ab0f707a2bfab8133ccdfcdab52282f5f79e5751f43a264805451c7bb95fb8"
+    },
+    "frontend/public/client/assets/fonts/Inter-SemiBold.ttf": {
+      "source": "docs/design/html/assets/fonts/Inter-SemiBold.ttf",
+      "source_sha256": "e8cbc2b88bc4268237ff5e251776d3c54edcb14e015a9e66e4883bde4b55f13f",
+      "export_sha256": "e8cbc2b88bc4268237ff5e251776d3c54edcb14e015a9e66e4883bde4b55f13f"
+    },
+    "frontend/public/client/assets/fonts/JetBrainsMono-Medium.ttf": {
+      "source": "docs/design/html/assets/fonts/JetBrainsMono-Medium.ttf",
+      "source_sha256": "3386a05f6ece969e4537de6be894170d20558e82f7d56c8c5d332972ef172160",
+      "export_sha256": "3386a05f6ece969e4537de6be894170d20558e82f7d56c8c5d332972ef172160"
+    },
+    "frontend/public/client/assets/fonts/JetBrainsMono-Regular.ttf": {
+      "source": "docs/design/html/assets/fonts/JetBrainsMono-Regular.ttf",
+      "source_sha256": "44ce4a84f20d60f24539bd0cef11f79c29e38609e0f8adf18551c9794a5d9dc3",
+      "export_sha256": "44ce4a84f20d60f24539bd0cef11f79c29e38609e0f8adf18551c9794a5d9dc3"
+    },
+    "frontend/public/client/assets/fonts/JetBrainsMono-SemiBold.ttf": {
+      "source": "docs/design/html/assets/fonts/JetBrainsMono-SemiBold.ttf",
+      "source_sha256": "df54dbfafba61d4911eb3dab9bba2d20531fb009f01d64dd42fa96ab862584d8",
+      "export_sha256": "df54dbfafba61d4911eb3dab9bba2d20531fb009f01d64dd42fa96ab862584d8"
+    },
+    "frontend/public/client/assets/fonts/OFL-Inter.txt": {
+      "source": "docs/design/html/assets/fonts/OFL-Inter.txt",
+      "source_sha256": "28b6a274328c586d2cdcc712d3d33613b81f5ddbc4611c3f5ef2aeb7ee68b543",
+      "export_sha256": "28b6a274328c586d2cdcc712d3d33613b81f5ddbc4611c3f5ef2aeb7ee68b543"
+    },
+    "frontend/public/client/assets/fonts/OFL-JetBrainsMono.txt": {
+      "source": "docs/design/html/assets/fonts/OFL-JetBrainsMono.txt",
+      "source_sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "export_sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    "frontend/public/client/assets/icons.js": {
+      "source": "docs/design/html/assets/icons.js",
+      "source_sha256": "01bbb2c1c8b3dcebdf54d515fea8adeb20c5b7c6fa14cc9034af088b846556b9",
+      "export_sha256": "01bbb2c1c8b3dcebdf54d515fea8adeb20c5b7c6fa14cc9034af088b846556b9"
+    },
+    "frontend/public/client/assets/tokens.css": {
+      "source": "docs/design/html/assets/tokens.css",
+      "source_sha256": "29c415a6e503a7b0143be4c86b1248a1bd17364fe01fa99494a265ea4ce25428",
+      "export_sha256": "29c415a6e503a7b0143be4c86b1248a1bd17364fe01fa99494a265ea4ce25428"
+    },
+    "frontend/public/client/boards/01-main.html": {
+      "source": "docs/design/html/boards/01-main.html",
+      "source_sha256": "2d6912fcefb157aba4ee02e97397d2f0a93eeaacc68ef12aa5949b2e46ad716f",
+      "export_sha256": "2d6912fcefb157aba4ee02e97397d2f0a93eeaacc68ef12aa5949b2e46ad716f"
+    },
+    "frontend/public/client/boards/02-servers.html": {
+      "source": "docs/design/html/boards/02-servers.html",
+      "source_sha256": "8cba95c22f9b8f3fb13554a2e275dc9c81173634cabdc2d5089e035c60935b77",
+      "export_sha256": "8cba95c22f9b8f3fb13554a2e275dc9c81173634cabdc2d5089e035c60935b77"
+    },
+    "frontend/public/client/boards/03-import.html": {
+      "source": "docs/design/html/boards/03-import.html",
+      "source_sha256": "c675cbab7bcc79b332af8c6062a3fc7276fd2a6e73922b89d96762ae587e1259",
+      "export_sha256": "c675cbab7bcc79b332af8c6062a3fc7276fd2a6e73922b89d96762ae587e1259"
+    },
+    "frontend/public/client/boards/04-settings.html": {
+      "source": "docs/design/html/boards/04-settings.html",
+      "source_sha256": "e9740515b94779357b256e178efc06d613001b87826b5c8ddcb1e2c5dd5c313d",
+      "export_sha256": "e9740515b94779357b256e178efc06d613001b87826b5c8ddcb1e2c5dd5c313d"
+    },
+    "frontend/public/client/boards/05-protection.html": {
+      "source": "docs/design/html/boards/05-protection.html",
+      "source_sha256": "97ddda82cd79c5b2abc836708037a60da0f4cdef83a6d29b913ae78f4c654572",
+      "export_sha256": "97ddda82cd79c5b2abc836708037a60da0f4cdef83a6d29b913ae78f4c654572"
+    },
+    "frontend/public/client/boards/06-advanced.html": {
+      "source": "docs/design/html/boards/06-advanced.html",
+      "source_sha256": "28715a5059bb798a836d385528ac974f00880cdb3c2e564331c8a193fa3d6fc2",
+      "export_sha256": "28715a5059bb798a836d385528ac974f00880cdb3c2e564331c8a193fa3d6fc2"
+    },
+    "frontend/public/client/boards/07-diagnostics.html": {
+      "source": "docs/design/html/boards/07-diagnostics.html",
+      "source_sha256": "31e03e6c523778aeb02eefb559d0349cde770c12fd9b28af857ae73fdc76cc36",
+      "export_sha256": "31e03e6c523778aeb02eefb559d0349cde770c12fd9b28af857ae73fdc76cc36"
+    },
+    "frontend/public/client/boards/08-tray.html": {
+      "source": "docs/design/html/boards/08-tray.html",
+      "source_sha256": "7721d3cfc14871d8528ae77aa2580911b71c44d419ab722f045c7b6af9945407",
+      "export_sha256": "7721d3cfc14871d8528ae77aa2580911b71c44d419ab722f045c7b6af9945407"
+    },
+    "frontend/public/client/boards/09-states.html": {
+      "source": "docs/design/html/boards/09-states.html",
+      "source_sha256": "9aa04339f619e0e42ae939b0204897c0c6961b91000f73bc4a6b63cf9939b427",
+      "export_sha256": "9aa04339f619e0e42ae939b0204897c0c6961b91000f73bc4a6b63cf9939b427"
+    },
+    "frontend/public/client/boards/10-onboarding.html": {
+      "source": "docs/design/html/boards/10-onboarding.html",
+      "source_sha256": "a33d94e841cd05a9d8e806db30db28f50dfe53ed72959362ee7212ca8723a122",
+      "export_sha256": "a33d94e841cd05a9d8e806db30db28f50dfe53ed72959362ee7212ca8723a122"
+    },
+    "frontend/public/client/boards/11-server-card.html": {
+      "source": "docs/design/html/boards/11-server-card.html",
+      "source_sha256": "644c0b14d9f1b497bb1dd6c73a6e10cf514674ef0f47e831623bca750f0f4036",
+      "export_sha256": "644c0b14d9f1b497bb1dd6c73a6e10cf514674ef0f47e831623bca750f0f4036"
+    },
+    "frontend/public/client/boards/12-subscriptions.html": {
+      "source": "docs/design/html/boards/12-subscriptions.html",
+      "source_sha256": "e599d2c2007affafbeadada95ac2ab3109330c15e182b7668f57d2fda58ef2a0",
+      "export_sha256": "e599d2c2007affafbeadada95ac2ab3109330c15e182b7668f57d2fda58ef2a0"
+    },
+    "frontend/public/client/boards/13-routing.html": {
+      "source": "docs/design/html/boards/13-routing.html",
+      "source_sha256": "f53573a51a93d4304e8498cfade3af42798c5d267571e3e4793a86a6bdaa13a3",
+      "export_sha256": "f53573a51a93d4304e8498cfade3af42798c5d267571e3e4793a86a6bdaa13a3"
+    },
+    "frontend/public/client/boards/14-backup.html": {
+      "source": "docs/design/html/boards/14-backup.html",
+      "source_sha256": "76609a00e5722634bbcb0f36cd0cc490fb5640fcfb0618f7156364f70e8d26d6",
+      "export_sha256": "76609a00e5722634bbcb0f36cd0cc490fb5640fcfb0618f7156364f70e8d26d6"
+    },
+    "frontend/public/client/boards/15-about.html": {
+      "source": "docs/design/html/boards/15-about.html",
+      "source_sha256": "baeb14430ac3a0cc2eea282357d6a468d682938e28774c7323326c9e299c0ab9",
+      "export_sha256": "baeb14430ac3a0cc2eea282357d6a468d682938e28774c7323326c9e299c0ab9"
+    },
+    "frontend/public/client/boards/16-errors.html": {
+      "source": "docs/design/html/boards/16-errors.html",
+      "source_sha256": "d2aeb755b8ba78be5775a53100e8c54076d6f191345c8b3b532f063632aa4a8d",
+      "export_sha256": "d2aeb755b8ba78be5775a53100e8c54076d6f191345c8b3b532f063632aa4a8d"
+    },
+    "frontend/public/client/boards/17-main-variants.html": {
+      "source": "docs/design/html/boards/17-main-variants.html",
+      "source_sha256": "34e24c37fd7380c05ea48dd4fb648fee23e0e03582b4ba7d06e2179ab519c9d4",
+      "export_sha256": "34e24c37fd7380c05ea48dd4fb648fee23e0e03582b4ba7d06e2179ab519c9d4"
+    },
+    "frontend/public/client/boards/18-dialogs.html": {
+      "source": "docs/design/html/boards/18-dialogs.html",
+      "source_sha256": "413cd575e4e32f2bb8348fb242d6cef7fdcf179e7951e95764cb21f6766cb14e",
+      "export_sha256": "413cd575e4e32f2bb8348fb242d6cef7fdcf179e7951e95764cb21f6766cb14e"
+    },
+    "frontend/public/client/boards/19-notifications.html": {
+      "source": "docs/design/html/boards/19-notifications.html",
+      "source_sha256": "d68cf5070a4bd8d887860d8ea2885808ffab8eb160d2df46ff1d1aa337db9ea3",
+      "export_sha256": "d68cf5070a4bd8d887860d8ea2885808ffab8eb160d2df46ff1d1aa337db9ea3"
+    },
+    "frontend/public/client/boards/20-platforms.html": {
+      "source": "docs/design/html/boards/20-platforms.html",
+      "source_sha256": "5f8d785cc1156fe3c3b958e91ffb31150e5e7cc401360c2f148646c89987d7d4",
+      "export_sha256": "5f8d785cc1156fe3c3b958e91ffb31150e5e7cc401360c2f148646c89987d7d4"
+    },
+    "frontend/public/client/boards/21-platform-specifics.html": {
+      "source": "docs/design/html/boards/21-platform-specifics.html",
+      "source_sha256": "3ba6d17ebb32dcc33ed21dd0ef9b56cf4e3945896a8682602c6040399ae899be",
+      "export_sha256": "3ba6d17ebb32dcc33ed21dd0ef9b56cf4e3945896a8682602c6040399ae899be"
+    },
+    "frontend/public/client/boards/22-notify-os.html": {
+      "source": "docs/design/html/boards/22-notify-os.html",
+      "source_sha256": "c26124c75274553a9241bd84a6aa80ea92cb0ddb617afd0a9ffb442b4d9566ac",
+      "export_sha256": "c26124c75274553a9241bd84a6aa80ea92cb0ddb617afd0a9ffb442b4d9566ac"
+    },
+    "frontend/public/client/boards/23-ds-foundations.html": {
+      "source": "docs/design/html/boards/23-ds-foundations.html",
+      "source_sha256": "c8c2619df8c078b4779d2353c4b4590a5fc1a472872dc1a056c0d7c5e8de266c",
+      "export_sha256": "c8c2619df8c078b4779d2353c4b4590a5fc1a472872dc1a056c0d7c5e8de266c"
+    },
+    "frontend/public/client/boards/24-ds-components.html": {
+      "source": "docs/design/html/boards/24-ds-components.html",
+      "source_sha256": "d519cf4abcc108aded22ec846fdeffa83d57f753c4b27d016e37d99222cf4461",
+      "export_sha256": "d519cf4abcc108aded22ec846fdeffa83d57f753c4b27d016e37d99222cf4461"
+    },
+    "frontend/public/client/boards/25-mobile-main.html": {
+      "source": "docs/design/html/boards/25-mobile-main.html",
+      "source_sha256": "088b59a27550933aa84560471ec17b7523e000ada160e62c6530078e75942c47",
+      "export_sha256": "088b59a27550933aa84560471ec17b7523e000ada160e62c6530078e75942c47"
+    },
+    "frontend/public/client/boards/26-mobile-system.html": {
+      "source": "docs/design/html/boards/26-mobile-system.html",
+      "source_sha256": "6d3723cad2519d41a07123a27cebe6a516809f7c37d53141c1da43b592bb65db",
+      "export_sha256": "6d3723cad2519d41a07123a27cebe6a516809f7c37d53141c1da43b592bb65db"
+    },
+    "frontend/public/client/index.html": {
+      "source": "docs/design/html/index.html",
+      "source_sha256": "716e55510ff73fb11bd45614fbd299ba63f3a0538b0050072c8851bbe6c186ce",
+      "export_sha256": "716e55510ff73fb11bd45614fbd299ba63f3a0538b0050072c8851bbe6c186ce"
+    },
+    "frontend/public/shared/specifications/icons/app.iconset/icon_16x16.png": {
+      "source": "shared/specifications/icons/app.iconset/icon_16x16.png",
+      "source_sha256": "8622073fb22d8dd31410096d1541756e463a53cdbf7f8d51d7abca67d5b41435",
+      "export_sha256": "8622073fb22d8dd31410096d1541756e463a53cdbf7f8d51d7abca67d5b41435"
+    },
+    "frontend/public/shared/specifications/icons/app.iconset/icon_32x32.png": {
+      "source": "shared/specifications/icons/app.iconset/icon_32x32.png",
+      "source_sha256": "6fd4c1fc2705ca10af3a84187f9353635a686470d4a4189e9178c9bd10e3088b",
+      "export_sha256": "6fd4c1fc2705ca10af3a84187f9353635a686470d4a4189e9178c9bd10e3088b"
+    }
+  },
+  "adapters_preserved": [
+    "runtime.html",
+    "assets/runtime.js",
+    "assets/embed.js",
+    "assets/embed.css"
+  ],
+  "localization": {
+    "ru_sha256": "12299af076b8d6d035664ad965ff8a77da1d0c63302cdf7fa22408322ba3d0e1",
+    "en_sha256": "05c88a76191afd947e7113d017c7585d6d644f470dd5695ebb841649d02b8b3d",
+    "adapter": "assets/language.js",
+    "mockup_only_labels_preserved": true
+  }
+}
