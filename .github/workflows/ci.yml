@@ -103,7 +103,7 @@ jobs:
         if: always()
         run: deploy/local.sh down
 
-  # Рабочий стек как на сервере AI Agent Capper: пользователь deploy, общий вход Caddy capper
+  # Рабочий стек как на сервере AI Agent Capper: пользователь deploy, общий вход edge
   # (имитация tests/deploy/front), server-setup.sh, deploy.sh, HTTPS, IP посетителя за двумя
   # Caddy, бэкап и проверка восстановления, повторный деплой и ограничение ключа CI
   production:
@@ -138,7 +138,7 @@ jobs:
           git push --quiet /tmp/pgweb.git HEAD:refs/heads/master
           sudo chown -R deploy:deploy /tmp/pgweb.git
           ssh-keygen -q -t ed25519 -N "" -C ci-deploy -f /tmp/ci_key
-      - name: Общий вход (имитация Caddy AI Agent Capper)
+      - name: Общий вход (имитация edge, /opt/edge)
         run: docker compose -f tests/deploy/front/compose.yml up -d --build --wait
       - name: server-setup.sh
         run: |
@@ -148,7 +148,7 @@ jobs:
           test "$(sudo stat -c '%a %U' "$env_file")" = "600 deploy"
           sudo grep -q '^BACKUP_AGE_RECIPIENTS=age1' "$env_file"
           sudo grep -q '^BACKUP_S3_PREFIX=private-gateway-web$' "$env_file"
-          test "$(stat -c %U /opt/ai_agent_capper/deploy/caddy-sites)" = deploy
+          test "$(stat -c %U /opt/edge/sites)" = deploy
           sudo grep -q '^command="bash /opt/private-gateway-web/deploy/deploy.sh --ssh",restrict ssh-ed25519 ' \
             /home/deploy/.ssh/authorized_keys
           # Повторный запуск ничего не перезаписывает
@@ -169,8 +169,8 @@ jobs:
           host="$(tests/deploy/login-probe.sh https://pgweb.localhost 6)"
           echo "этот компьютер, подмененный X-Forwarded-For:$host"
           [ "${host##* }" = 429 ]
-          front="$(docker inspect --format '{{(index .NetworkSettings.Networks "capper_edge").IPAddress}}' capper-caddy-1)"
-          other="$(docker run --rm --network capper_edge -v "$PWD/tests/deploy/login-probe.sh:/p.sh:ro" \
+          front="$(docker inspect --format '{{(index .NetworkSettings.Networks "edge_public").IPAddress}}' edge-caddy-1)"
+          other="$(docker run --rm --network edge_public -v "$PWD/tests/deploy/login-probe.sh:/p.sh:ro" \
             --entrypoint sh curlimages/curl:8.17.0 /p.sh https://pgweb.localhost 1 \
             --resolve "pgweb.localhost:443:$front")"
           echo "другой посетитель:$other"

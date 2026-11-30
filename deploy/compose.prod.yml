@@ -1,5 +1,5 @@
 # Рабочий стек на сервере AI Agent Capper (deploy/README.md). Наружу портов нет: домен и TLS
-# держит общий вход — Caddy capper (его Р31). Он передает запросы домена PGWEB_DOMAIN
+# держит общий вход edge (/opt/edge). Он передает запросы домена PGWEB_DOMAIN
 # контейнеру web по внутренней сети caddy-ingress и ставит X-Forwarded-For с IP посетителя.
 # Команды — из папки deploy на сервере: deploy/.env задает COMPOSE_FILE=compose.prod.yml.
 # Адаптация AI Agent Capper deploy/docker-compose.yml (docs/sources/infra-reuse.md).
@@ -120,7 +120,7 @@ services:
     networks:
       edge: {}
       ingress:
-        # Имя, по которому Caddy capper находит сайт (файл сайта в его deploy/caddy-sites)
+        # Имя, по которому edge находит сайт (файл сайта в /opt/edge/sites)
         aliases: [private-gateway-web]
     depends_on:
       api: {condition: service_healthy}
@@ -180,7 +180,7 @@ networks:
   backend:
     internal: true
   egress: {}
-  # Общий вход сервера: сеть создает docker-compose.yml AI Agent Capper
+  # Общий вход сервера: сеть создает edge.sh install общего входа (/opt/edge)
   ingress:
     name: caddy-ingress
     external: true

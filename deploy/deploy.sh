@@ -9,7 +9,7 @@
 #
 # Шаги: код из origin/master → образы работающей версии получают тег previous → сборка →
 # PostgreSQL и бэкап → копия базы (manual/) → миграции отдельным контейнером → перезапуск →
-# файл сайта для общего входа (Caddy capper, deploy/caddy-sites) → проверка
+# файл сайта для общего входа (edge, /opt/edge/sites) → проверка
 # https://<домен>/api/health с версией нового коммита. Сбой после начала сборки — откат на
 # образы previous и код прежней версии. Миграции вниз не откатываются (deploy/README.md).
 #
@@ -63,7 +63,7 @@ env_value() {
 }
 
 check_health() {
-  # Через общий вход по домену, как ходит браузер: TLS Caddy capper, файл сайта, Caddy сайта,
+  # Через общий вход по домену, как ходит браузер: TLS edge, файл сайта, Caddy сайта,
   # API, база. Пустая версия — подойдет любая (у прежнего образа ее могло не быть)
   local domain="$1" version="$2" attempt body tls_opts=()
   [ "$(env_value PGWEB_HEALTH_INSECURE)" = 1 ] && tls_opts=(--insecure)
@@ -161,21 +161,21 @@ remember_images() {
 }
 
 ingress_subnet() {
-  # Подсеть сети общего входа, которую создает docker-compose.yml AI Agent Capper
+  # Подсеть сети общего входа caddy-ingress (создает edge.sh install общего входа)
   docker network inspect --format '{{range .IPAM.Config}}{{println .Subnet}}{{end}}' caddy-ingress \
     2> /dev/null | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' | head -n 1
 }
 
 front_caddy() {
-  # Контейнер Caddy AI Agent Capper (проект compose capper, сервис caddy)
-  docker ps --quiet --filter "label=com.docker.compose.project=${PGWEB_FRONT_PROJECT:-capper}" \
+  # Контейнер общего входа edge (/opt/edge: проект compose edge, сервис caddy)
+  docker ps --quiet --filter "label=com.docker.compose.project=${PGWEB_FRONT_PROJECT:-edge}" \
     --filter label=com.docker.compose.service=caddy | head -n 1
 }
 
 site_config() {
   cat <<EOF
 # Private Gateway Web: файл пишет /opt/private-gateway-web/deploy/deploy.sh, ручные правки
-# перезапишутся. Общий вход сервера: Caddy AI Agent Capper (Р31), сеть caddy-ingress
+# перезапишутся. Общий вход сервера: edge (/opt/edge), сеть caddy-ingress
 $DOMAIN {
 	header {
 		Strict-Transport-Security "max-age=31536000"
@@ -189,12 +189,12 @@ EOF
 }
 
 install_site() {
-  # Файл сайта для общего входа: проверка всей конфигурации Caddy capper с новым файлом в
+  # Файл сайта для общего входа: проверка всей конфигурации edge с новым файлом в
   # отдельном контейнере, затем замена файла и caddy reload. Не прошло — прежний файл
-  # возвращается: ошибка в нем не должна остановить сайт capper
-  local sites_dir target candidate cid image capper_domain check backup=""
+  # возвращается: ошибка в нем не должна остановить другие сайты сервера
+  local sites_dir target candidate cid image check backup=""
   sites_dir="$(env_value PGWEB_CADDY_SITES_DIR)"
-  sites_dir="${sites_dir:-/opt/ai_agent_capper/deploy/caddy-sites}"
+  sites_dir="${sites_dir:-/opt/edge/sites}"
   target="$sites_dir/$SITE_NAME.caddy"
   if [ ! -d "$sites_dir" ] || [ ! -w "$sites_dir" ]; then
     die "нет папки $sites_dir или нет права записи: запустите server-setup.sh (deploy/README.md)"
@@ -205,16 +205,14 @@ install_site() {
     return 0
   fi
   cid="$(front_caddy)"
-  [ -n "$cid" ] || die "Caddy AI Agent Capper не запущен: общий вход недоступен"
+  [ -n "$cid" ] || die "общий вход edge не запущен (/opt/edge)"
   image="$(docker inspect --format '{{.Image}}' "$cid")"
-  capper_domain="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$cid" \
-    | sed -n 's/^CAPPER_DOMAIN=//p' | head -n 1)"
   check="$(mktemp -d /tmp/pgweb-site.XXXXXX)"
   find "$sites_dir" -maxdepth 1 -type f -name '*.caddy' ! -name "$SITE_NAME.caddy" \
     -exec cp -- {} "$check/" \;
   printf '%s\n' "$candidate" > "$check/$SITE_NAME.caddy"
   chmod -R a+rX "$check"
-  if ! docker run --rm --network none -e "CAPPER_DOMAIN=${capper_domain:-localhost}" \
+  if ! docker run --rm --network none \
     -v "$check:/etc/caddy/sites:ro" --entrypoint caddy "$image" \
     validate --config /etc/caddy/Caddyfile --adapter caddyfile > "$check/validate.log" 2>&1; then
     tail -n 20 "$check/validate.log" >&2
@@ -345,7 +343,7 @@ main() {
     || die "в deploy/.env не задан PGWEB_DOMAIN или он не похож на домен"
   PGWEB_INGRESS_SUBNET="$(ingress_subnet)"
   [ -n "$PGWEB_INGRESS_SUBNET" ] \
-    || die "нет сети caddy-ingress: сначала разверните AI Agent Capper с общим входом (его Р31)"
+    || die "нет сети caddy-ingress: сначала установите общий вход edge (/opt/edge)"
   export PGWEB_INGRESS_SUBNET
 
   remember_images
@@ -385,14 +383,14 @@ main() {
     fail "сервисы не стали здоровыми за 3 минуты"
   fi
 
-  log "общий вход: файл сайта для Caddy AI Agent Capper"
-  install_site || fail "файл сайта для общего входа не принят Caddy, сайт capper не тронут"
+  log "общий вход: файл сайта для edge"
+  install_site || fail "файл сайта для общего входа не принят Caddy, другие сайты не тронуты"
 
   log "проверка https://$DOMAIN/api/health"
   if ! check_health "$DOMAIN" "$version"; then
     show_failure
     fail "сайт не отвечает через общий вход. Проверьте DNS домена и сертификат:" \
-      "логи caddy в /opt/ai_agent_capper/deploy (docker compose logs caddy)"
+      "логи общего входа: cd /opt/edge && docker compose logs caddy"
   fi
 
   local backup_health

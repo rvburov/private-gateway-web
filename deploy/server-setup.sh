@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Подготовка сервера AI Agent Capper для Private Gateway Web. Запускается один раз от root
 # на сервере, который уже настроил server-setup.sh capper (Docker, пользователь deploy,
-# файрвол, обновления безопасности, общий вход Caddy — его Р31). Повторный запуск безопасен:
+# файрвол, обновления безопасности) и где установлен общий вход edge (/opt/edge: порты 80 и 443,
+# сеть caddy-ingress; ~/dev/edge, edge.sh install). Повторный запуск безопасен:
 # сделанное пропускается, так можно позже добавить ключ GitHub Actions.
 #
 #   curl -fsSLO https://raw.githubusercontent.com/rvburov/private-gateway-web/master/deploy/server-setup.sh
@@ -13,18 +14,22 @@
 #                        он может лишь запустить deploy.sh (command=..., restrict)
 #   --release-key КЛЮЧ   публичный ключ ed25519 workflow «Выпуск на сайт» репозитория клиента: может лишь
 #                        принять файл выпуска (import-release.sh --ssh, restrict)
-#   --capper-dir ПАПКА   где лежит AI Agent Capper (по умолчанию /opt/ai_agent_capper)
+#   --capper-dir ПАПКА   где лежит AI Agent Capper (по умолчанию /opt/ai_agent_capper): из его
+#                        deploy/.env берутся настройки бэкапа
+#   --edge-dir ПАПКА     где лежит общий вход edge (по умолчанию /opt/edge)
 #   --repo URL           репозиторий (по умолчанию https://github.com/rvburov/private-gateway-web.git)
 #
 # Что делает: клон в /opt/private-gateway-web (владелец deploy), deploy/.env со случайными
 # паролем базы и ключами; настройки бэкапа (ключи age и S3) — из deploy/.env capper, папка
-# в бакете своя; папка файлов сайтов общего входа с правом записи для deploy; ключ CI.
+# в бакете своя; папка файлов сайтов общего входа (/opt/edge/sites) с правом записи для deploy;
+# ключ CI.
 # Пакеты, пользователи, файрвол и ssh не меняются: это уже сделал capper.
 # Адаптация AI Agent Capper deploy/server-setup.sh (docs/sources/infra-reuse.md).
 set -Eeuo pipefail
 
 APP_DIR=/opt/private-gateway-web
 CAPPER_DIR=/opt/ai_agent_capper
+EDGE_DIR=/opt/edge
 DEPLOY_USER=deploy
 REPO_URL=https://github.com/rvburov/private-gateway-web.git
 
@@ -46,6 +51,7 @@ while [ "$#" -gt 0 ]; do
     --ci-key) ci_key="${2:?}"; shift ;;
     --release-key) release_key="${2:?}"; shift ;;
     --capper-dir) CAPPER_DIR="${2:?}"; shift ;;
+    --edge-dir) EDGE_DIR="${2:?}"; shift ;;
     --repo) REPO_URL="${2:?}"; shift ;;
     *) die "неизвестный аргумент: $1" ;;
   esac
@@ -94,7 +100,7 @@ if [ ! -f "$env_file" ]; then
     echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
     echo "PGWEB_SECRET_KEY=$(openssl rand -hex 32)"
     echo "PGWEB_MASTER_KEYS=1:$(openssl rand -hex 32)"
-    echo "PGWEB_CADDY_SITES_DIR=$CAPPER_DIR/deploy/caddy-sites"
+    echo "PGWEB_CADDY_SITES_DIR=$EDGE_DIR/sites"
     echo "# Бэкапы: тот же ключ age и бакет, что у AI Agent Capper, своя папка"
     echo "BACKUP_S3_PREFIX=private-gateway-web"
     if [ -f "$capper_env" ]; then
@@ -116,7 +122,7 @@ else
 fi
 
 log "Папки сервера"
-sites_dir="$CAPPER_DIR/deploy/caddy-sites"
+sites_dir="$EDGE_DIR/sites"
 install -d -m 755 "$sites_dir"
 chown "$DEPLOY_USER:$DEPLOY_USER" "$sites_dir"
 install -d -m 755 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$APP_DIR/deploy/imports"

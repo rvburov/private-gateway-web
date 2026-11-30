@@ -19,8 +19,8 @@ Private Gateway Web работает на сервере AI Agent Capper (Hetzne
 ## Как устроено
 
 ```
-Интернет ─ 443 ─▶ caddy AI Agent Capper ─┬─ ai-agent-capper.duckdns.org ─▶ capper
-  (TLS, сертификат, HSTS)                 └─ private-gateway.duckdns.org
+Интернет ─ 443 ─▶ edge, общий вход /opt/edge ─┬─ ai-agent-capper.duckdns.org ─▶ capper
+  (TLS, сертификат, HSTS)                      └─ private-gateway.duckdns.org
                                                │ сеть caddy-ingress
                                                ▼
                                    web (Caddy сайта) ─/api/*─▶ api ─▶ postgres
@@ -28,17 +28,18 @@ Private Gateway Web работает на сервере AI Agent Capper (Hetzne
                                                          backup ───────┘ ─▶ S3
 ```
 
-- **Порты 80 и 443 одни на сервер**, их держит Caddy capper (его решение Р31). Сайт новых
-  портов не открывает: `deploy.sh` кладет файл `private-gateway-web.caddy` в
-  `/opt/ai_agent_capper/deploy/caddy-sites`, и Caddy capper передает запросы домена контейнеру
-  `web` по внутренней сети `caddy-ingress`. Перед заменой файл проверяется вместе со всей
-  конфигурацией Caddy capper в отдельном контейнере: ошибка в нем не может остановить capper.
-- **IP посетителя.** Caddy capper ставит в `X-Forwarded-For` настоящий адрес. Caddy сайта верит
+- **Порты 80 и 443 одни на сервер**, их держит общий вход edge: отдельный Caddy в `/opt/edge`
+  (код — `~/dev/edge` владельца, без GitHub; до 30.11.2026 вход был в стеке capper, его Р31).
+  Сайт новых портов не открывает: `deploy.sh` кладет файл `private-gateway-web.caddy` в
+  `/opt/edge/sites`, и edge передает запросы домена контейнеру `web` по внутренней сети
+  `caddy-ingress`. Перед заменой файл проверяется вместе со всей конфигурацией edge в
+  отдельном контейнере: ошибка в нем не может остановить другие сайты.
+- **IP посетителя.** edge ставит в `X-Forwarded-For` настоящий адрес. Caddy сайта верит
   этому заголовку только от подсети `caddy-ingress`, API — только от Caddy сайта. Без этого
   все посетители пришли бы с одного адреса, и лимит попыток входа закрыл бы вход всем.
 - **Свое у сайта:** контейнеры, база PostgreSQL 18, секреты в `deploy/.env`, деплой, бэкапы
   (своя папка `private-gateway-web/` в том же бакете S3, тот же ключ age владельца). Деплой
-  capper стек сайта не трогает; при перезапуске его Caddy сайт недоступен несколько секунд.
+  capper стек сайта и общий вход не трогает.
 - API и Caddy сайта работают без root, файловая система только для чтения. PostgreSQL
   только во внутренней сети. После перезагрузки сервера все поднимается само
   (`restart: unless-stopped`).
@@ -54,8 +55,8 @@ cd /opt/private-gateway-web/deploy
 ## 1. Что должно быть до начала
 
 - Сервер capper настроен его `server-setup.sh`: Docker, пользователь `deploy`, файрвол.
-- Capper развернут с общим входом (коммит «Deploy: общий вход Caddy для других сайтов
-  сервера»): есть сеть `docker network ls | grep caddy-ingress`.
+- Установлен общий вход edge (`sudo bash ~/dev/edge/edge.sh install && sudo bash ~/dev/edge/edge.sh up`):
+  есть контейнер `edge-caddy-1` и сеть `docker network ls | grep caddy-ingress`.
 - DNS: в DuckDNS у `private-gateway` тот же IP, что у домена capper. Проверка:
   `dig +short private-gateway.duckdns.org`. Без этой записи Caddy не получит сертификат.
 
@@ -268,10 +269,10 @@ bash deploy.sh --ref <прежний хеш>
 
 | Признак | Что смотреть и делать |
 |---|---|
-| Сайт не открывается | `docker compose ps`: все ли `Up`/`healthy`; `docker compose logs --tail=100 web api`. Файл сайта: `cat /opt/ai_agent_capper/deploy/caddy-sites/private-gateway-web.caddy` |
-| Ошибка сертификата | DNS указывает на сервер (`dig +short private-gateway.duckdns.org`). Логи Caddy capper: `cd /opt/ai_agent_capper/deploy && docker compose logs caddy` |
-| `deploy.sh`: нет сети caddy-ingress | Capper еще не развернут с общим входом: задеплойте capper, затем снова `deploy.sh` |
-| `deploy.sh`: файл сайта не принят Caddy | Прежний файл возвращен, capper не тронут. Причина — в выводе (`caddy validate`) |
+| Сайт не открывается | `docker compose ps`: все ли `Up`/`healthy`; `docker compose logs --tail=100 web api`. Файл сайта: `cat /opt/edge/sites/private-gateway-web.caddy` |
+| Ошибка сертификата | DNS указывает на сервер (`dig +short private-gateway.duckdns.org`). Логи общего входа: `cd /opt/edge && docker compose logs caddy` |
+| `deploy.sh`: нет сети caddy-ingress | Общий вход edge не установлен: `edge.sh install` и `edge.sh up` (`~/dev/edge`), затем снова `deploy.sh` |
+| `deploy.sh`: файл сайта не принят Caddy | Прежний файл возвращен, другие сайты не тронуты. Причина — в выводе (`caddy validate`) |
 | Деплой упал на миграции | Работает прежняя версия. Исправить миграцию новым коммитом |
 | Деплой упал на проверке здоровья | `deploy.sh` печатает логи и откатывается. «Откат не помог» — раздел 7 |
 | `backup` unhealthy | `docker compose logs backup`; после исправления — `docker compose exec backup backup.sh` |
