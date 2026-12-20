@@ -32,10 +32,11 @@
 - Общее для всех папок: порты 5173, 8000 и 5433 (`scripts/dev.sh`), 8080 (`deploy/local.sh`).
   Перед запуском `docker ps`, занято — ждать. Базу для тестов каждому чату создать свою,
   с `test` в имени (`PGWEB_TEST_DATABASE_URL`).
-- **Опасно на сервере.** У `deploy/compose.yml` то же имя Compose, что у рабочего сайта.
-  Без другого имени `scripts/dev.sh`, `deploy/local.sh` и `docker compose` заменят
-  или остановят рабочие контейнеры и подключатся к рабочей базе. Перед любой из этих команд,
-  в том числе `down`: `export COMPOSE_PROJECT_NAME=private-gateway-web-dev`.
+- Стенд — `private-gateway-web-dev` (`deploy/compose.yml`), рабочий сайт — `private-gateway-web`.
+  На сервере команды с `-p private-gateway-web` или `COMPOSE_PROJECT_NAME=private-gateway-web`
+  попадут в рабочий сайт: не использовать.
+- `tests/deploy` — только для CI. `tests/deploy/front` называется `edge`, как рабочий вход
+  сервера, и на сервере заменил бы его.
 - Миграции и lock-файлы при конфликте создавать заново на свежей `master`, а не склеивать.
 - Следовать ROADMAP в README; решения записывать в `docs/roadmap/AGENT-DECISIONS.md`.
   Согласованные границы — в `docs/roadmap/DECISIONS.md`. Не спрашивать о рутинных развилках.

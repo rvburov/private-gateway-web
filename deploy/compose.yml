@@ -1,4 +1,6 @@
-name: private-gateway-web
+# Имя и подсеть не как у рабочего стека (compose.prod.yml): иначе на сервере стенд заменил бы
+# контейнеры сайта и подключился к его базе
+name: private-gateway-web-dev
 
 x-api-env: &api-env
   PGWEB_DATABASE_URL: postgresql+asyncpg://pgweb:${POSTGRES_PASSWORD:?run scripts/dev.sh init}@postgres:5432/pgweb
@@ -63,7 +65,7 @@ services:
 
   api:
     <<: *api
-    command: [uvicorn, app.main:app, --host=0.0.0.0, --port=8000, --no-server-header, --no-access-log, --proxy-headers, --forwarded-allow-ips=172.31.247.0/28]
+    command: [uvicorn, app.main:app, --host=0.0.0.0, --port=8000, --no-server-header, --no-access-log, --proxy-headers, --forwarded-allow-ips=172.31.247.16/28]
     networks: [edge, backend]
     depends_on:
       postgres: {condition: service_healthy}
@@ -107,7 +109,7 @@ networks:
   edge:
     ipam:
       config:
-        - subnet: 172.31.247.0/28
+        - subnet: 172.31.247.16/28
   backend:
     internal: true
 
